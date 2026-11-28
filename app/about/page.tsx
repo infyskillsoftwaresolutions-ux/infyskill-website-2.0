@@ -155,7 +155,7 @@ export default function AboutPage() {
         <div className="is-wrap">
           <SectionHead center eyebrow="Gallery" title={<>Moments from <em>our campuses.</em></>} />
           <div className="is-grid-3">
-            {['image17.jpg', 'image07.jpg', 'image20.jpg', 'image16.jpg', 'image24.jpg', 'image22.jpg'].map(file => (
+            {['image17.jpg', 'image07.jpg', 'image20.jpg', 'image16.jpg', 'events/vignan-group-photo-auditorium-2.jpg', 'image22.jpg'].map(file => (
               <Photo key={file} src={`/images/${file}`} alt="InfySkill event at a partner college" className="is-photo gal" sizes="(max-width: 720px) 100vw, 400px" />
             ))}
           </div>

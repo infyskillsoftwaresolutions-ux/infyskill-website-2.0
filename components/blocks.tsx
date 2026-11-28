@@ -16,10 +16,10 @@ export function Page({ children }: { children: ReactNode }) {
   );
 }
 
-export function Photo({ src, alt, priority = false, sizes = '(max-width: 1080px) 100vw, 50vw', className = 'is-photo' }: { src: string; alt: string; priority?: boolean; sizes?: string; className?: string }) {
+export function Photo({ src, alt, priority = false, sizes = '(max-width: 1080px) 100vw, 50vw', className = 'is-photo', position = 'center' }: { src: string; alt: string; priority?: boolean; sizes?: string; className?: string; position?: string }) {
   return (
     <div className={className} style={{ position: 'relative' }}>
-      <Image src={src} alt={alt} fill sizes={sizes} priority={priority} style={{ objectFit: 'cover' }} />
+      <Image src={src} alt={alt} fill sizes={sizes} priority={priority} style={{ objectFit: 'cover', objectPosition: position }} />
     </div>
   );
 }

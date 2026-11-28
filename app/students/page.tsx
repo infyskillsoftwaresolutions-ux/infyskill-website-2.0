@@ -86,7 +86,7 @@ export default function StudentsPage() {
                 <a className="is-btn is-btn-line" href="https://infyskill.com" target="_blank" rel="noopener noreferrer">Visit infyskill.com ↗</a>
               </div>
             </div>
-            <Photo src="/images/image24.jpg" alt="InfySkill interns and team members" />
+            <Photo src="/images/events/vignan-hands-on-lab-session.jpg" alt="Students working on laptops during a hands-on InfySkill session" position="50% 85%" />
           </div>
         </div>
       </section>
