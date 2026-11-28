@@ -25,9 +25,9 @@ export type Resume = {
 export type TemplateId = 'classic' | 'modern' | 'compact';
 
 export const templates: { id: TemplateId; label: string; note: string }[] = [
-  { id: "modern", label: "Modern", note: "Two columns with a coloured sidebar" },
-  { id: "classic", label: "Classic", note: "Single column, easy for hiring software to read" },
-  { id: "compact", label: "Compact", note: "Fits more on one page for freshers" },
+  { id: "modern", label: "Modern", note: "Eye-catching two-column design. ATS-readable; great for emailing and printing." },
+  { id: "classic", label: "Classic", note: "Single column. Best choice for company job portals and ATS." },
+  { id: "compact", label: "Compact", note: "Single column, fits more on one page. ATS-friendly." },
 ];
 
 export const accents = [

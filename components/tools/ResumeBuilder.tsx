@@ -277,6 +277,7 @@ export default function ResumeBuilder() {
               </div>
             )}
           </div>
+          <p className="rx-ats">✅ <b>ATS-friendly:</b> real text, standard fonts and section names, so company hiring software can read your resume. {templates.find(t => t.id === template)?.note}</p>
           <p className="rx-note">In the print window choose “Save as PDF”. Your details stay in this browser only.</p>
         </div>
       </div>

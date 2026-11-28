@@ -714,3 +714,28 @@ body {
   body *:has(.rp) { display: block !important; position: static !important; margin: 0 !important; padding: 0 !important; border: 0 !important; box-shadow: none !important; background: none !important; max-height: none !important; overflow: visible !important; transform: none !important; opacity: 1 !important; filter: none !important; }
   .rp { position: static !important; margin: 0 !important; page-break-after: avoid; break-after: avoid; }
 }
+
+/* ---------- ATS-friendly resume overrides ---------- */
+/* Standard fonts ATS tools extract cleanly; no custom letter-spacing that splits or joins words. */
+.rp { font-family: Arial, Helvetica, "Liberation Sans", sans-serif; letter-spacing: 0; word-spacing: .02em; }
+.rp *, .rp h1, .rp h2 { letter-spacing: 0 !important; }
+.rp-sec h2 { font-size: .86em; }
+.rp-classic h1 { font-family: Georgia, "Times New Roman", serif; }
+/* Separators: real text for ATS. In the contact line they show; between skill pills they are invisible. */
+.rp-sep { font-style: normal; color: #9aa1b2; }
+.rp-chips .rp-sep { color: transparent; font-size: .4em; }
+.rp-contact { gap: .2em 0; }
+/* Modern: header across the top, sidebar on the left visually, main content first in reading order. */
+.rp-modern { display: grid; grid-template-columns: 33% 1fr; grid-template-rows: auto 1fr; grid-template-areas: "head head" "side main"; }
+.rp-modern .rp-head { grid-area: head; padding: 2.1em 2.2em 1.4em; background: var(--rp-accent); color: #fff; }
+.rp-modern .rp-head h1 { color: #fff; font-size: 2.3em; }
+.rp-modern .rp-head .rp-title { color: rgba(255,255,255,.9); font-weight: 600; }
+.rp-modern .rp-head .rp-contact { color: rgba(255,255,255,.92); }
+.rp-modern .rp-head .rp-sep { color: rgba(255,255,255,.55); }
+.rp-modern .rp-main { grid-area: main; padding: 1.2em 2em 2em 1.7em; }
+.rp-modern .rp-side { grid-area: side; padding: 1.2em 1.4em 2em; border-right: 0; background: color-mix(in srgb, var(--rp-accent) 7%, #fff); }
+.rp-modern .rp-main .rp-sec h2::after { content: none; }
+.rp-modern .rp-main .rp-sec h2 { border-bottom: 1px solid color-mix(in srgb, var(--rp-accent) 25%, #fff); padding-bottom: .3em; }
+.rp .rp-contact { display: block; } .rp-contact > span { white-space: nowrap; } .rp-contact > span:last-child { white-space: normal; }
+.rp-classic .rp-chips span:not(:last-child)::after { content: none; } .rp-classic .rp-chips .rp-sep { color: inherit; font-size: inherit; } .rp-classic .rp-chips { gap: 0 .25em; }
+.rx-ats { margin: 12px 4px 0 !important; font-size: 13.5px; line-height: 1.5; background: #e9f8ef; color: #0b5f33; border-radius: 12px; padding: 10px 12px; }

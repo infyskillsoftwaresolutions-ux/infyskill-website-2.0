@@ -39,7 +39,7 @@ export default function ResumePaper({ data, template, accent }: { data: Resume; 
   const achievements = lines(data.achievements);
 
   const Summary = data.summary ? (
-    <Sec title="Profile">
+    <Sec title="Summary">
       <p>{data.summary}</p>
     </Sec>
   ) : null;
@@ -47,8 +47,11 @@ export default function ResumePaper({ data, template, accent }: { data: Resume; 
   const Skills = skills.length ? (
     <Sec title="Skills">
       <div className="rp-chips">
-        {skills.map(s => (
-          <span key={s}>{s}</span>
+        {skills.map((s, i) => (
+          <span key={s}>
+            {s}
+            {i < skills.length - 1 && <em className="rp-sep">, </em>}
+          </span>
         ))}
       </div>
     </Sec>
@@ -123,44 +126,39 @@ export default function ResumePaper({ data, template, accent }: { data: Resume; 
 
   const style = { '--rp-accent': accent } as React.CSSProperties;
 
+  // Contact line as plain text with real separators, so ATS tools read it cleanly.
+  const ContactLine = contact.length ? (
+    <p className="rp-contact">
+      {contact.map(([, v], i) => (
+        <span key={v}>
+          {v}
+          {i < contact.length - 1 && <em className="rp-sep"> | </em>}
+        </span>
+      ))}
+    </p>
+  ) : null;
+
   if (template === 'modern') {
+    // Reading order for ATS: name & contact, then main content, then the sidebar.
+    // The sidebar is placed on the left only visually (CSS grid areas).
     return (
       <article className="rp rp-modern" style={style} aria-label="Resume preview">
-        <aside className="rp-side">
-          <div className="rp-avatar" aria-hidden="true">
-            {(data.name || 'Y N')
-              .split(' ')
-              .filter(Boolean)
-              .slice(0, 2)
-              .map(w => w[0]?.toUpperCase())
-              .join('')}
-          </div>
-          {contact.length > 0 && (
-            <Sec title="Contact">
-              <ul className="rp-contact-list">
-                {contact.map(([icon, v]) => (
-                  <li key={v}>
-                    <i aria-hidden="true">{icon}</i>
-                    <span>{v}</span>
-                  </li>
-                ))}
-              </ul>
-            </Sec>
-          )}
-          {Skills}
-          {Education}
-          {Certs}
-        </aside>
-        <main className="rp-main">
-          <header className="rp-head">
-            <h1>{data.name || 'Your Name'}</h1>
-            {data.title && <p className="rp-title">{data.title}</p>}
-          </header>
+        <header className="rp-head">
+          <h1>{data.name || 'Your Name'}</h1>
+          {data.title && <p className="rp-title">{data.title}</p>}
+          {ContactLine}
+        </header>
+        <div className="rp-main">
           {Summary}
           {Experience}
           {Projects}
           {Achievements}
-        </main>
+        </div>
+        <div className="rp-side">
+          {Skills}
+          {Education}
+          {Certs}
+        </div>
       </article>
     );
   }
@@ -170,13 +168,7 @@ export default function ResumePaper({ data, template, accent }: { data: Resume; 
       <header className="rp-head">
         <h1>{data.name || 'Your Name'}</h1>
         {data.title && <p className="rp-title">{data.title}</p>}
-        {contact.length > 0 && (
-          <p className="rp-contact">
-            {contact.map(([, v]) => (
-              <span key={v}>{v}</span>
-            ))}
-          </p>
-        )}
+        {ContactLine}
       </header>
       {Summary}
       {Skills}
