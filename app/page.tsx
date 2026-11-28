@@ -23,8 +23,15 @@ export default function HomePage() {
           <div>
             <span className="is-eyebrow">● For college students · 1st year to final year</span>
             <h1 className="is-h1">
-              <span className="ln">Learn skills.</span> <em className="ln">Get experience.</em> <span className="ln is-o">Get placed.</span>
+              Make your <em>college years</em> <span className="is-o">count.</span>
             </h1>
+            <p className="is-tagline">
+              <span>Learn skills</span>
+              <i aria-hidden="true">→</i>
+              <span className="b">Get experience</span>
+              <i aria-hidden="true">→</i>
+              <span className="o">Get placed</span>
+            </p>
             <p className="is-lead">
               InfySkill trains college students with live online courses, real internships and placement support, so you are ready for on-campus and off-campus jobs before you graduate.
             </p>

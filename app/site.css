@@ -484,3 +484,11 @@ body {
   .is-visual .is-f-badge, .is-visual .is-f-trak { display: none !important; }
 }
 .is-h1 .ln { display: block; }
+
+/* Home: one-line promise under the headline */
+.is-tagline { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin: -4px 0 20px; font-size: clamp(18px, 1.9vw, 24px); font-weight: 800; letter-spacing: -0.01em; color: var(--is-text); }
+.is-tagline i { font-style: normal; color: #a3abc0; font-weight: 600; }
+.is-tagline .b { color: var(--is-blue); }
+.is-tagline .o { color: var(--is-orange); }
+.is-hero .is-tagline { margin: 0 0 22px; }
+@media (max-width: 720px) { .is-hero .is-tagline { font-size: 15.5px; gap: 4px 7px; flex-wrap: nowrap; white-space: nowrap; } } @media (max-width: 350px) { .is-hero .is-tagline { font-size: 14px; } }
