@@ -21,12 +21,12 @@ export default function HomePage() {
       <section className="is-hero">
         <div className="is-wrap is-hero-grid">
           <div>
-            <span className="is-eyebrow">● Skills · Experience · Placements</span>
+            <span className="is-eyebrow">● For college students · 1st year to final year</span>
             <h1 className="is-h1">
-              Make your <em>college years</em> <span className="is-o">count.</span>
+              <span className="ln">Learn skills.</span> <em className="ln">Get experience.</em> <span className="ln is-o">Get placed.</span>
             </h1>
             <p className="is-lead">
-              From your first year to your first job, InfySkill helps you discover your strengths, learn in-demand skills, gain real project experience and get ready for on-campus and off-campus placements.
+              InfySkill trains college students with live online courses, real internships and placement support, so you are ready for on-campus and off-campus jobs before you graduate.
             </p>
             <div className="is-actions">
               <Link className="is-btn is-btn-blue" href="/contact?topic=Free counselling call">Book a free counselling call →</Link>

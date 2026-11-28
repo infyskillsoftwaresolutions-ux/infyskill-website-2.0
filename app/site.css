@@ -483,3 +483,4 @@ body {
   /* The stats bar right below shows the same numbers, so skip these cards on phones. */
   .is-visual .is-f-badge, .is-visual .is-f-trak { display: none !important; }
 }
+.is-h1 .ln { display: block; }
