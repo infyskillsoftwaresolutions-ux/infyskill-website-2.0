@@ -1,0 +1,115 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:#eef0f5;padding:24px;color:#e6e9f0}
+.cap{color:#1d2433;font-weight:800;font-size:18px;margin:6px 4px 12px}
+.cap span{display:inline-block;background:#4f6bff;color:#fff;border-radius:99px;width:26px;height:26px;text-align:center;line-height:26px;font-size:14px;margin-right:8px}
+.ide{background:#1e222a;border-radius:16px;overflow:hidden;border:1px solid #2f3542;margin-bottom:28px;box-shadow:0 20px 40px -20px rgba(0,0,0,.4)}
+.bar{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;background:#21252b;border-bottom:1px solid #2f3542}
+.l,.r{display:flex;gap:6px;align-items:center}
+.b{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14px;background:#1e222a;border:1px solid #2f3542;border-radius:10px;padding:8px 11px}
+.py{background:#3572a5;color:#fff;font-size:10.5px;font-weight:800;border-radius:6px;padding:4px 6px}
+.ic{width:34px;height:34px;border:1px solid #2f3542;border-radius:9px;display:grid;place-items:center;font-size:13px;font-weight:700}
+.run{background:#16a34a;color:#fff;font-weight:800;font-size:14px;border-radius:10px;padding:10px 16px;display:flex;gap:8px;align-items:center}
+.run kbd{font:700 11px 'Plus Jakarta Sans';background:rgba(255,255,255,.2);border-radius:5px;padding:3px 6px}
+.grid{display:grid;grid-template-columns:1.6fr 1fr;min-height:430px}
+.ed{border-right:1px solid #2f3542}
+.tab{display:flex;justify-content:space-between;padding:8px 14px;background:#21252b;border-bottom:1px solid #2f3542;font-size:13px;font-weight:700;color:#9aa3b5}
+.tab b{color:#e6e9f0}
+.code{font:15px/2 ui-monospace,Consolas,monospace;padding:8px 0;color:#abb2bf}
+.code div{white-space:pre}.code u{text-decoration:none;color:#5c6370;display:inline-block;width:34px;text-align:right;padding-right:12px}
+.c{color:#7f848e;font-style:italic}.k{color:#c678dd}.f{color:#61afef}.s{color:#98c379}.v{color:#e06c75}
+.hl{background:rgba(79,107,255,.14);box-shadow:inset 3px 0 #4f6bff}
+.side{position:relative;display:flex;flex-direction:column}
+.ph{display:flex;justify-content:space-between;align-items:center;padding:9px 14px;background:#21252b;border-bottom:1px solid #2f3542;font-size:13px;font-weight:700}
+.ph small{color:#9aa3b5;font-weight:500;font-size:12px}
+.inp{height:130px;font:14px/1.9 ui-monospace,Consolas,monospace;padding:10px 14px;color:#6b7387;border-bottom:1px solid #2f3542}
+.out{flex:1;background:#14171d;font:14px/1.9 ui-monospace,Consolas,monospace;padding:12px 14px;color:#d7dce5}
+.ok{background:rgba(34,197,94,.15);color:#4ade80;border-radius:99px;padding:3px 10px;font-size:12px;font-weight:800}
+.typed{color:#4ade80;font-weight:700}
+.dim{position:absolute;inset:0;background:rgba(10,12,18,.72);backdrop-filter:blur(2px);display:grid;place-items:center;padding:18px}
+.card{background:#fff;color:#1d2433;border-radius:18px;padding:22px;width:100%;max-width:400px;box-shadow:0 30px 60px rgba(0,0,0,.45)}
+.card .top{display:flex;gap:12px;align-items:center}
+.card .em{width:42px;height:42px;border-radius:12px;background:#eef1ff;display:grid;place-items:center;font-size:20px}
+.card h3{font-size:18px;font-weight:800;letter-spacing:-.01em}
+.card p{color:#5b6478;font-size:13.5px;line-height:1.5;margin-top:2px}
+.field{margin-top:16px}
+.field label{display:flex;justify-content:space-between;font-size:13px;font-weight:700}
+.field label small{color:#8a93a6;font-weight:600}
+.field .box{margin-top:6px;border:2px solid #4f6bff;border-radius:10px;padding:10px 12px;font:15px ui-monospace,Consolas,monospace;box-shadow:0 0 0 4px rgba(79,107,255,.15)}
+.field .box i{display:inline-block;width:2px;height:16px;background:#4f6bff;vertical-align:-3px;margin-left:1px}
+.go{margin-top:18px;display:flex;align-items:center;gap:12px}
+.go .run{box-shadow:0 6px 16px rgba(22,163,74,.3)}
+.go a{font-size:13.5px;font-weight:700;color:#4f6bff}
+.go a.mut{color:#8a93a6;margin-left:auto}
+.tip{margin-top:14px;font-size:12px;color:#8a93a6}
+.note{background:rgba(250,204,21,.1);border:1px solid rgba(250,204,21,.35);color:#fde68a;border-radius:10px;padding:10px 12px;font:600 13px/1.55 'Plus Jakarta Sans';margin-bottom:10px}
+.note b{color:#fef3c7}
+.err{color:#f87171}
+.inp.glow{box-shadow:inset 0 0 0 2px #facc15}
+.wide{max-width:1180px}
+@media (max-width:600px){body{padding:12px}.grid{grid-template-columns:1fr}.ed{display:none}.side{min-height:560px}.bar .hide{display:none}}
+</style></head><body>
+<div class="wide">
+<p class="cap"><span>1</span>Student presses Run. The code asks for input, so this panel appears first</p>
+<div class="ide">
+ <div class="bar"><div class="l"><span class="b"><span class="py">Py</span>Python ▾</span><span class="b hide">📚 Examples</span></div>
+ <div class="r"><span class="ic hide">A−</span><span class="ic hide">A+</span><span class="ic hide">☀</span><span class="ic hide">⤢</span><span class="run">▶ Run <kbd>Ctrl ↵</kbd></span></div></div>
+ <div class="grid">
+  <div class="ed"><div class="tab"><b>main.py</b><span>Reset</span></div>
+   <div class="code">
+<div><u>1</u><span class="c"># Welcome to the InfySkill Online Code Editor!</span></div>
+<div><u>2</u><span class="c"># print("hello")</span></div>
+<div><u>3</u><span class="c"># print("welcome to infyskill")</span></div>
+<div class="hl"><u>4</u><span class="v">a</span> = <span class="f">int</span>(<span class="f">input</span>(<span class="s">"enter any number"</span>))</div>
+<div><u>5</u><span class="f">print</span>(<span class="v">a</span>)</div>
+   </div></div>
+  <div class="side">
+   <div class="ph">Input <small>values your program reads</small></div>
+   <div class="inp">One value per line, e.g.<br>12<br>30</div>
+   <div class="ph">Output</div>
+   <div class="out"></div>
+   <div class="dim"><div class="card">
+    <div class="top"><span class="em">⌨️</span><div><h3>Your program needs input</h3><p>It asks for 1 value. Type it below, then run.</p></div></div>
+    <div class="field"><label>enter any number <small>line 4</small></label><div class="box">25<i></i></div></div>
+    <div class="go"><span class="run">▶ Run with this value</span><a class="mut">Cancel</a></div>
+    <p class="tip">The value is also saved in the Input box, so next time just press Run. <a style="color:#4f6bff;font-weight:700">Run without input</a></p>
+   </div></div>
+  </div>
+ </div>
+</div>
+
+<p class="cap"><span>2</span>The output shows what was typed (green), like a real terminal</p>
+<div class="ide">
+ <div class="bar"><div class="l"><span class="b"><span class="py">Py</span>Python ▾</span><span class="b hide">📚 Examples</span></div>
+ <div class="r"><span class="run">▶ Run <kbd>Ctrl ↵</kbd></span></div></div>
+ <div class="grid" style="min-height:260px">
+  <div class="ed"><div class="tab"><b>main.py</b><span>Reset</span></div>
+   <div class="code"><div><u>4</u><span class="v">a</span> = <span class="f">int</span>(<span class="f">input</span>(<span class="s">"enter any number"</span>))</div><div><u>5</u><span class="f">print</span>(<span class="v">a</span>)</div></div></div>
+  <div class="side">
+   <div class="ph">Input <small>values your program reads</small></div>
+   <div class="inp" style="height:70px;color:#d7dce5">25</div>
+   <div class="ph">Output <span class="ok">✓ Success · 0.03s</span></div>
+   <div class="out">enter any number <span class="typed">25</span><br>25</div>
+  </div>
+ </div>
+</div>
+
+<p class="cap"><span>3</span>If input is still missing, a plain-English note explains it and the Input box lights up</p>
+<div class="ide">
+ <div class="grid" style="min-height:280px">
+  <div class="ed"><div class="code"><div><u>4</u><span class="v">a</span> = <span class="f">int</span>(<span class="f">input</span>(<span class="s">"enter any number"</span>))</div><div><u>5</u><span class="f">print</span>(<span class="v">a</span>)</div></div></div>
+  <div class="side">
+   <div class="ph">Input <small>values your program reads</small></div>
+   <div class="inp glow" style="height:70px">Type your values here ↑</div>
+   <div class="ph">Output <span class="ok" style="background:rgba(250,204,21,.15);color:#facc15">Needs input</span></div>
+   <div class="out">
+    <div class="note">⌨️ <b>Your program asked for input, but the Input box was empty.</b><br>Type the values in <b>Input</b> (one per line) and press Run again.</div>
+    <span class="err" style="opacity:.7">EOFError: EOF when reading a line</span>
+   </div>
+  </div>
+ </div>
+</div>
+</div>
+</body></html>

@@ -9,6 +9,7 @@ import { cpp } from '@codemirror/lang-cpp';
 import { javascript } from '@codemirror/lang-javascript';
 import { oneDark } from '@codemirror/theme-one-dark';
 import { examples, languages, type LanguageId } from '@/lib/languages';
+import { detectInputs, echoInputs, isMissingInputError, type InputField } from '@/lib/stdin-detect';
 
 type Result = { status: string; ok: boolean; stdout: string; stderr: string; compileOutput: string; message: string; time: string | null; memory: number | null };
 type Pane = 'code' | 'input' | 'output';
@@ -33,7 +34,10 @@ export default function CodeEditor() {
   const [pane, setPane] = useState<Pane>('code');
   const [copied, setCopied] = useState(false);
   const [menu, setMenu] = useState<'lang' | 'examples' | null>(null);
+  const [ask, setAsk] = useState<string[] | null>(null);
+  const [ran, setRan] = useState<{ fields: InputField[]; stdin: string } | null>(null);
   const rootRef = useRef<HTMLDivElement>(null);
+  const fields = useMemo(() => detectInputs(code, lang), [code, lang]);
 
   // Restore preferences and the last code for this language (stored only in this browser).
   useEffect(() => {
@@ -87,8 +91,23 @@ export default function CodeEditor() {
 
   const extensions = useMemo(() => [langExtension(lang), EditorView.lineWrapping, EditorView.theme({ '&': { fontSize: `${fontSize}px` } })], [lang, fontSize]);
 
-  const run = useCallback(async () => {
+  /** Run the code. Without `override`, first ask for input if the program needs it and the Input box lacks it. */
+  const run = useCallback(async (override?: string) => {
     if (running) return;
+    const input = override ?? stdin;
+    if (override === undefined && fields.length) {
+      const have = lang === 'python' || lang === 'javascript'
+        ? input.split('\n').filter(l => l.trim() !== '').length
+        : input.split(/\s+/).filter(Boolean).length;
+      if (!input.trim() || have < fields.length) {
+        const lines = input.split('\n');
+        setAsk(fields.map((_, i) => lines[i] ?? ''));
+        setPane('output');
+        return;
+      }
+    }
+    setAsk(null);
+    setRan({ fields, stdin: input });
     setRunning(true);
     setError('');
     setResult(null);
@@ -97,7 +116,7 @@ export default function CodeEditor() {
       const res = await fetch('/api/run', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ language: lang, source: code, stdin }),
+        body: JSON.stringify({ language: lang, source: code, stdin: input }),
       });
       const json = await res.json().catch(() => ({}));
       if (!res.ok) setError(json.message || 'Something went wrong.');
@@ -109,19 +128,30 @@ export default function CodeEditor() {
       // On phones, bring the output into view.
       if (window.innerWidth < 900 && !full) rootRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
-  }, [code, lang, running, stdin, full]);
+  }, [code, lang, running, stdin, full, fields]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+      if ((e.ctrlKey || e.metaKey) && e.key === 'Enter' && !(e.target as HTMLElement).closest('.ide-ask')) {
         e.preventDefault();
         run();
       }
-      if (e.key === 'Escape') setFull(false);
+      if (e.key === 'Escape') {
+        setAsk(a => {
+          if (!a) setFull(false);
+          return null;
+        });
+      }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, [run]);
+
+  function submitAsk(values: string[]) {
+    const input = values.join('\n');
+    setStdin(input);
+    run(input);
+  }
 
   function chooseLanguage(id: LanguageId) {
     setLang(id);
@@ -129,6 +159,7 @@ export default function CodeEditor() {
     setError('');
     setMenu(null);
     setPane('code');
+    setAsk(null);
   }
 
   function loadExample(i: number) {
@@ -158,9 +189,14 @@ export default function CodeEditor() {
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 
-  const output = result ? [result.compileOutput, result.stdout, result.stderr, result.message].filter(Boolean).join('\n') : '';
-  const statusText = running ? 'Running…' : error ? 'Error' : result ? result.status : 'Ready';
-  const statusTone = running ? 'run' : error || (result && !result.ok) ? 'bad' : result ? 'ok' : 'idle';
+  const missingInput = !!result && !result.ok && isMissingInputError(`${result.stderr}\n${result.message}`);
+  const ranEmpty = !!result && !!ran && ran.fields.length > 0 && !ran.stdin.trim() && !missingInput;
+  const stdoutSegs = result?.stdout ? (ran ? echoInputs(result.stdout, ran.fields, ran.stdin) : [{ text: result.stdout }]) : [];
+  const before = result ? [result.compileOutput].filter(Boolean).join('\n') : '';
+  const after = result ? [result.stderr, result.message].filter(Boolean).join('\n') : '';
+  const hasOutput = !!(before || stdoutSegs.length || after);
+  const statusText = running ? 'Running…' : error ? 'Error' : missingInput ? 'Needs input' : result ? (result.ok && result.status === 'Accepted' ? '✓ Success' : result.status) : 'Ready';
+  const statusTone = running ? 'run' : missingInput ? 'warn' : error || (result && !result.ok) ? 'bad' : result ? 'ok' : 'idle';
 
   return (
     <div ref={rootRef} className={`ide${dark ? ' dark' : ''}${full ? ' full' : ''}`} data-pane={pane}>
@@ -209,7 +245,7 @@ export default function CodeEditor() {
           <button type="button" className="ide-icon ide-hide-sm" onClick={copy} title="Copy code" aria-label="Copy code">{copied ? '✓' : '⧉'}</button>
           <button type="button" className="ide-icon ide-hide-sm" onClick={download} title={`Download ${language.file}`} aria-label="Download code">⬇</button>
           <button type="button" className="ide-icon" onClick={() => setFull(f => !f)} title={full ? 'Exit full screen (Esc)' : 'Full screen'} aria-label="Toggle full screen">{full ? '🗗' : '⛶'}</button>
-          <button type="button" className="ide-run" onClick={run} disabled={running}>
+          <button type="button" className="ide-run" onClick={() => run()} disabled={running}>
             {running ? <span className="ide-spin" aria-hidden="true" /> : '▶'} {running ? 'Running' : 'Run'}
             <kbd className="ide-hide-sm">Ctrl ↵</kbd>
           </button>
@@ -230,7 +266,7 @@ export default function CodeEditor() {
         <section className="ide-code" aria-label="Code">
           <div className="ide-file">
             <span>{language.file}</span>
-            <button type="button" className="ide-link" onClick={() => { setCode(language.starter); setResult(null); setStdin(''); }}>Reset</button>
+            <button type="button" className="ide-link" onClick={() => { setCode(language.starter); setResult(null); setStdin(''); setAsk(null); }}>Reset</button>
           </div>
           <CodeMirror
             value={code}
@@ -245,7 +281,7 @@ export default function CodeEditor() {
         </section>
 
         <div className="ide-side">
-          <section className="ide-input" aria-label="Input">
+          <section className={`ide-input${missingInput ? ' glow' : ''}`} aria-label="Input">
             <div className="ide-head">Input <small>values your program reads</small></div>
             <textarea value={stdin} onChange={e => setStdin(e.target.value)} placeholder={'One value per line, e.g.\n12\n30'} spellCheck={false} />
           </section>
@@ -254,10 +290,45 @@ export default function CodeEditor() {
               Output
               {(result || error || running) && <span className={`ide-status ${statusTone}`}>{statusText}</span>}
             </div>
-            <pre className={error || (result && !result.ok) ? 'err' : undefined}>
-              {running ? 'Running your code…' : error || output || (result ? '(no output)' : 'Press Run or Ctrl + Enter to see the output here.')}
+            <pre className={error || (result && !result.ok && !missingInput) ? 'err' : undefined}>
+              {missingInput && (
+                <span className="ide-note warn">
+                  ⌨️ <b>Your program asked for input, but the Input box was empty.</b>
+                  {'\n'}Type the values in <b>Input</b> (one per line) and press Run again.
+                </span>
+              )}
+              {ranEmpty && (
+                <span className="ide-note info">
+                  ℹ️ Your program reads input, but it ran with an empty Input box, so some results may be missing.
+                </span>
+              )}
+              {running
+                ? 'Running your code…'
+                : error
+                  ? error
+                  : hasOutput
+                    ? (
+                      <>
+                        {before && <span className="ide-err">{before}{'\n'}</span>}
+                        {stdoutSegs.map((seg, i) => (seg.typed ? <span key={i} className="ide-typed">{seg.text}</span> : <span key={i}>{seg.text}</span>))}
+                        {after && <span className={missingInput ? 'ide-err dim' : 'ide-err'}>{stdoutSegs.length && !stdoutSegs[stdoutSegs.length - 1].text.endsWith('\n') ? '\n' : ''}{after}</span>}
+                      </>
+                    )
+                    : result
+                      ? '(no output)'
+                      : 'Press Run or Ctrl + Enter to see the output here.'}
             </pre>
           </section>
+          {ask && (
+            <AskPanel
+              fields={fields}
+              values={ask}
+              onChange={setAsk}
+              onRun={() => submitAsk(ask)}
+              onSkip={() => run('')}
+              onCancel={() => setAsk(null)}
+            />
+          )}
         </div>
       </div>
 
@@ -270,6 +341,68 @@ export default function CodeEditor() {
         <span className="ide-grow" />
         <span className="ide-hide-sm">Saved in this browser</span>
       </div>
+    </div>
+  );
+}
+
+
+/** "Your program needs input" panel shown before running. */
+function AskPanel({ fields, values, onChange, onRun, onSkip, onCancel }: {
+  fields: InputField[];
+  values: string[];
+  onChange: (v: string[]) => void;
+  onRun: () => void;
+  onSkip: () => void;
+  onCancel: () => void;
+}) {
+  const n = fields.length;
+  return (
+    <div className="ide-ask" role="dialog" aria-modal="true" aria-labelledby="ide-ask-title">
+      <form
+        className="ide-ask-card"
+        onSubmit={e => {
+          e.preventDefault();
+          onRun();
+        }}
+      >
+        <div className="ide-ask-top">
+          <span className="ide-ask-icon" aria-hidden="true">⌨️</span>
+          <div>
+            <h3 id="ide-ask-title">Your program needs input</h3>
+            <p>It asks for {n === 1 ? '1 value' : `${n} values`}. Type {n === 1 ? 'it' : 'them'} below, then run.</p>
+          </div>
+        </div>
+        <div className="ide-ask-fields">
+          {fields.map((f, i) => (
+            <label key={i}>
+              <span>{f.label} <small>line {f.line}</small></span>
+              <input
+                value={values[i] ?? ''}
+                autoFocus={i === 0}
+                placeholder={f.hint || 'Type a value'}
+                spellCheck={false}
+                autoComplete="off"
+                onChange={e => onChange(values.map((v, j) => (j === i ? e.target.value : v)))}
+                onKeyDown={e => {
+                  if (e.key === 'Enter' && i < n - 1) {
+                    e.preventDefault();
+                    const next = (e.currentTarget.closest('form')?.querySelectorAll('input') ?? [])[i + 1] as HTMLInputElement | undefined;
+                    next?.focus();
+                  }
+                }}
+              />
+            </label>
+          ))}
+        </div>
+        <div className="ide-ask-go">
+          <button type="submit" className="ide-run">▶ Run with {n === 1 ? 'this value' : 'these values'}</button>
+          <button type="button" className="ide-link" onClick={onCancel}>Cancel</button>
+        </div>
+        <p className="ide-ask-tip">
+          Values are also saved in the Input box, so next time just press Run.{' '}
+          <button type="button" className="ide-link" onClick={onSkip}>Run without input</button>
+        </p>
+      </form>
     </div>
   );
 }

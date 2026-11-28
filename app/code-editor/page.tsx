@@ -37,7 +37,7 @@ export default function CodeEditorPage() {
           <div className="is-grid-3">
             {[
               ['1', 'Pick a language', 'Choose Python, Java, C, C++ or JavaScript. Each one starts with a small example.'],
-              ['2', 'Write your code', 'Type your program. If it reads input, put the values in the Input box.'],
+              ['2', 'Write your code', 'Type your program. If it asks for input, the editor will ask you for the values when you press Run.'],
               ['3', 'Run and check', 'Click Run code or press Ctrl + Enter. The output and any errors appear on the right.'],
             ].map(([n, title, text]) => (
               <div className="is-card" key={n}>
