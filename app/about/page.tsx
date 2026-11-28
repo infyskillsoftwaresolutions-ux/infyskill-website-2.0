@@ -123,7 +123,7 @@ export default function AboutPage() {
               <div className="ph"><Image src="/images/simhaReddy.jpeg" alt="V. Samara Simha Reddy" fill sizes="200px" style={{ objectFit: 'cover' }} /></div>
               <div>
                 <h3>V. Samara Simha Reddy</h3>
-                <p className="role">Founder &amp; CEO</p>
+                <p className="role">Director &amp; CEO</p>
                 <blockquote>“Our vision was simple: help students get job-ready before they graduate. We fill the gap between what colleges teach and what companies expect.”</blockquote>
               </div>
             </div>
@@ -131,8 +131,8 @@ export default function AboutPage() {
               <div className="ph"><Image src="/images/narasimha-varma.jpeg" alt="Mr. Narasimha Varma" fill sizes="200px" style={{ objectFit: 'cover' }} /></div>
               <div>
                 <h3>Mr. Narasimha Varma</h3>
-                <p className="role">Director</p>
-                <blockquote>Guides InfySkill&apos;s vision of empowering students with practical skills, industry knowledge and meaningful career opportunities.</blockquote>
+                <p className="role">Chief Marketing Officer (CMO)</p>
+                <blockquote>Leads InfySkill&apos;s marketing and outreach, helping more students and colleges discover practical, career-focused learning.</blockquote>
               </div>
             </div>
           </div>

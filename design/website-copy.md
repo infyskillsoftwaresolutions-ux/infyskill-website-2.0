@@ -110,9 +110,9 @@ Text: We saw a gap between what colleges teach and what companies expect. Talent
 5. Our own platforms, InfyTrak and InfyQuiz, to practise and measure progress.
 
 ### Leadership
-- **V. Samara Simha Reddy — Founder & CEO** `[IMAGE: simhaReddy.jpeg]`
+- **V. Samara Simha Reddy — Director & CEO** `[IMAGE: simhaReddy.jpeg]`
   Quote: "Our vision was simple: help students get job-ready before they graduate."
-- **Mr. Narasimha Varma — Director** `[IMAGE: narasimha-varma.jpeg]`
+- **Mr. Narasimha Varma — Chief Marketing Officer (CMO)** `[IMAGE: narasimha-varma.jpeg]`
   Text: Guides InfySkill's vision of empowering students with practical skills, industry knowledge and meaningful career opportunities.
 
 `[CONFIRM: add trainers or core team members? Name, role, photo.]`
