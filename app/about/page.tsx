@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { CtaBand, Page, PageHero, Photo, SectionHead, StatsBar } from '@/components/blocks';
-import { recognitions } from '@/lib/site';
+import { RecognitionLogos } from '@/components/Testimonials';
 
 export const metadata: Metadata = {
   title: 'About us — our story, mission and team',
@@ -142,12 +142,7 @@ export default function AboutPage() {
       <section className="is-section soft">
         <div className="is-wrap">
           <SectionHead center eyebrow="Recognitions" title={<>Registered, certified <em>and trusted.</em></>} />
-          <div className="is-rg six">
-            {recognitions.map(([name, note]) => (
-              <div key={name} style={{ background: '#fff' }}>{name}<small>{note}</small></div>
-            ))}
-          </div>
-          <p className="is-note" style={{ textAlign: 'center' }}>Certificate images will be added here.</p>
+          <RecognitionLogos />
         </div>
       </section>
 

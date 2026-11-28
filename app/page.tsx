@@ -2,7 +2,8 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { CompanyLogos, CourseCard, CtaBand, EventGallery, Journey, Page, SectionHead, StatsBar, Why } from '@/components/blocks';
 import { allCourses } from '@/lib/courses';
-import { recognitions, site } from '@/lib/site';
+import Testimonials, { RecognitionLogos } from '@/components/Testimonials';
+import { site } from '@/lib/site';
 
 const popular = ['Full Stack Web Development', 'Data Science', 'AI (Generative & Agentic)', 'Programming in Python', 'DSA with Python', 'Cyber Security & Ethical Hacking'];
 
@@ -142,6 +143,16 @@ export default function HomePage() {
 
       <section className="is-section">
         <div className="is-wrap">
+          <SectionHead center eyebrow="Student reviews" title={<>In our students&apos; <em>own words.</em></>} sub="Real feedback from students who attended our courses and bootcamps." />
+          <Testimonials limit={3} />
+          <div className="is-actions" style={{ justifyContent: "center" }}>
+            <Link className="is-btn is-btn-line" href="/students#reviews">Read more student reviews →</Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="is-section">
+        <div className="is-wrap">
           <div className="is-band">
             <div>
               <span className="is-eyebrow on-white">For colleges</span>
@@ -205,11 +216,8 @@ export default function HomePage() {
 
       <section className="is-section" style={{ paddingBottom: 0 }}>
         <div className="is-wrap">
-          <div className="is-rg six">
-            {recognitions.map(([name, note]) => (
-              <div key={name}>{name}<small>{note}</small></div>
-            ))}
-          </div>
+          <SectionHead center eyebrow="Recognitions" title={<>Registered, certified <em>and trusted.</em></>} />
+          <RecognitionLogos />
         </div>
       </section>
 

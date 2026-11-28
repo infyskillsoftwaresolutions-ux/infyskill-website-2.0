@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { CtaBand, Faq, Page, PageHero, Photo, SectionHead, Why } from '@/components/blocks';
 import { site } from '@/lib/site';
+import Testimonials from '@/components/Testimonials';
 
 export const metadata: Metadata = {
   title: 'For students — your roadmap from first year to first job',
@@ -111,7 +112,12 @@ export default function StudentsPage() {
         </div>
       </section>
 
-      {/* Student stories section hidden until real testimonials are available. */}
+      <section className="is-section soft" id="reviews">
+        <div className="is-wrap">
+          <SectionHead center eyebrow="Student reviews" title={<>What our students <em>say about us.</em></>} sub="Feedback shared by students after our courses and bootcamps." />
+          <Testimonials />
+        </div>
+      </section>
 
       <section className="is-section">
         <div className="is-wrap">
