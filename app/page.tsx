@@ -102,7 +102,7 @@ export default function HomePage() {
           <div className="is-grid-3">
             {[
               { img: 'events/college-html-javascript-class.jpg', tag: 'For students', title: 'InfySkill Academy', text: 'Live online courses in AI, data, software, web and cloud. New batches every month.', href: '/academy', cta: 'Explore courses' },
-              { img: 'events/vignan-certificates-of-appreciation.jpg', tag: 'For colleges', title: 'Campus programmes', text: 'CRT, FDPs, workshops, guest lectures, project guidance and assessment for your campus.', href: '/colleges', cta: 'Partner with us' },
+              { img: 'events/college-library-whiteboard-session.jpg', tag: 'For colleges', title: 'Campus programmes', text: 'CRT, FDPs, workshops, guest lectures, project guidance and assessment for your campus.', href: '/colleges', cta: 'Partner with us' },
               { img: 'events/college-lab-session-projector.jpg', tag: 'For institutions', title: 'InfySkill products', text: 'InfyTrak for placement assessment and InfyQuiz for live classroom quizzes.', href: '/products', cta: 'See our products' },
             ].map(p => (
               <Link className="is-svc" href={p.href} key={p.title}>
