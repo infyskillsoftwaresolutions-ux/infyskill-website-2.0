@@ -11,17 +11,17 @@ export const metadata: Metadata = {
 export default function PortfolioBuilderPage() {
   return (
     <Page>
-      <section className="is-phero" style={{ paddingBottom: 40 }}>
+      <section className="is-phero" style={{ padding: "40px 0 28px" }}>
         <div className="is-wrap">
           <nav className="is-crumb" aria-label="Breadcrumb">
             <Link href="/student-tools">Student tools</Link>
             <span aria-hidden="true">/</span>
           </nav>
           <span className="is-eyebrow">Free · No login · No coding</span>
-          <h1 className="is-h1" style={{ margin: '18px 0 14px', fontSize: 'clamp(34px, 4vw, 52px)' }}>
+          <h1 className="is-h1" style={{ margin: '14px 0 10px', fontSize: 'clamp(30px, 3.4vw, 44px)' }}>
             Portfolio <em>Website Builder</em>
           </h1>
-          <p className="is-lead">Show recruiters what you have built. Add your projects and skills, pick a theme and download your own portfolio website.</p>
+          <p className="is-lead">Fill in 5 quick steps, pick a theme and download your own portfolio website. Show recruiters what you have built.</p>
         </div>
       </section>
 
