@@ -25,9 +25,17 @@ export type Resume = {
 export type TemplateId = 'classic' | 'modern' | 'compact';
 
 export const templates: { id: TemplateId; label: string; note: string }[] = [
-  { id: 'classic', label: 'Classic', note: 'Simple and easy for hiring software to read' },
-  { id: 'modern', label: 'Modern', note: 'Clean layout with a blue accent' },
-  { id: 'compact', label: 'Compact', note: 'Fits more on one page for freshers' },
+  { id: "modern", label: "Modern", note: "Two columns with a coloured sidebar" },
+  { id: "classic", label: "Classic", note: "Single column, easy for hiring software to read" },
+  { id: "compact", label: "Compact", note: "Fits more on one page for freshers" },
+];
+
+export const accents = [
+  { label: "InfySkill blue", value: "#3f5bf0" },
+  { label: "Navy", value: "#1e3a8a" },
+  { label: "Teal", value: "#0f766e" },
+  { label: "Maroon", value: "#9f1239" },
+  { label: "Charcoal", value: "#1f2937" },
 ];
 
 export const emptyResume: Resume = {
@@ -101,3 +109,21 @@ export const list = (text: string) =>
     .split(/[,\n]/)
     .map(s => s.trim())
     .filter(Boolean);
+
+/** How complete the resume is (0–100), which steps are done, and the next thing to add. */
+export function scoreResume(r: Resume): { value: number; done: string[]; tip: string } {
+  const done: string[] = [];
+  let value = 0;
+  const tips: string[] = [];
+  const personal = [r.name, r.email, r.phone].every(Boolean);
+  if (personal) { done.push("personal"); value += 20; } else tips.push("Add your name, email and phone.");
+  if (r.summary.trim().length >= 60) { done.push("summary"); value += 15; } else tips.push("Write a 2–3 line profile summary.");
+  if (list(r.skills).length >= 5) { done.push("skills"); value += 15; } else tips.push("Add at least 5 skills.");
+  if (r.education.some(e => e.degree && e.school)) { done.push("education"); value += 15; } else tips.push("Add your current degree and college.");
+  if (r.experience.some(e => e.role)) { done.push("experience"); value += 10; } else tips.push("Add an internship, if you have one.");
+  const projects = r.projects.filter(p => p.name && lines(p.points).length);
+  if (projects.length >= 1) { done.push("projects"); value += projects.length >= 2 ? 15 : 10; } else tips.push("Add a project with 2–3 highlights.");
+  if (lines(r.certifications).length || lines(r.achievements).length) { done.push("extras"); value += 10; } else tips.push("Add a certification or achievement.");
+  value = Math.min(100, value);
+  return { value, done, tip: value >= 90 ? "Looks strong! Download it and keep it updated." : tips[0] ?? "" };
+}
