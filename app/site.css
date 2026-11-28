@@ -442,3 +442,8 @@ body {
   .is-milestones .is-jstep:nth-child(4n)::after { display: grid; }
   .is-milestones .is-jstep:last-child::after { display: none; }
 }
+
+/* Dropdown: invisible bridge over the gap between button and menu, so hover isn't lost. */
+.is-dd-panel { z-index: 1001; }
+.is-dd-panel::before { content: ''; position: absolute; left: 0; right: 0; top: -14px; height: 14px; }
+.is-dd-panel a:focus-visible { background: var(--is-soft); }

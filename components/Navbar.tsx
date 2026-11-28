@@ -21,6 +21,19 @@ export default function Navbar() {
   const [openGroup, setOpenGroup] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const navRef = useRef<HTMLElement>(null);
+  const hovering = useRef(false);
+  const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  // A short delay before closing lets the mouse travel from the button to the menu
+  // (or cut a corner) without the menu disappearing.
+  function cancelClose() {
+    if (closeTimer.current) clearTimeout(closeTimer.current);
+    closeTimer.current = null;
+  }
+  function scheduleClose() {
+    cancelClose();
+    closeTimer.current = setTimeout(() => setOpenGroup(null), 200);
+  }
 
   // Close menus when the route changes.
   const [lastPath, setLastPath] = useState(pathname);
@@ -45,6 +58,7 @@ export default function Navbar() {
     return () => {
       document.removeEventListener('pointerdown', onPointer);
       document.removeEventListener('keydown', onKey);
+      if (closeTimer.current) clearTimeout(closeTimer.current);
     };
   }, []);
 
@@ -62,14 +76,28 @@ export default function Navbar() {
                 key={item.label}
                 className="is-dd"
                 data-open={openGroup === item.label}
-                onMouseEnter={() => setOpenGroup(item.label)}
-                onMouseLeave={() => setOpenGroup(null)}
+                onPointerEnter={event => {
+                  if (event.pointerType !== 'mouse') return;
+                  hovering.current = true;
+                  cancelClose();
+                  setOpenGroup(item.label);
+                }}
+                onPointerLeave={event => {
+                  if (event.pointerType !== 'mouse') return;
+                  hovering.current = false;
+                  scheduleClose();
+                }}
               >
                 <button
                   type="button"
                   className="is-nav-trigger"
                   aria-expanded={openGroup === item.label}
-                  onClick={() => setOpenGroup(openGroup === item.label ? null : item.label)}
+                  aria-haspopup="true"
+                  onClick={() =>
+                    // With a mouse the menu is already open on hover, so a click keeps it open.
+                    // Touch and keyboard users toggle it.
+                    setOpenGroup(open => (open === item.label && !hovering.current ? null : item.label))
+                  }
                 >
                   {item.label}
                   <Chevron />
