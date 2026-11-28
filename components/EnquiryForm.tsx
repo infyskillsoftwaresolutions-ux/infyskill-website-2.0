@@ -24,6 +24,13 @@ type Status = { type: 'ok' | 'err'; text: string; fallback?: boolean } | null;
 export default function EnquiryForm({ defaultTopic }: { defaultTopic?: string }) {
   // Student-facing topics default the "I am a" field to Student.
   const studentTopics = ['Free counselling call', 'Course enquiry', 'Project guidance', 'Internships', 'Certificate verification'];
+  const placeholders: Record<string, string> = {
+    Internships: 'The role you want, your year and branch, skills and when you can start…',
+    'Project guidance': 'Your project idea, department, team size and submission date…',
+    'Free counselling call': 'Your year, branch and what you want to learn or achieve…',
+    'Course enquiry': 'Which course, your year and branch, preferred language (English / Telugu)…',
+    'Certificate verification': 'Certificate ID and the name printed on it…',
+  };
   const initialTopic = defaultTopic && enquiryTopics.includes(defaultTopic) ? defaultTopic : enquiryTopics[0];
   const [sending, setSending] = useState(false);
   const [status, setStatus] = useState<Status>(null);
@@ -100,7 +107,7 @@ export default function EnquiryForm({ defaultTopic }: { defaultTopic?: string })
       </div>
       <label>
         Message *
-        <textarea name="message" required minLength={5} placeholder="Student numbers, preferred dates, what you would like to see…" />
+        <textarea name="message" required minLength={5} placeholder={placeholders[initialTopic] ?? 'Student numbers, preferred dates, what you would like to see…'} />
       </label>
       <label className="hp" aria-hidden="true">
         Website
