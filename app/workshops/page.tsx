@@ -28,8 +28,8 @@ export default function WorkshopsPage() {
         eyebrow="Workshops & bootcamps"
         title={<>Learn it in a day. <em>Build it</em> by the end.</>}
         lead="Short, hands-on sessions where students go from concepts to a working result, run on your campus or online."
-        image="/images/image20.jpg"
-        imageAlt="Students attending an InfySkill workshop in a seminar hall"
+        image="/images/events/vignan-android-games-workshop-2023.jpg"
+        imageAlt="Students at a two-day InfySkill workshop on Android games monetisation"
         actions={
           <>
             <Link className="is-btn is-btn-blue" href="/contact?topic=Workshop">Book a workshop →</Link>

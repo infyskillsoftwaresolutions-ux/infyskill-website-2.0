@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { CompanyLogos, CourseCard, CtaBand, Journey, Page, SectionHead, StatsBar, Why } from '@/components/blocks';
+import { CompanyLogos, CourseCard, CtaBand, EventGallery, Journey, Page, SectionHead, StatsBar, Why } from '@/components/blocks';
 import { allCourses } from '@/lib/courses';
 import { recognitions, site } from '@/lib/site';
 
@@ -94,9 +94,9 @@ export default function HomePage() {
           <SectionHead center eyebrow="What we do" title={<>One company, <em>three ways</em> to help.</>} />
           <div className="is-grid-3">
             {[
-              { img: 'image05.jpg', tag: 'For students', title: 'InfySkill Academy', text: 'Live online courses in AI, data, software, web and cloud. New batches every month.', href: '/academy', cta: 'Explore courses' },
-              { img: 'image18.jpg', tag: 'For colleges', title: 'Campus programmes', text: 'CRT, FDPs, workshops, guest lectures, project guidance and assessment for your campus.', href: '/colleges', cta: 'Partner with us' },
-              { img: 'image14.jpg', tag: 'For institutions', title: 'InfySkill products', text: 'InfyTrak for placement assessment and InfyQuiz for live classroom quizzes.', href: '/products', cta: 'See our products' },
+              { img: 'events/mandava-python-lab-session.jpg', tag: 'For students', title: 'InfySkill Academy', text: 'Live online courses in AI, data, software, web and cloud. New batches every month.', href: '/academy', cta: 'Explore courses' },
+              { img: 'events/vignan-certificates-of-appreciation.jpg', tag: 'For colleges', title: 'Campus programmes', text: 'CRT, FDPs, workshops, guest lectures, project guidance and assessment for your campus.', href: '/colleges', cta: 'Partner with us' },
+              { img: 'events/college-lab-session-projector.jpg', tag: 'For institutions', title: 'InfySkill products', text: 'InfyTrak for placement assessment and InfyQuiz for live classroom quizzes.', href: '/products', cta: 'See our products' },
             ].map(p => (
               <Link className="is-svc" href={p.href} key={p.title}>
                 <div className="img">
@@ -148,7 +148,7 @@ export default function HomePage() {
               </div>
             </div>
             <div className="is-photo" style={{ height: 380, position: 'relative' }}>
-              <Image src="/images/image17.jpg" alt="Students at an InfySkill programme in a college auditorium" fill sizes="(max-width: 1080px) 100vw, 45vw" style={{ objectFit: 'cover' }} />
+              <Image src="/images/events/vignan-group-photo-auditorium-1.jpg" alt="InfySkill team with students after a campus programme" fill sizes="(max-width: 1080px) 100vw, 45vw" style={{ objectFit: 'cover' }} />
             </div>
           </div>
         </div>
@@ -177,6 +177,20 @@ export default function HomePage() {
               </div>
             </article>
           </div>
+        </div>
+      </section>
+
+      <section className="is-section">
+        <div className="is-wrap">
+          <SectionHead center eyebrow="On campus with InfySkill" title={<>Real programmes. <em>Real students.</em></>} sub="A few moments from the talks, workshops and events we have run at partner colleges." />
+          <EventGallery
+            photos={[
+              { src: "/images/events/vignan-entrepreneurship-talk-2023.jpg", caption: "Entrepreneurship talk", place: "Vignan's Institute of Engineering for Women · May 2023" },
+              { src: "/images/events/vignan-national-techfest-group-photo.jpg", caption: "National-level techfest", place: "Vignan's Institute of Engineering for Women" },
+              { src: "/images/events/vignan-certificate-presentation-stage.jpg", caption: "Certificates for participants", place: "Vignan's Institute of Engineering for Women" },
+              { src: "/images/events/college-classroom-interaction.jpg", caption: "Interactive classroom session", place: "Partner college" },
+            ]}
+          />
         </div>
       </section>
 

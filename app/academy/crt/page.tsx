@@ -33,7 +33,7 @@ export default function CrtPage() {
         eyebrow="Campus Recruitment Training"
         title={<>Get your final years <em>placement-ready.</em></>}
         lead="Structured preparation for aptitude, reasoning, verbal, technical and coding rounds, with mock tests and interview practice that mirror real company drives."
-        image="/images/image16.jpg"
+        image="/images/events/mandava-lab-session-students.jpg"
         imageAlt="Students practising in a college computer lab during campus recruitment training"
         actions={
           <>
@@ -68,7 +68,7 @@ export default function CrtPage() {
 
       <section className="is-section">
         <div className="is-wrap is-split">
-          <Photo src="/images/image09.jpg" alt="College faculty and InfySkill trainers at a training programme" />
+          <Photo src="/images/events/vignan-classroom-about-infyskill.jpg" alt="An InfySkill trainer introducing a training programme in a college classroom" />
           <div>
             <span className="is-eyebrow">How it works</span>
             <h2 className="is-h2" style={{ marginTop: 16 }}>Measured from <em>day one.</em></h2>

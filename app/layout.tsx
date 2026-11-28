@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     type: 'website',
     siteName: 'InfySkill',
     locale: 'en_IN',
-    images: ['/images/image17.jpg'],
+    images: ['/images/events/vignan-infyskill-session-auditorium.jpg'],
   },
 };
 

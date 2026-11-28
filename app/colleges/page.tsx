@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { CtaBand, Faq, Page, PageHero, SectionHead, StatsBar } from '@/components/blocks';
+import { CtaBand, EventGallery, Faq, Page, PageHero, SectionHead, StatsBar } from '@/components/blocks';
 
 export const metadata: Metadata = {
   title: 'For colleges — CRT, FDP, workshops & more',
@@ -77,7 +77,7 @@ export default function CollegesPage() {
             <Link className="is-card" href="/contact?topic=College partnership" style={{ background: 'var(--is-blue)', color: '#fff', borderColor: 'transparent', display: 'grid', alignContent: 'center' }}>
               <h3 style={{ color: '#fff' }}>Need something else?</h3>
               <p style={{ color: 'rgba(255,255,255,.85)' }}>Tell us what your students need and we&apos;ll design a programme.</p>
-              <p style={{ marginTop: 14, fontWeight: 700 }}>Talk to us →</p>
+              <p style={{ marginTop: 14, fontWeight: 700, color: '#fff' }}>Talk to us →</p>
             </Link>
           </div>
         </div>
@@ -118,9 +118,24 @@ export default function CollegesPage() {
         </div>
       </section>
 
+      <section className="is-section soft">
+        <div className="is-wrap">
+          <SectionHead center eyebrow="From our campus programmes" title={<>Trainers in the room, <em>students at work.</em></>} />
+          <div className="three-wrap">
+            <EventGallery
+              photos={[
+                { src: "/images/image06.jpg", caption: "Technical session in the auditorium", place: "Partner college" },
+                { src: "/images/image08.jpg", caption: "Hands-on lab training", place: "Partner college" },
+                { src: "/images/image15.jpg", caption: "Coding practice in the lab", place: "Partner college" },
+              ]}
+            />
+          </div>
+        </div>
+      </section>
+
       {/* Partner colleges section intentionally hidden until real names and logos are shared. */}
 
-      <section className="is-section soft">
+      <section className="is-section">
         <div className="is-wrap">
           <SectionHead center eyebrow="Questions" title="Frequently asked questions" />
           <Faq items={faqs} />

@@ -35,8 +35,8 @@ export default function AboutPage() {
         eyebrow="About InfySkill"
         title={<>We help students become <em>job-ready</em> before they graduate.</>}
         lead="Today every student needs more than one skill. InfySkill EduTech Pvt. Ltd. helps students build those skills during their college years, gain real experience and walk into placements with confidence."
-        image="/images/image04.jpg"
-        imageAlt="InfySkill team with a large group of students at a partner college"
+        image="/images/events/vignan-group-photo-auditorium-2.jpg"
+        imageAlt="InfySkill team with a large group of students after a campus programme"
         actions={
           <>
             <Link className="is-btn is-btn-blue" href="/academy">Explore courses →</Link>
@@ -48,7 +48,7 @@ export default function AboutPage() {
 
       <section className="is-section">
         <div className="is-wrap is-split">
-          <Photo src="/images/image12.jpg" alt="Students with InfySkill trainers after a session" />
+          <Photo src="/images/events/vignan-infyskill-team-with-faculty.jpg" alt="InfySkill team with college faculty" />
           <div>
             <span className="is-eyebrow">Our story</span>
             <h2 className="is-h2" style={{ marginTop: 16 }}>Why <em>we started.</em></h2>
@@ -155,7 +155,7 @@ export default function AboutPage() {
         <div className="is-wrap">
           <SectionHead center eyebrow="Gallery" title={<>Moments from <em>our campuses.</em></>} />
           <div className="is-grid-3">
-            {['image17.jpg', 'image07.jpg', 'image20.jpg', 'image16.jpg', 'events/vignan-group-photo-auditorium-2.jpg', 'image22.jpg'].map(file => (
+            {['events/vignan-group-photo-conference.jpg', 'events/vignan-certificate-of-excellence-award.jpg', 'events/college-library-whiteboard-session.jpg', 'image04.jpg', 'image22.jpg', 'image09.jpg'].map(file => (
               <Photo key={file} src={`/images/${file}`} alt="InfySkill event at a partner college" className="is-photo gal" sizes="(max-width: 720px) 100vw, 400px" />
             ))}
           </div>

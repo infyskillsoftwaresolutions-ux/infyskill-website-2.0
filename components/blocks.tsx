@@ -252,3 +252,24 @@ export function Why({ items }: { items: [string, string, string][] }) {
     </div>
   );
 }
+
+export type EventPhoto = { src: string; caption: string; place?: string };
+
+/** Real programme photos with captions — proof that we deliver on campus. */
+export function EventGallery({ photos }: { photos: EventPhoto[] }) {
+  return (
+    <div className="is-events">
+      {photos.map(p => (
+        <figure key={p.src}>
+          <div className="ph">
+            <Image src={p.src} alt={`${p.caption}${p.place ? ` at ${p.place}` : ''}`} fill sizes="(max-width: 720px) 100vw, (max-width: 1080px) 50vw, 300px" style={{ objectFit: 'cover' }} />
+          </div>
+          <figcaption>
+            <b>{p.caption}</b>
+            {p.place && <span>{p.place}</span>}
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  );
+}
