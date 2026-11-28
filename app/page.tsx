@@ -41,7 +41,7 @@ export default function HomePage() {
 
           <div className="is-visual">
             <div className="is-visual-photo">
-              <Image src="/images/image10.jpg" alt="An InfySkill trainer teaching students in a college computer lab" fill priority sizes="(max-width: 1080px) 100vw, 52vw" style={{ objectFit: 'cover' }} />
+              <Image src="/images/events/vignan-infyskill-session-auditorium.jpg" alt="An InfySkill trainer leading a session for students at Vignan's Institute of Engineering for Women" fill priority sizes="(max-width: 1080px) 100vw, 52vw" style={{ objectFit: 'cover', objectPosition: '12% 70%' }} />
             </div>
             <div className="is-float is-f-quiz" style={{ width: 236 }}>
               <div className="row">
