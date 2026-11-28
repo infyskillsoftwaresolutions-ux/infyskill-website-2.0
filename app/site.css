@@ -492,3 +492,4 @@ body {
 .is-tagline .o { color: var(--is-orange); }
 .is-hero .is-tagline { margin: 0 0 22px; }
 @media (max-width: 720px) { .is-hero .is-tagline { font-size: 15.5px; gap: 4px 7px; flex-wrap: nowrap; white-space: nowrap; } } @media (max-width: 350px) { .is-hero .is-tagline { font-size: 14px; } }
+.is-svc .img img { object-position: 50% 72%; }

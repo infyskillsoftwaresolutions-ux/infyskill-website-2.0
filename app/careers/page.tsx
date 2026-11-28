@@ -34,8 +34,8 @@ export default function CareersPage() {
         eyebrow="Careers at InfySkill"
         title={<>Build careers <em>while you build yours.</em></>}
         lead="Join a young, fast-growing team helping thousands of students become job-ready."
-        image="/images/events/college-html-javascript-class.jpg"
-        imageAlt="An InfySkill technical trainer teaching an HTML and JavaScript class"
+        image="/images/events/mandava-python-lab-session.jpg"
+        imageAlt="An InfySkill technical trainer teaching a Python class in a college lab"
         actions={
           <>
             <Link className="is-btn is-btn-blue" href="#apply">Apply now →</Link>
