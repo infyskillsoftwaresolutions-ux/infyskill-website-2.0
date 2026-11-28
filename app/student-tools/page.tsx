@@ -2,56 +2,12 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { CtaBand, Faq, Page, SectionHead } from '@/components/blocks';
 import { site } from '@/lib/site';
+import { CodeMini, PortfolioMini, ResumeMini } from '@/components/ToolMinis';
 
 export const metadata: Metadata = {
   title: 'Free student tools — resume, portfolio and code editor',
   description: 'Free tools for students: ATS-friendly Resume Builder, Portfolio Website Builder, Online Code Editor, InfyQuiz and certificate verification. No login needed.',
 };
-
-/* ---------- Mini previews drawn with CSS (no images to load) ---------- */
-function ResumeMini() {
-  return (
-    <div className="st-mini st-mini-resume" aria-hidden="true">
-      <div className="st-paper">
-        <div className="st-ph-head"><b /><i /><i className="s" /></div>
-        <div className="st-ph-cols">
-          <div className="st-ph-side"><i /><i /><i className="s" /><span /><span /><span /></div>
-          <div className="st-ph-main"><em /><i /><i /><i className="s" /><em /><i /><i className="s" /></div>
-        </div>
-      </div>
-      <span className="st-chip ok">✓ ATS-friendly</span>
-    </div>
-  );
-}
-
-function PortfolioMini() {
-  return (
-    <div className="st-mini st-mini-portfolio" aria-hidden="true">
-      <div className="st-browser">
-        <div className="st-bar"><span /><span /><span /><i>yourname.github.io</i></div>
-        <div className="st-site">
-          <div className="st-site-hero"><div><b /><i /><i className="s" /><span className="st-btns"><em /><em className="o" /></span></div><div className="st-blob" /></div>
-          <div className="st-site-cards"><span /><span /><span /></div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function CodeMini() {
-  return (
-    <div className="st-mini st-mini-code" aria-hidden="true">
-      <div className="st-ide">
-        <div className="st-ide-bar"><span className="st-py">Py</span><i>main.py</i><span className="st-run">▶ Run</span></div>
-        <div className="st-code">
-          <div><span className="k">for</span> i <span className="k">in</span> <span className="f">range</span>(<span className="n">3</span>):</div>
-          <div className="ind"><span className="f">print</span>(<span className="s">&quot;Hello&quot;</span>, i)</div>
-        </div>
-        <div className="st-term"><div>Hello 0</div><div>Hello 1</div><div>Hello 2</div></div>
-      </div>
-    </div>
-  );
-}
 
 const mainTools = [
   {
