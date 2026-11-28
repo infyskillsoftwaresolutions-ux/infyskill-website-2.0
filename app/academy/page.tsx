@@ -37,8 +37,9 @@ export default function AcademyPage() {
         eyebrow="InfySkill Academy"
         title={<>Live online courses that make you <em>job-ready.</em></>}
         lead="15 courses in AI, data, software, web and cloud. Learn live with expert trainers in English and Telugu, practise on real projects, and get support for a full year."
-        image="/images/image16.jpg"
-        imageAlt="Students practising in a computer lab during an InfySkill course"
+        image="/images/events/vignan-data-science-workshop-auditorium.jpg"
+        imageAlt="Students learning data science on their laptops at an InfySkill workshop"
+        imagePosition="50% 80%"
         actions={
           <>
             <Link className="is-btn is-btn-blue" href="/contact?topic=Free counselling call">Book a free counselling call →</Link>

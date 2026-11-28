@@ -41,6 +41,7 @@ export function PageHero({
   actions,
   image,
   imageAlt,
+  imagePosition,
   crumb,
   tone,
   aside,
@@ -52,6 +53,7 @@ export function PageHero({
   actions?: ReactNode;
   image?: string;
   imageAlt?: string;
+  imagePosition?: string;
   crumb?: [string, string];
   tone?: 'trak' | 'quiz';
   aside?: ReactNode;
@@ -73,7 +75,7 @@ export function PageHero({
           {actions && <div className="is-actions">{actions}</div>}
           {children}
         </div>
-        {aside ?? (image ? <Photo src={image} alt={imageAlt ?? ''} priority /> : null)}
+        {aside ?? (image ? <Photo src={image} alt={imageAlt ?? ''} priority position={imagePosition} /> : null)}
       </div>
     </section>
   );
