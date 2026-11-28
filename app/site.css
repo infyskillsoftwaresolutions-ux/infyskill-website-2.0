@@ -516,3 +516,68 @@ body {
 .ce-out pre { flex: 1; margin: 0; padding: 12px 14px; font: 14px/1.5 ui-monospace, Consolas, monospace; white-space: pre-wrap; word-break: break-word; overflow: auto; background: #0f172a; color: #e2e8f0; min-height: 200px; }
 .ce-note { font-size: 13px; color: var(--is-muted); margin: 12px 4px 0 !important; }
 @media (max-width: 900px) { .ce-grid { grid-template-columns: 1fr; } .ce-side { grid-template-rows: 120px auto; } }
+
+/* ---------- Resume Builder ---------- */
+.rb { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 28px; align-items: start; }
+.rb-top { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+.rb-group { background: #fff; border: 1px solid var(--is-line); border-radius: 18px; margin-bottom: 12px; overflow: hidden; }
+.rb-group summary { cursor: pointer; list-style: none; padding: 16px 20px; font-weight: 800; font-size: 16px; display: flex; justify-content: space-between; }
+.rb-group summary::-webkit-details-marker { display: none; }
+.rb-group summary::after { content: '+'; color: var(--is-blue); font-size: 20px; line-height: 1; }
+.rb-group[open] summary::after { content: '–'; }
+.rb-tip { margin: -4px 20px 10px !important; font-size: 13px; color: var(--is-muted); }
+.rb-fields { padding: 0 20px 18px; display: grid; gap: 12px; }
+.rb-two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.rb label { display: grid; gap: 6px; font-size: 13px; font-weight: 700; color: #3a4256; }
+.rb input, .rb textarea { font: 500 14.5px/1.45 var(--font-sans), sans-serif; padding: 10px 12px; border: 1.5px solid var(--is-line); border-radius: 10px; width: 100%; color: var(--is-text); background: #fff; }
+.rb input:focus, .rb textarea:focus { outline: none; border-color: var(--is-blue); box-shadow: 0 0 0 3px var(--is-blue-soft); }
+.rb textarea { resize: vertical; }
+.rb-item { border: 1px dashed var(--is-line); border-radius: 14px; padding: 14px; display: grid; gap: 10px; }
+.rb-add { justify-self: start; font: 700 14px var(--font-sans), sans-serif; color: var(--is-blue); background: var(--is-blue-soft); border: 0; padding: 10px 14px; border-radius: 10px; cursor: pointer; }
+.rb-remove { justify-self: end; font: 600 13px var(--font-sans), sans-serif; color: #c0392b; background: none; border: 0; cursor: pointer; }
+.rb-preview { position: sticky; top: 96px; }
+.rb-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
+.rb-templates { display: flex; gap: 6px; }
+.rb-templates button { font: 700 14px var(--font-sans), sans-serif; padding: 10px 14px; border-radius: 10px; border: 1px solid var(--is-line); background: #fff; cursor: pointer; }
+.rb-templates button.on { background: var(--is-blue-soft); color: var(--is-blue); border-color: transparent; }
+.rb-paper-wrap { container-type: inline-size; background: #e9ecf3; border-radius: 18px; padding: 16px; max-height: calc(100vh - 200px); overflow: auto; }
+
+/* The resume sheet: sizes in em so it scales with the preview and prints at A4. */
+.rp { background: #fff; color: #1a1f2e; font-family: var(--font-sans), Arial, sans-serif; font-size: calc((100cqw - 32px) * 0.0145); padding: 2.6em 2.8em; aspect-ratio: 210 / 297; overflow: hidden; box-shadow: 0 4px 18px rgba(15,23,42,.12); line-height: 1.4; }
+.rp h1 { font-size: 2.1em; font-weight: 800; letter-spacing: -0.01em; margin: 0; }
+.rp-title { font-size: 1.05em; color: #4b5468; margin: .2em 0 0 !important; }
+.rp-contact { display: flex; flex-wrap: wrap; gap: .25em .9em; font-size: .9em; color: #4b5468; margin: .6em 0 0 !important; }
+.rp-sec { margin-top: 1.15em; }
+.rp-sec h2 { font-size: .95em; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; margin: 0 0 .45em; padding-bottom: .25em; border-bottom: 1px solid #d5d9e3; }
+.rp p { margin: 0; font-size: .95em; }
+.rp ul { margin: .25em 0 0 1.1em; padding: 0; }
+.rp li { font-size: .93em; margin: .12em 0; }
+.rp-item { margin-bottom: .6em; }
+.rp-row { display: flex; justify-content: space-between; gap: 1em; font-size: .97em; }
+.rp-row.sub { color: #4b5468; font-size: .9em; }
+.rp-row > span { white-space: nowrap; color: #4b5468; font-size: .92em; }
+.rp-at { font-weight: 500; color: #4b5468; }
+.rp-chips { display: flex; flex-wrap: wrap; gap: .35em; }
+.rp-chips span { font-size: .88em; padding: .2em .6em; border-radius: .4em; background: #eef1ff; color: #2b3a8f; }
+/* Modern: blue name and section accents */
+.rp-modern .rp-head { border-left: .35em solid #4f6bff; padding-left: .9em; }
+.rp-modern h1 { color: #2f46d6; }
+.rp-modern .rp-sec h2 { color: #2f46d6; border-bottom-color: #c9d2ff; }
+/* Compact: tighter spacing, centred header */
+.rp-compact { padding: 2em 2.2em; font-size: calc((100cqw - 32px) * 0.0135); }
+.rp-compact .rp-head { text-align: center; }
+.rp-compact .rp-contact { justify-content: center; }
+.rp-compact .rp-sec { margin-top: .8em; }
+.rp-compact .rp-sec h2 { background: #f1f3f8; border: 0; padding: .25em .5em; border-radius: .3em; }
+@media (max-width: 1080px) { .rb { grid-template-columns: 1fr; } .rb-preview { position: static; } .rb-paper-wrap { max-height: none; } }
+@media (max-width: 720px) { .rb-two { grid-template-columns: 1fr; } }
+
+/* Print only the resume, as an A4 page. */
+@media print {
+  @page { size: A4; margin: 0; }
+  body * { visibility: hidden !important; }
+  .rp, .rp * { visibility: visible !important; }
+  .rb-paper-wrap { padding: 0 !important; background: none !important; overflow: visible !important; max-height: none !important; container-type: normal; }
+  .rp { position: fixed; left: 0; top: 0; width: 210mm; height: 297mm; aspect-ratio: auto; box-shadow: none; font-size: 10.5pt; padding: 14mm 15mm; }
+  .rp-compact { font-size: 10pt; padding: 11mm 12mm; }
+}
