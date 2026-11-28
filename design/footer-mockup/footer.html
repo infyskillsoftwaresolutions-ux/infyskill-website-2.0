@@ -1,0 +1,120 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:#fff;color:#0f172a}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.pagebit{padding:56px 0 24px;text-align:center;color:#94a3b8;font-size:14px;background:#f7f8fc}
+/* CTA strip */
+.cta{position:relative;z-index:2;background:linear-gradient(#f7f8fc 50%,#0b1430 50%)}
+.cta-box{background:linear-gradient(120deg,#4f6bff,#6d5cff 60%,#8b5cf6);border-radius:24px;padding:30px 36px;display:flex;align-items:center;justify-content:space-between;gap:24px;color:#fff;box-shadow:0 24px 50px -20px rgba(79,107,255,.6)}
+.cta h3{font-size:24px;font-weight:800;letter-spacing:-.02em}
+.cta p{opacity:.9;margin-top:6px;font-size:15px}
+.cta .btns{display:flex;gap:12px;flex-shrink:0}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:999px;font-weight:700;font-size:15px;white-space:nowrap}
+.btn-w{background:#fff;color:#3b55e6}
+.btn-g{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);color:#fff}
+/* footer */
+footer{background:#0b1430;color:#aab3c9;padding:56px 0 0;font-size:15px}
+.grid{display:grid;grid-template-columns:1.5fr 1fr 1.1fr 1fr 1.3fr;gap:40px}
+.logo{display:inline-block;background:#fff;border-radius:14px;padding:10px 14px}
+.logo img{height:40px;display:block}
+.tag{color:#fff;font-weight:800;font-size:20px;letter-spacing:-.02em;margin-top:20px}
+.tag span{color:#ff8a4c}
+.blurb{margin-top:10px;line-height:1.65;max-width:320px}
+.soc{display:flex;gap:10px;margin-top:22px}
+.soc a{width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);display:grid;place-items:center;color:#fff}
+.soc svg{width:18px;height:18px;fill:currentColor}
+h4{color:#fff;font-size:15px;font-weight:700;margin-bottom:18px}
+ul{list-style:none;display:grid;gap:12px}
+li a:hover{color:#fff}
+.ct li{display:flex;gap:12px;align-items:flex-start}
+.ic{width:32px;height:32px;border-radius:10px;background:rgba(79,107,255,.18);color:#8ea0ff;display:grid;place-items:center;flex-shrink:0}
+.ic svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2}
+.ct small{display:block;font-size:12px;color:#6f7a96}
+.ct b{color:#e6eaf5;font-weight:600}
+/* trust */
+.trust{margin-top:52px;padding:22px 0;border-top:1px solid rgba(255,255,255,.08);border-bottom:1px solid rgba(255,255,255,.08);display:flex;align-items:center;gap:28px;flex-wrap:wrap}
+.trust .lbl{color:#fff;font-weight:700;font-size:14px;margin-right:4px}
+.trust .lbl small{display:block;color:#6f7a96;font-weight:500;font-size:12px}
+.badges{display:flex;gap:12px;flex-wrap:wrap;flex:1}
+.badge{background:#fff;border-radius:10px;height:46px;width:86px;display:grid;place-items:center;padding:6px}
+.badge img{max-height:34px;max-width:72px;object-fit:contain}
+.badge.wide{width:120px;overflow:hidden}.badge.wide img{max-width:108px;max-height:40px;transform:scale(1.7)}
+.stat{color:#fff;font-weight:800;font-size:22px;text-align:right}
+.stat small{display:block;color:#6f7a96;font-size:12px;font-weight:500}
+/* bottom */
+.bottom{display:flex;justify-content:space-between;align-items:center;padding:22px 0 28px;font-size:14px;gap:16px;flex-wrap:wrap}
+.legal{display:flex;gap:22px}
+.legal a:hover{color:#fff}
+.motto{color:#fff;font-weight:700}
+.motto span{color:#ff8a4c}
+.acc{display:none}
+/* mobile */
+@media (max-width:760px){
+ .wrap{padding:0 16px}
+ .cta-box{flex-direction:column;align-items:flex-start;padding:24px 22px;border-radius:20px}
+ .cta h3{font-size:20px}
+ .cta .btns{width:100%;flex-direction:column}
+ .btn{justify-content:center}
+ footer{padding-top:40px}
+ .grid{grid-template-columns:1fr;gap:0}
+ .brand{padding-bottom:24px}
+ .cols{display:none}
+ .acc{display:block;border-top:1px solid rgba(255,255,255,.08)}
+ .acc div{display:flex;justify-content:space-between;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.08);color:#fff;font-weight:700}
+ .acc div span{color:#8ea0ff;font-size:20px;line-height:1}
+ .ct{margin-top:24px}
+ .trust{flex-direction:column;align-items:flex-start;gap:14px}
+ .badge{width:70px;height:40px}
+ .stat{text-align:left}
+ .bottom{flex-direction:column;align-items:flex-start;gap:10px}
+ .legal{gap:16px}
+}
+</style></head><body>
+<div class="pagebit">… end of page content …</div>
+<section class="cta"><div class="wrap"><div class="cta-box">
+ <div><h3>Not sure which course is right for you?</h3><p>Book a free counselling call. We'll give you a personal roadmap in English or Telugu.</p></div>
+ <div class="btns"><a class="btn btn-w" href="#">Book a free call →</a><a class="btn btn-g" href="#"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.2-.7-2.7-1.1-4.4-3.8-4.5-4-.1-.2-1.1-1.4-1.1-2.7s.7-1.9.9-2.2c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg> WhatsApp us</a></div>
+</div></div></section>
+<footer><div class="wrap">
+ <div class="grid">
+  <div class="brand">
+   <a class="logo" href="#"><img src="../../public/images/infyskill-logo.png" alt="InfySkill"></a>
+   <p class="tag">Make your college years <span>count.</span></p>
+   <p class="blurb">Live courses, real internships and placement support for college students, from 1st year to final year.</p>
+   <div class="soc">
+    <a href="#" title="LinkedIn"><svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.4c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9V21H9z"/></svg></a>
+    <a href="#" title="YouTube"><svg viewBox="0 0 24 24"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1c.4-1.6.5-4.8.5-4.8s0-3.2-.5-4.8zM9.7 15.1V8.9l5.8 3.1z"/></svg></a>
+    <a href="#" title="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.2-.7-2.7-1.1-4.4-3.8-4.5-4-.1-.2-1.1-1.4-1.1-2.7s.7-1.9.9-2.2c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg></a>
+   </div>
+  </div>
+  <div class="cols"><h4>Students</h4><ul><li><a>All courses</a></li><li><a>For students</a></li><li><a>Internships</a></li><li><a>Final-year projects</a></li><li><a>Free student tools</a></li></ul></div>
+  <div class="cols"><h4>Colleges & products</h4><ul><li><a>For colleges</a></li><li><a>Workshops & webinars</a></li><li><a>InfyTrak</a></li><li><a>InfyQuiz</a></li><li><a>Book a demo</a></li></ul></div>
+  <div class="cols"><h4>Company</h4><ul><li><a>About us</a></li><li><a>Careers</a></li><li><a>Verify certificate</a></li><li><a>InfySkill Software Solutions ↗</a></li></ul></div>
+  <div class="acc"><div>Students <span>+</span></div><div>Colleges & products <span>+</span></div><div>Company <span>+</span></div></div>
+  <div class="ct"><h4>Get in touch</h4><ul>
+   <li><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><span><small>Email</small><b>info@infyskill.in</b></span></li>
+   <li><span class="ic"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span><span><small>Call / WhatsApp</small><b>+91 90800 87187</b><br><b>+91 93471 40822</b></span></li>
+   <li><span class="ic"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span><span><small>Office</small><b>Visakhapatnam, AP</b><br><a style="color:#8ea0ff;font-size:13px">Open in Maps ↗</a></span></li>
+  </ul></div>
+ </div>
+ <div class="trust">
+  <div class="lbl">Recognised & registered<small>Government and quality certifications</small></div>
+  <div class="badges">
+   <span class="badge"><img src="../../public/images/isoCert.jpeg"></span>
+   <span class="badge wide"><img src="../../public/images/dpiitCert.png"></span>
+   <span class="badge"><img src="../../public/images/msme-logo.png"></span>
+   <span class="badge"><img src="../../public/images/aicteCert.jpeg"></span>
+   <span class="badge"><img src="../../public/images/mcaCert.jpeg"></span>
+  </div>
+  <div class="stat">15,000+<small>students trained · 20+ colleges</small></div>
+ </div>
+ <div class="bottom">
+  <span>© 2026 InfySkill EduTech Pvt. Ltd. All rights reserved.</span>
+  <span class="legal"><a>Privacy policy</a><a>Terms</a><a>Refund policy</a></span>
+  <span class="motto">Learn skills <span>→</span> Get experience <span>→</span> Get placed</span>
+ </div>
+</div></footer>
+</body></html>

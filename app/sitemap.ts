@@ -22,6 +22,8 @@ const pages: [string, number][] = [
   ['/verify-certificate', 0.6],
   ['/careers', 0.6],
   ['/contact', 0.7],
+  ['/privacy', 0.3],
+  ['/terms', 0.3],
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {

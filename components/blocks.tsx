@@ -162,7 +162,7 @@ export function CtaBand({
   message?: string;
 }) {
   return (
-    <section className="is-section">
+    <section className="is-section is-ctaband">
       <div className="is-wrap">
         <div className="is-cta">
           <span className="is-eyebrow on-white">{eyebrow}</span>
