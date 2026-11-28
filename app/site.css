@@ -465,3 +465,21 @@ body {
 .is-logo img { display: block; height: 50px; width: auto; }
 .is-footer .is-logo img { height: 56px; }
 @media (max-width: 720px) { .is-logo img { height: 40px; } }
+
+/* Home hero on phones: photo stays fully visible, cards sit underneath instead of on top. */
+@media (max-width: 720px) {
+  .is-visual { height: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .is-visual-photo { position: relative; inset: auto; grid-column: 1 / -1; aspect-ratio: 4 / 3; border-radius: 24px; }
+  .is-visual .is-float { position: static; box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08); border: 1px solid var(--is-line); }
+  .is-visual .is-f-quiz { grid-column: 1 / -1; width: auto !important; order: 2; }
+  .is-visual .is-f-badge, .is-visual .is-f-trak { display: flex; width: auto; padding: 14px; gap: 10px; order: 3; }
+  .is-visual .is-f-badge .ic, .is-visual .is-f-trak .ic { width: 40px !important; height: 40px !important; font-size: 18px !important; flex: none; }
+  .is-visual .is-f-badge b, .is-visual .is-f-trak strong { font-size: 15px; }
+  .is-visual .is-f-badge span, .is-visual .is-f-trak small { font-size: 12px; }
+}
+@media (max-width: 720px) {
+  .is-visual { grid-template-columns: minmax(0, 1fr); }
+  .is-visual > * { min-width: 0; }
+  /* The stats bar right below shows the same numbers, so skip these cards on phones. */
+  .is-visual .is-f-badge, .is-visual .is-f-trak { display: none !important; }
+}
