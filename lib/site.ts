@@ -4,7 +4,12 @@
 export const site = {
   name: 'InfySkill',
   legalName: 'InfySkill EduTech Pvt. Ltd.',
-  url: process.env.NEXT_PUBLIC_APP_URL || 'https://infyskill.in',
+  // Live address of this site. Set NEXT_PUBLIC_APP_URL=https://infyskill.in once the domain points here;
+  // until then Vercel production URL is used so link previews and the sitemap point at this site.
+  url:
+    process.env.NEXT_PUBLIC_APP_URL ||
+    (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : 'https://infyskill.in'),
+  address: { street: 'Visakhapatnam', locality: 'Visakhapatnam', region: 'Andhra Pradesh', country: 'IN', lat: 17.700572362199587, lng: 83.3022558615644 },
   email: 'info@infyskill.in',
   phones: ['+91 90800 87187', '+91 93471 40822'],
   whatsapp: '919080087187',

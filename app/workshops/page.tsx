@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { CtaBand, Page, PageHero, SectionHead } from '@/components/blocks';
 
 export const metadata: Metadata = {
-  title: 'Workshops & bootcamps',
+  title: 'Workshops, bootcamps & free webinars',
   description: 'Hands-on technical workshops for students: web development, Python, machine learning, data science, Android, cybersecurity, AI, IoT, blockchain and UI/UX.',
 };
 
@@ -76,6 +76,28 @@ export default function WorkshopsPage() {
                 <p>{text}</p>
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="is-section soft" id="webinars">
+        <div className="is-wrap">
+          <SectionHead center eyebrow="Free webinars" title={<>Learn from experts, <em>free of cost.</em></>} sub="Live online sessions on resumes, placements and personal branding, with Q&A at the end. Join our WhatsApp channel to get the next dates." />
+          <div className="is-grid-3">
+            {[
+              ['📄', 'Resume Building Season', 'Learn how to build an ATS-ready resume in 4–5 powerful steps.'],
+              ['🎯', 'Placement Guidance Sessions', 'Interview preparation tips and career advice that follow course completion.'],
+              ['🌐', 'Digital Presence Mastery', 'Build your personal brand online. For registered students after training.'],
+            ].map(([icon, title, text]) => (
+              <div className="is-card" key={title}>
+                <div className="num" aria-hidden="true">{icon}</div>
+                <h3>{title}</h3>
+                <p>{text}</p>
+              </div>
+            ))}
+          </div>
+          <div className="is-actions" style={{ justifyContent: 'center' }}>
+            <a className="is-btn is-btn-blue" href="https://whatsapp.com/channel/0029VaLkBaU3LdQdb07EJs2D" target="_blank" rel="noopener noreferrer">Get webinar updates on WhatsApp ↗</a>
           </div>
         </div>
       </section>

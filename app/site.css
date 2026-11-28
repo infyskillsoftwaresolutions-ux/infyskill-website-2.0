@@ -621,7 +621,7 @@ body {
 
 /* ---------- Resume sheet (A4). Sizes in em: scales in preview, prints at A4. ---------- */
 .rp { --rp-accent: #3f5bf0; background: #fff; color: #1d2433; font-family: var(--font-sans), "Segoe UI", Arial, sans-serif; font-size: calc((100cqw - 40px) * 0.017); line-height: 1.45; aspect-ratio: 210 / 297; overflow: hidden; box-shadow: 0 12px 40px rgba(15,23,42,.14); border-radius: 4px; }
-.rp h1 { margin: 0; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; }
+.rp .rp-name { margin: 0; font-size: 2em; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; }
 .rp p { margin: 0; }
 .rp ul { margin: .3em 0 0; padding-left: 1.05em; }
 .rp li { margin: .15em 0; font-size: .93em; }
@@ -651,7 +651,7 @@ body {
 .rp-contact-list li { display: grid; grid-template-columns: 1.4em 1fr; gap: .4em; font-size: .82em; margin: 0; word-break: break-word; }
 .rp-contact-list i { font-style: normal; color: var(--rp-accent); font-weight: 800; text-align: center; }
 .rp-main { padding: 2.4em 2em 2em 1.8em; }
-.rp-modern .rp-head h1 { font-size: 2.35em; color: #111827; }
+.rp-modern .rp-head .rp-name { font-size: 2.35em; color: #111827; }
 .rp-modern .rp-head .rp-title { color: var(--rp-accent); font-weight: 700; }
 .rp-modern .rp-main .rp-sec h2 { display: flex; align-items: center; gap: .6em; }
 .rp-modern .rp-main .rp-sec h2::after { content: ''; flex: 1; height: 1px; background: color-mix(in srgb, var(--rp-accent) 30%, #fff); }
@@ -659,7 +659,7 @@ body {
 /* Classic: centred header, thin rules, single column */
 .rp-classic { padding: 2.6em 3em; }
 .rp-classic .rp-head { text-align: center; padding-bottom: 1em; border-bottom: .14em solid var(--rp-accent); }
-.rp-classic h1 { font-family: Georgia, "Times New Roman", serif; font-weight: 700; font-size: 2.3em; letter-spacing: 0; }
+.rp-classic .rp-name { font-family: Georgia, "Times New Roman", serif; font-weight: 700; font-size: 2.3em; letter-spacing: 0; }
 .rp-classic .rp-contact { justify-content: center; }
 .rp-classic .rp-sec h2 { color: #1d2433; border-bottom: 1px solid #d9dde7; padding-bottom: .3em; }
 .rp-classic .rp-chips span { background: none; padding: 0; color: #1d2433; font-weight: 500; font-size: .9em; }
@@ -718,9 +718,9 @@ body {
 /* ---------- ATS-friendly resume overrides ---------- */
 /* Standard fonts ATS tools extract cleanly; no custom letter-spacing that splits or joins words. */
 .rp { font-family: Arial, Helvetica, "Liberation Sans", sans-serif; letter-spacing: 0; word-spacing: .02em; }
-.rp *, .rp h1, .rp h2 { letter-spacing: 0 !important; }
+.rp *, .rp .rp-name, .rp h2 { letter-spacing: 0 !important; }
 .rp-sec h2 { font-size: .86em; }
-.rp-classic h1 { font-family: Georgia, "Times New Roman", serif; }
+.rp-classic .rp-name { font-family: Georgia, "Times New Roman", serif; }
 /* Separators: real text for ATS. In the contact line they show; between skill pills they are invisible. */
 .rp-sep { font-style: normal; color: #9aa1b2; }
 .rp-chips .rp-sep { color: transparent; font-size: .4em; }
@@ -728,7 +728,7 @@ body {
 /* Modern: header across the top, sidebar on the left visually, main content first in reading order. */
 .rp-modern { display: grid; grid-template-columns: 33% 1fr; grid-template-rows: auto 1fr; grid-template-areas: "head head" "side main"; }
 .rp-modern .rp-head { grid-area: head; padding: 2.1em 2.2em 1.4em; background: var(--rp-accent); color: #fff; }
-.rp-modern .rp-head h1 { color: #fff; font-size: 2.3em; }
+.rp-modern .rp-head .rp-name { color: #fff; font-size: 2.3em; }
 .rp-modern .rp-head .rp-title { color: rgba(255,255,255,.9); font-weight: 600; }
 .rp-modern .rp-head .rp-contact { color: rgba(255,255,255,.92); }
 .rp-modern .rp-head .rp-sep { color: rgba(255,255,255,.55); }
@@ -973,3 +973,15 @@ body {
 .rl-grid small { color: var(--is-muted); font-size: 12.5px; }
 @media (max-width: 1080px) { .ts-grid { grid-template-columns: 1fr 1fr; } .rl-grid { grid-template-columns: repeat(3, 1fr); } }
 @media (max-width: 720px) { .ts-grid { grid-template-columns: 1fr; } .rl-grid { grid-template-columns: 1fr 1fr; } .rl-logo { height: 70px; } }
+
+/* ---------- 404 page ---------- */
+.nf { padding: 72px 0 96px; }
+.nf-box { max-width: 760px; text-align: center; }
+.nf-code { display: block; font-size: clamp(72px, 14vw, 128px); font-weight: 800; line-height: 1; letter-spacing: -0.04em; background: linear-gradient(135deg, var(--is-blue, #4F6BFF), #8B5CF6); -webkit-background-clip: text; background-clip: text; color: transparent; margin-bottom: 12px; }
+.nf .is-lead { margin: 12px auto 28px; }
+.nf-links { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 28px; text-align: left; }
+.nf-links a { display: flex; flex-direction: column; gap: 2px; padding: 16px 18px; border: 1px solid #e5e8f0; border-radius: 14px; background: #fff; transition: border-color .15s, transform .15s; }
+.nf-links a:hover { border-color: var(--is-blue, #4F6BFF); transform: translateY(-2px); }
+.nf-links b { color: #0f172a; }
+.nf-links span { color: #64748b; font-size: 14px; }
+@media (max-width: 560px) { .nf-links { grid-template-columns: 1fr; } .nf { padding: 48px 0 72px; } }

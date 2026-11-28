@@ -144,7 +144,7 @@ export default function ResumePaper({ data, template, accent }: { data: Resume; 
     return (
       <article className="rp rp-modern" style={style} aria-label="Resume preview">
         <header className="rp-head">
-          <h1>{data.name || 'Your Name'}</h1>
+          <p className="rp-name">{data.name || 'Your Name'}</p>
           {data.title && <p className="rp-title">{data.title}</p>}
           {ContactLine}
         </header>
@@ -166,7 +166,7 @@ export default function ResumePaper({ data, template, accent }: { data: Resume; 
   return (
     <article className={`rp rp-${template}`} style={style} aria-label="Resume preview">
       <header className="rp-head">
-        <h1>{data.name || 'Your Name'}</h1>
+        <p className="rp-name">{data.name || 'Your Name'}</p>
         {data.title && <p className="rp-title">{data.title}</p>}
         {ContactLine}
       </header>

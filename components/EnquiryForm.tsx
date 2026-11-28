@@ -22,6 +22,8 @@ export const enquiryTopics = [
 type Status = { type: 'ok' | 'err'; text: string; fallback?: boolean } | null;
 
 export default function EnquiryForm({ defaultTopic }: { defaultTopic?: string }) {
+  // Student-facing topics default the "I am a" field to Student.
+  const studentTopics = ['Free counselling call', 'Course enquiry', 'Project guidance', 'Internships', 'Certificate verification'];
   const initialTopic = defaultTopic && enquiryTopics.includes(defaultTopic) ? defaultTopic : enquiryTopics[0];
   const [sending, setSending] = useState(false);
   const [status, setStatus] = useState<Status>(null);
@@ -72,7 +74,7 @@ export default function EnquiryForm({ defaultTopic }: { defaultTopic?: string })
         </label>
         <label>
           I am a
-          <select name="role" defaultValue="College / faculty">
+          <select name="role" defaultValue={studentTopics.includes(initialTopic) ? 'Student' : 'College / faculty'}>
             <option>College / faculty</option>
             <option>Placement officer</option>
             <option>Student</option>

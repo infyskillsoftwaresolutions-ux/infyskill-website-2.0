@@ -1,21 +1,114 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
-import Navbar from '@/components/Navbar';
-import Footer from '@/components/Footer';
-import '../home.css';
-import './internships.css';
+import { CtaBand, Faq, Page, PageHero, SectionHead } from '@/components/blocks';
+import EnquiryForm from '@/components/EnquiryForm';
+import { site } from '@/lib/site';
+
+export const metadata: Metadata = {
+  title: 'Internships for students',
+  description:
+    'Internships for selected InfySkill students at InfySkill Software Solutions: 2 to 6 months, free and paid options, in development, AI/ML, marketing, business development and HR.',
+};
 
 const roles = [
-  { title:'Frontend Developer Intern', category:'TECHNOLOGY', code:'</>', description:'Help build clear, responsive interfaces and turn designs into useful web experiences.', responsibilities:['Build and improve pages and reusable UI components.','Test layouts across mobile and desktop screens.','Fix interface issues and collaborate on design feedback.'], skills:['HTML & CSS','JavaScript fundamentals','Responsive design','Git basics'], helpful:'Familiarity with React and a small portfolio of web projects.' },
-  { title:'Full Stack Developer Intern', category:'TECHNOLOGY', code:'{ }', description:'Connect user interfaces, APIs and databases to build complete web applications.', responsibilities:['Develop frontend features and backend API endpoints.','Work with databases and validate application data.','Debug issues and document implementation decisions.'], skills:['HTML, CSS & JavaScript','React basics','Node.js & Express basics','SQL or MongoDB','Git basics'], helpful:'Understanding of REST APIs and a simple full-stack project.' },
-  { title:'AI/ML Intern', category:'DATA & AI', code:'AI', description:'Explore datasets, experiment with models and communicate what the results mean.', responsibilities:['Clean datasets and perform exploratory analysis.','Build and evaluate baseline machine-learning models.','Document experiments, metrics and model limitations.'], skills:['Python fundamentals','Pandas & NumPy basics','Basic statistics','Machine-learning concepts'], helpful:'Experience with Jupyter notebooks, scikit-learn and a small data project.' },
-  { title:'Digital Marketing Intern', category:'MARKETING', code:'↗', description:'Support content, campaigns and audience engagement across digital channels.', responsibilities:['Help plan and create social media content.','Research keywords, audiences and content ideas.','Track campaign performance and summarise insights.'], skills:['Clear writing & communication','Social media familiarity','Basic SEO concepts','Canva or similar design tools'], helpful:'Familiarity with analytics tools and sample content or campaign ideas.' },
-  { title:'BDE Intern', category:'BUSINESS DEVELOPMENT', code:'BD', description:'Support business development by researching prospects and communicating InfySkill’s offerings.', responsibilities:['Research potential partners and qualified prospects.','Support outreach, follow-ups and meeting coordination.','Maintain organised lead records and activity updates.'], skills:['Verbal & written communication','Research & listening skills','Spreadsheet basics','Organisation & follow-up'], helpful:'Confidence in presentations and familiarity with CRM tools.' },
-  { title:'HR Intern', category:'PEOPLE & OPERATIONS', code:'HR', description:'Help organise recruitment and people operations with clear communication and care.', responsibilities:['Support candidate sourcing and interview scheduling.','Help maintain recruitment and onboarding records.','Coordinate communication and routine HR activities.'], skills:['Professional communication','Attention to detail','Spreadsheet basics','Confidentiality & organisation'], helpful:'Understanding of recruitment stages and an interest in people operations.' },
+  { code: '</>', area: 'Technology', title: 'Frontend Developer Intern', text: 'Build responsive pages and reusable UI components, and test them on phones and laptops.', skills: ['HTML & CSS', 'JavaScript', 'Responsive design', 'Git basics'] },
+  { code: '{ }', area: 'Technology', title: 'Full Stack Developer Intern', text: 'Connect interfaces, APIs and databases to build complete web applications.', skills: ['React basics', 'Node.js & Express', 'SQL or MongoDB', 'Git basics'] },
+  { code: 'AI', area: 'Data & AI', title: 'AI/ML Intern', text: 'Clean datasets, build baseline models and explain what the results mean.', skills: ['Python', 'Pandas & NumPy', 'Basic statistics', 'ML concepts'] },
+  { code: '↗', area: 'Marketing', title: 'Digital Marketing Intern', text: 'Plan social media content, research keywords and track campaign results.', skills: ['Clear writing', 'Social media', 'Basic SEO', 'Canva'] },
+  { code: 'BD', area: 'Business', title: 'Business Development Intern', text: 'Research prospects, support outreach and keep lead records organised.', skills: ['Communication', 'Research', 'Spreadsheets', 'Follow-up'] },
+  { code: 'HR', area: 'People', title: 'HR Intern', text: 'Support sourcing, interview scheduling and onboarding records.', skills: ['Communication', 'Attention to detail', 'Spreadsheets', 'Confidentiality'] },
 ];
-const email='info@infyskill.in';
-function applyLink(role:string){return `mailto:${email}?subject=${encodeURIComponent(`Internship application — ${role}`)}&body=${encodeURIComponent(`Hello InfySkill Team,\n\nI would like to apply for the ${role} role.\n\nName:\nEducation / current year:\nRelevant skills:\nPortfolio / project links (if available):\nAvailability:\n\nI will attach my resume to this email.\n\nThank you.`)}`;}
-export default function InternshipsPage(){return <div className="premium-home ph-internships"><Navbar /><main>
-  <section className="in-hero"><div className="ph-wrap in-hero-grid"><div><p className="ph-eyebrow"><span className="ph-dot" /> INTERNSHIPS AT INFYSKILL</p><h1>Bring your curiosity.<br /><span>Build your experience.</span></h1><p className="in-lead">Explore internship roles in technology, marketing, business development and HR. Find where your interests and skills can contribute.</p><div className="ph-actions"><a className="ph-button" href="#internship-roles">Explore six roles ↓</a><a className="ph-text-link" href={`mailto:${email}`}>{email} ↗</a></div></div><div className="in-intro-card"><p className="ph-eyebrow">YOUR NEXT STEP</p><h2>Show us what<br />you’re ready to learn.</h2><p>Share your resume, relevant skills and any work you’re proud of. Projects, content samples and college experience can help tell your story.</p><div><span>01</span>Choose your role</div><div><span>02</span>Prepare your application</div><div><span>03</span>Email our team</div></div></div></section>
-  <section className="ph-section" id="internship-roles"><div className="ph-wrap"><div className="ph-section-head"><div><p className="ph-eyebrow">FIND YOUR FIT</p><h2>Different strengths.<br />Shared ambition.</h2><p>Explore the responsibilities and foundational skills for each role.</p></div></div><div className="in-role-grid">{roles.map((role,index)=><article className="in-role" key={role.title}><div className="in-role-top"><span className="in-role-icon" aria-hidden="true">{role.code}</span><span>0{index+1}</span></div><p className="in-category">{role.category}</p><h3>{role.title}</h3><p className="in-description">{role.description}</p><h4>What you’ll work on</h4><ul>{role.responsibilities.map(item=><li key={item}>{item}</li>)}</ul><h4>Required skills</h4><div className="in-skills">{role.skills.map(skill=><span key={skill}>{skill}</span>)}</div><p className="in-helpful"><strong>Helpful to have:</strong> {role.helpful}</p><a className="in-apply" href={applyLink(role.title)} aria-label={`Apply by email for ${role.title}`}>Apply by email <span aria-hidden="true">↗</span></a></article>)}</div></div></section>
-  <section className="ph-section in-application" id="how-to-apply"><div className="ph-wrap in-application-grid"><div><p className="ph-eyebrow">HOW TO APPLY</p><h2>A clear first step.</h2><p className="in-lead">Email your application to <a href={`mailto:${email}`}>{email}</a> with the role name in the subject line.</p><p className="in-note">Ask our team about current availability, duration, work location, stipend and selection details. These are confirmed during the application process.</p></div><div className="in-checklist"><h3>Include in your email</h3><ul><li>The internship role you’re applying for</li><li>Your resume and education details</li><li>Relevant skills and experience</li><li>Project, portfolio or sample-work links, if available</li><li>Your availability and preferred start date</li></ul><a className="ph-button" href={`mailto:${email}?subject=Internship%20application`}>Email your application ↗</a><p>Attach your resume before sending.</p></div></div></section>
- </main><Footer /></div>}
+
+const faqs: [string, string][] = [
+  ['Who can get an internship?', 'Internships are offered to selected and interested InfySkill students, based on their course performance, skills and the roles open at that time.'],
+  ['How long is an internship?', 'Between 2 and 6 months, depending on the role and the time you can commit.'],
+  ['Is it free or paid?', 'Both options are available. Stipend, duration and work mode are confirmed during selection.'],
+  ['Where will I work?', 'With the team at InfySkill Software Solutions on real projects. Strong interns may also be considered for roles such as support engineers.'],
+];
+
+export default function InternshipsPage() {
+  return (
+    <Page>
+      <PageHero
+        crumb={['For students', '/students']}
+        eyebrow="Internships"
+        title={<>Real work. <em>Real experience.</em></>}
+        lead={<>Selected students intern with <a href="https://infyskill.com" target="_blank" rel="noopener noreferrer">InfySkill Software Solutions</a> on live projects, the experience that makes a resume stand out.</>}
+        image="/images/image02.jpg"
+        imageAlt="InfySkill interns and team members with their ID cards"
+        imagePosition="center 35%"
+        actions={
+          <>
+            <Link className="is-btn is-btn-blue" href="#apply">Apply for an internship →</Link>
+            <Link className="is-btn is-btn-line" href="#roles">See roles</Link>
+          </>
+        }
+      >
+        <div className="is-pills">
+          <span>2–6 months</span>
+          <span>Free & paid options</span>
+          <span>Live projects</span>
+        </div>
+      </PageHero>
+
+      <section className="is-section soft" id="roles">
+        <div className="is-wrap">
+          <SectionHead center eyebrow="Internship roles" title={<>Find the role that <em>fits you.</em></>} sub="Openings change through the year. Apply for the role you are most interested in and we will tell you what is available." />
+          <div className="is-grid-3">
+            {roles.map(r => (
+              <div className="is-card" key={r.title}>
+                <div className="num" aria-hidden="true">{r.code}</div>
+                <small style={{ color: 'var(--is-blue)', fontWeight: 700, textTransform: 'uppercase', fontSize: 12 }}>{r.area}</small>
+                <h3>{r.title}</h3>
+                <p>{r.text}</p>
+                <div className="is-pills" style={{ marginTop: 14 }}>
+                  {r.skills.map(s => <span key={s}>{s}</span>)}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="is-section" id="apply">
+        <div className="is-wrap is-split" style={{ alignItems: 'start' }}>
+          <div>
+            <span className="is-eyebrow">How to apply</span>
+            <h2 className="is-h2" style={{ marginTop: 16 }}>Three simple <em>steps.</em></h2>
+            <div className="is-steps">
+              {[
+                ['Send your details', 'Fill the form with the role you want, or email your resume.'],
+                ['Short discussion', 'We check your skills, availability and interest.'],
+                ['Start interning', 'Duration, stipend and work mode are confirmed before you join.'],
+              ].map(([title, text], i) => (
+                <div className="is-step" key={title}>
+                  <span className="n">{i + 1}</span>
+                  <div><h3>{title}</h3><p>{text}</p></div>
+                </div>
+              ))}
+            </div>
+            <p style={{ marginTop: 20, color: 'var(--is-muted, #64748b)' }}>
+              Prefer email? Send your resume to <a href={`mailto:${site.email}?subject=Internship%20application`}><b>{site.email}</b></a> with the role name in the subject.
+            </p>
+          </div>
+          <EnquiryForm defaultTopic="Internships" />
+        </div>
+      </section>
+
+      <section className="is-section soft">
+        <div className="is-wrap">
+          <SectionHead center eyebrow="Questions" title="Frequently asked questions" />
+          <Faq items={faqs} />
+        </div>
+      </section>
+
+      <CtaBand
+        eyebrow="Not an InfySkill student yet?"
+        title={<>Start with a course, <em>earn your internship.</em></>}
+        sub="Book a free counselling call and we will suggest the right course to get you internship-ready."
+        primary={{ label: 'Book a free call →', href: '/contact?topic=Free counselling call' }}
+        message="Hello InfySkill Team, I would like to know about internships."
+      />
+    </Page>
+  );
+}
