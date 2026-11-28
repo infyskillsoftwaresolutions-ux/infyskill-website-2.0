@@ -10,7 +10,7 @@ const columns = [
       ["For students", "/students"],
       ["Workshops & webinars", "/workshops"],
       ["Final-year projects", "/projects"],
-      ["Resume builder", "/create-resume"],
+      ["Student tools", "/student-tools"],
     ],
   },
   {

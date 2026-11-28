@@ -79,7 +79,7 @@ export default function DashboardPage() {
                     <p>Discover programs curated by industry experts.</p>
                   </div>
                 </a>
-                <a href="/create-resume" className="quick-link">
+                <a href="/resume-builder" className="quick-link">
                   <i className="fas fa-file-alt"></i>
                   <div>
                     <h3>Build Resume</h3>

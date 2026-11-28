@@ -59,6 +59,7 @@ export const navigation: (NavItem | NavGroup)[] = [
       { label: "All courses", href: "/academy", description: "15 live online courses, new batch every month" },
       { label: "Workshops & webinars", href: "/workshops", description: "Short, hands-on sessions" },
       { label: "Final-year projects", href: "/projects", description: "Guidance from idea to viva" },
+      { label: "Free student tools", href: "/student-tools", description: "Resume, portfolio and code editor" },
     ],
   },
   {

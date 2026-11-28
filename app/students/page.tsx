@@ -96,9 +96,9 @@ export default function StudentsPage() {
           <SectionHead center eyebrow="Free tools" title={<>Open to everyone, <em>no login needed.</em></>} />
           <div className="is-grid-4">
             {[
-              ['Resume builder', 'Turn your skills and projects into a clear resume.', '/create-resume'],
-              ['Portfolio builder', 'Bring your work together in one place.', '/portfolio-generator'],
-              ['Code editor', 'Practise Python, Java, JavaScript and C++.', '/code'],
+              ['Free Resume Builder', 'Fill in your details and download a clean PDF resume.', '/resume-builder'],
+              ['Portfolio Website Builder', 'Create your own portfolio website with your projects.', '/portfolio-builder'],
+              ['Online Code Editor', 'Run Python, Java, C, C++ and JavaScript in your browser.', '/code-editor'],
               ['Join a quiz', 'Enter a room PIN on InfyQuiz. Free for students.', site.infyquizUrl],
             ].map(([title, text, href]) => (
               <Link className="is-card" href={href} key={title}>

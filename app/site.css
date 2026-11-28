@@ -581,3 +581,10 @@ body {
   .rp { position: fixed; left: 0; top: 0; width: 210mm; height: 297mm; aspect-ratio: auto; box-shadow: none; font-size: 10.5pt; padding: 14mm 15mm; }
   .rp-compact { font-size: 10pt; padding: 11mm 12mm; }
 }
+
+/* ---------- Portfolio Builder preview ---------- */
+.pb-frame { border: 1px solid var(--is-line); border-radius: 18px; overflow: hidden; background: #fff; box-shadow: var(--is-shadow); }
+.pb-dots { display: flex; align-items: center; gap: 6px; padding: 10px 14px; background: var(--is-soft); border-bottom: 1px solid var(--is-line); }
+.pb-dots i { width: 10px; height: 10px; border-radius: 50%; background: #d5d9e3; }
+.pb-dots span { margin-left: 10px; font-size: 12px; color: var(--is-muted); font-weight: 600; }
+.pb-frame iframe { display: block; width: 100%; height: min(70vh, 640px); border: 0; }
