@@ -11,17 +11,17 @@ export const metadata: Metadata = {
 export default function CodeEditorPage() {
   return (
     <Page>
-      <section className="is-phero" style={{ paddingBottom: 48 }}>
+      <section className="is-phero" style={{ padding: "36px 0 24px" }}>
         <div className="is-wrap">
           <nav className="is-crumb" aria-label="Breadcrumb">
             <Link href="/student-tools">Student tools</Link>
             <span aria-hidden="true">/</span>
           </nav>
           <span className="is-eyebrow">Free · No login needed</span>
-          <h1 className="is-h1" style={{ margin: '18px 0 14px', fontSize: 'clamp(34px, 4vw, 52px)' }}>
+          <h1 className="is-h1" style={{ margin: '12px 0 8px', fontSize: 'clamp(28px, 3.2vw, 42px)' }}>
             Online <em>Code Editor</em>
           </h1>
-          <p className="is-lead">Write and run Python, Java, C, C++ and JavaScript right in your browser. Perfect for practice, lab programs and interview preparation.</p>
+          <p className="is-lead">Write and run Python, Java, C, C++ and JavaScript in your browser. Practise lab programs and interview questions.</p>
         </div>
       </section>
 
