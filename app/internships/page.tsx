@@ -7,7 +7,7 @@ import { site } from '@/lib/site';
 export const metadata: Metadata = {
   title: 'Internships for students',
   description:
-    'Internships for selected InfySkill students at InfySkill Software Solutions: 2 to 6 months, free and paid options, in development, AI/ML, marketing, business development and HR.',
+    'Internships for selected InfySkill students at InfySkill Software Solutions: 2 to 6 months, free and paid options, with an internship certificate, in development, AI/ML, marketing, business development and HR.',
 };
 
 const roles = [
@@ -23,6 +23,7 @@ const faqs: [string, string][] = [
   ['Who can get an internship?', 'Internships are offered to selected and interested InfySkill students, based on their course performance, skills and the roles open at that time.'],
   ['How long is an internship?', 'Between 2 and 6 months, depending on the role and the time you can commit.'],
   ['Is it free or paid?', 'Both options are available. Stipend, duration and work mode are confirmed during selection.'],
+  ['Will I get a certificate?', 'Yes. Every intern who completes the internship receives an internship certificate from InfySkill.'],
   ['Where will I work?', 'With the team at InfySkill Software Solutions on real projects. Strong interns may also be considered for roles such as support engineers.'],
 ];
 
@@ -48,12 +49,13 @@ export default function InternshipsPage() {
           <span>2–6 months</span>
           <span>Free & paid options</span>
           <span>Live projects</span>
+          <span>Internship certificate</span>
         </div>
       </PageHero>
 
       <section className="is-section soft" id="roles">
         <div className="is-wrap">
-          <SectionHead center eyebrow="Internship roles" title={<>Find the role that <em>fits you.</em></>} sub="Openings change through the year. Apply for the role you are most interested in and we will tell you what is available." />
+          <SectionHead center eyebrow="Internship roles" title={<>Find the role that <em>fits you.</em></>} sub="Every intern gets an internship certificate on completion. Openings change through the year; apply for the role you are most interested in and we will tell you what is available." />
           <div className="is-grid-3">
             {roles.map(r => (
               <div className="is-card" key={r.title}>
@@ -79,7 +81,7 @@ export default function InternshipsPage() {
               {[
                 ['Send your details', 'Fill the form with the role you want, or email your resume.'],
                 ['Short discussion', 'We check your skills, availability and interest.'],
-                ['Start interning', 'Duration, stipend and work mode are confirmed before you join.'],
+                ['Start interning', 'Work on live projects and earn your internship certificate.'],
               ].map(([title, text], i) => (
                 <div className="is-step" key={title}>
                   <span className="n">{i + 1}</span>

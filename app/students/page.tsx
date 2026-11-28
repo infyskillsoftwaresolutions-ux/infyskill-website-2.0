@@ -30,7 +30,7 @@ const faqs: [string, string][] = [
   ['Is the counselling call free?', 'Yes. We understand your interests and suggest a course and roadmap at no cost.'],
   ['Which language are classes in?', 'English and Telugu.'],
   ['What does support include?', 'Doubt sessions, WhatsApp groups and mentor calls, with 1 year of LMS access.'],
-  ['Who gets an internship?', 'Selected and interested students. Internships run for 2 to 6 months, and both free and paid internships are available.'],
+  ['Who gets an internship?', 'Selected and interested students. Internships run for 2 to 6 months, and both free and paid internships are available. Every intern receives an internship certificate on completion.'],
 ];
 
 export default function StudentsPage() {
@@ -78,7 +78,7 @@ export default function StudentsPage() {
               <span className="is-eyebrow on-white">Internship · InfySkill Software Solutions</span>
               <h2 className="is-h2" style={{ marginTop: 16 }}>Real projects. <em>Real experience.</em></h2>
               <p className="is-sub" style={{ marginTop: 14 }}>
-                Selected and interested students join an internship of 2 to 6 months, working as support engineers on real client projects and our own products.
+                Selected and interested students join an internship of 2 to 6 months, working as support engineers on real client projects and our own products, and receive an internship certificate on completion.
               </p>
               <div className="is-pills">
                 <span>2–6 months</span><span>Free &amp; paid options</span><span>Client projects</span><span>Our own products</span>
