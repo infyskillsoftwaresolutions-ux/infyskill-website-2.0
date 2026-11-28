@@ -41,7 +41,7 @@ export default function Footer() {
       <div className="is-wrap">
         <div className="is-fgrid">
           <div>
-            <Logo />
+            <Logo size="footer" />
             <p className="is-fabout">{site.legalName} Training, assessment and placement support for colleges and students.</p>
             <div className="is-social">
               <a href={site.linkedin} target="_blank" rel="noopener noreferrer">

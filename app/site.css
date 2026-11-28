@@ -460,3 +460,8 @@ body {
 @media (max-width: 1080px) { .is-events, .is-events.three { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 720px) { .is-events, .is-events.three { grid-template-columns: 1fr; } .is-events .ph { height: 220px; } }
 .three-wrap .is-events { grid-template-columns: repeat(3, 1fr); } .three-wrap .is-events .ph { height: 240px; } @media (max-width: 1080px) { .three-wrap .is-events { grid-template-columns: repeat(2, 1fr); } } @media (max-width: 720px) { .three-wrap .is-events { grid-template-columns: 1fr; } }
+
+/* Official logo image */
+.is-logo img { display: block; height: 50px; width: auto; }
+.is-footer .is-logo img { height: 56px; }
+@media (max-width: 720px) { .is-logo img { height: 40px; } }
