@@ -399,7 +399,7 @@ body {
 @media (max-width: 720px) {
   .is-journey, .is-years, .is-why, .is-includes, .is-proc { grid-template-columns: 1fr; }
   .is-person { grid-template-columns: 1fr; }
-  .is-person .ph { width: 100%; height: 280px; }
+  .is-person .ph { width: 100%; height: auto; aspect-ratio: 1 / 1; max-height: 380px; }
   .is-role { grid-template-columns: 1fr; }
   .is-verify form { flex-direction: column; }
   .is-vresult dl { grid-template-columns: 1fr; gap: 2px; }

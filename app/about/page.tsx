@@ -120,7 +120,7 @@ export default function AboutPage() {
           <SectionHead center eyebrow="Leadership" title={<>The people <em>behind InfySkill.</em></>} />
           <div className="is-team">
             <div className="is-person">
-              <div className="ph"><Image src="/images/simhaReddy.jpeg" alt="V. Samara Simha Reddy" fill sizes="200px" style={{ objectFit: 'cover' }} /></div>
+              <div className="ph"><Image src="/images/simhaReddy.jpeg" alt="V. Samara Simha Reddy" fill sizes="(max-width: 1080px) 100vw, 200px" style={{ objectFit: 'cover', objectPosition: 'center 12%' }} /></div>
               <div>
                 <h3>V. Samara Simha Reddy</h3>
                 <p className="role">Director &amp; CEO</p>
@@ -128,7 +128,7 @@ export default function AboutPage() {
               </div>
             </div>
             <div className="is-person">
-              <div className="ph"><Image src="/images/ganagalla-pravallika.jpg" alt="Ganagalla Pravallika" fill sizes="200px" style={{ objectFit: 'cover', objectPosition: 'center 20%' }} /></div>
+              <div className="ph"><Image src="/images/ganagalla-pravallika.jpg" alt="Ganagalla Pravallika" fill sizes="(max-width: 1080px) 100vw, 200px" style={{ objectFit: 'cover', objectPosition: 'center 15%' }} /></div>
               <div>
                 <h3>Ganagalla Pravallika</h3>
                 <p className="role">Director &amp; CTO</p>
@@ -136,7 +136,7 @@ export default function AboutPage() {
               </div>
             </div>
             <div className="is-person">
-              <div className="ph"><Image src="/images/narasimha-varma.jpeg" alt="Mr. Narasimha Varma" fill sizes="200px" style={{ objectFit: 'cover' }} /></div>
+              <div className="ph"><Image src="/images/narasimha-varma.jpeg" alt="Mr. Narasimha Varma" fill sizes="(max-width: 1080px) 100vw, 200px" style={{ objectFit: 'cover', objectPosition: 'center 8%' }} /></div>
               <div>
                 <h3>Mr. Narasimha Varma</h3>
                 <p className="role">Chief Marketing Officer (CMO)</p>
