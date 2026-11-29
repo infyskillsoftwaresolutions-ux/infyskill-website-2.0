@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { site, whatsappLink } from '@/lib/site';
+import WhatsAppHandoff, { handoffText, openWhatsApp, type Handoff } from './WhatsAppHandoff';
 
 export const enquiryTopics = [
   "Free counselling call",
@@ -19,7 +19,7 @@ export const enquiryTopics = [
   'Other',
 ];
 
-type Status = { type: 'ok' | 'err'; text: string; fallback?: boolean } | null;
+type Status = { type: 'ok' | 'err'; text: string } | null;
 
 export default function EnquiryForm({ defaultTopic }: { defaultTopic?: string }) {
   // Student-facing topics default the "I am a" field to Student.
@@ -34,11 +34,23 @@ export default function EnquiryForm({ defaultTopic }: { defaultTopic?: string })
   const initialTopic = defaultTopic && enquiryTopics.includes(defaultTopic) ? defaultTopic : enquiryTopics[0];
   const [sending, setSending] = useState(false);
   const [status, setStatus] = useState<Status>(null);
+  const [handoff, setHandoff] = useState<Handoff | null>(null);
 
   async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = event.currentTarget;
-    const data = Object.fromEntries(new FormData(form).entries());
+    const data = Object.fromEntries(new FormData(form).entries()) as Record<string, string>;
+    // If email is not available, the same details go to our WhatsApp with one tap.
+    const toWhatsApp = () => {
+      const title = `I am contacting you from the website about: ${data.topic}.`;
+      const lines: [string, string][] = [
+        ['Name', data.name], ['Phone', data.phone], ['Email', data.email], ['I am a', data.role],
+        ['College / organisation', data.organisation], ['Message', data.message],
+      ];
+      const opened = openWhatsApp(handoffText(title, lines));
+      setStatus(null);
+      setHandoff({ title, lines, opened });
+    };
     setSending(true);
     setStatus(null);
     try {
@@ -52,10 +64,11 @@ export default function EnquiryForm({ defaultTopic }: { defaultTopic?: string })
         form.reset();
         setStatus({ type: 'ok', text: json.message || 'Thank you. We will be in touch soon.' });
       } else {
-        setStatus({ type: 'err', text: json.message || 'Something went wrong.', fallback: Boolean(json.fallback) });
+        if (json.fallback || res.status >= 500) toWhatsApp();
+        else setStatus({ type: 'err', text: json.message || 'Something went wrong.' });
       }
     } catch {
-      setStatus({ type: 'err', text: 'We could not reach the server. Please email or WhatsApp us.', fallback: true });
+      toWhatsApp();
     } finally {
       setSending(false);
     }
@@ -63,6 +76,8 @@ export default function EnquiryForm({ defaultTopic }: { defaultTopic?: string })
 
   return (
     <form className="is-form" onSubmit={onSubmit} noValidate={false}>
+      {handoff && <WhatsAppHandoff handoff={handoff} onBack={() => setHandoff(null)} />}
+      <div className="is-form-fields" hidden={!!handoff}>
       <h2 style={{ fontSize: 24, fontWeight: 800, letterSpacing: '-0.02em' }}>Tell us how we can help</h2>
       <div className="row2">
         <label>
@@ -120,19 +135,11 @@ export default function EnquiryForm({ defaultTopic }: { defaultTopic?: string })
         {status && (
           <p className={`is-form-msg ${status.type}`}>
             {status.text}
-            {status.fallback && (
-              <>
-                {' '}
-                <a href={`mailto:${site.email}`} style={{ textDecoration: 'underline' }}>{site.email}</a> ·{' '}
-                <a href={whatsappLink('Hello InfySkill Team, I have an enquiry.')} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'underline' }}>
-                  WhatsApp
-                </a>
-              </>
-            )}
           </p>
         )}
       </div>
       <p className="is-note" style={{ marginTop: 0 }}>We use these details only to reply to you.</p>
+      </div>
     </form>
   );
 }
