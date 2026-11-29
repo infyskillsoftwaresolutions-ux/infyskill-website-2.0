@@ -2,7 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import Logo from './Logo';
 import FooterColumn from './FooterColumn';
-import { GoogleChip } from './GoogleReviews';
+import { GoogleStat } from './GoogleReviews';
 import { recognitionLogos } from '@/lib/testimonials';
 import { site, stats, whatsappLink } from '@/lib/site';
 
@@ -128,14 +128,17 @@ export default function Footer() {
           <div className="ft-trust">
             <p className="ft-trust-lbl">Recognised &amp; registered<small>Government and quality certifications</small></p>
             <ul className="ft-badges">
-              <li className="ft-google"><GoogleChip /></li>
               {recognitionLogos.map(r => (
                 <li key={r.name} className={r.image.includes('dpiit') ? 'wide' : undefined}>
                   <Image src={r.image} alt={r.name} width={120} height={60} />
                 </li>
               ))}
             </ul>
-            <p className="ft-stat">{stats[0].value}<small>{stats[0].label.toLowerCase()} · {stats[1].value} colleges</small></p>
+            <div className="ft-stats">
+              <GoogleStat />
+              <span className="ft-stats-div" aria-hidden="true" />
+              <p className="ft-stat">{stats[0].value}<small>{stats[0].label.toLowerCase()} · {stats[1].value} colleges</small></p>
+            </div>
           </div>
 
           <div className="ft-bottom">

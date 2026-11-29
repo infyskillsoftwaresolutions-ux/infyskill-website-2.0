@@ -1237,8 +1237,6 @@ main > .is-ctaband:last-child .is-cta { box-shadow: 0 30px 60px -30px rgba(11, 2
 .gr-card figcaption a { margin-left: auto; font-size: 12.5px; font-weight: 700; color: var(--is-blue-ink); padding: 6px 0; white-space: nowrap; }
 .gr-av { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-weight: 800; font-size: 14px; flex: none; }
 .gr-av.t0 { background: var(--is-blue-ink); } .gr-av.t1 { background: #c2410c; } .gr-av.t2 { background: #0f766e; }
-.gr-chip { display: inline-flex; align-items: center; gap: 6px; background: #fff; color: #1d2433 !important; border-radius: 10px; height: 46px; padding: 0 14px; font-weight: 800; font-size: 14px; white-space: nowrap; }
-.gr-chip-g { color: #1d2433; }
 .gr-more { margin-top: 36px; }
 .gr-more h3 { font-size: 20px; font-weight: 800; text-align: center; margin-bottom: 16px; }
 @media (max-width: 1080px) { .gr-grid { grid-template-columns: 1fr 1fr; } }
@@ -1250,4 +1248,20 @@ main > .is-ctaband:last-child .is-cta { box-shadow: 0 30px 60px -30px rgba(11, 2
   .gr-btns .is-btn { flex: 1; justify-content: center; }
   .gr-badge { padding-right: 14px; }
 }
-.ft-badges li.ft-google { width: auto; padding: 0; background: transparent; } .ft-badges li.ft-google .gr-chip { height: 46px; }
+
+/* Footer: Google rating shown as a stat beside "15,000+" */
+.ft-stats { display: flex; align-items: center; gap: 22px; flex: none; }
+.ft-stats-div { width: 1px; height: 38px; background: rgba(255, 255, 255, .12); }
+.gr-stat { display: flex; align-items: center; gap: 10px; color: #fff; }
+.gr-stat-ic { width: 36px; height: 36px; border-radius: 50%; background: #fff; display: grid; place-items: center; flex: none; }
+.gr-stat-top { display: block; font-weight: 800; font-size: 22px; line-height: 1.1; }
+.gr-stat-top .gr-stars { font-size: 13px; letter-spacing: 1px; vertical-align: 3px; margin-left: 2px; }
+.gr-stat small { display: block; color: #8792ad; font-size: 12px; font-weight: 500; }
+.gr-stat:hover small { color: #fff; }
+@media (max-width: 760px) {
+  .ft-stats { width: 100%; justify-content: space-between; gap: 10px; padding-top: 4px; }
+  .ft-stats-div { display: none; }
+  .ft-stats .ft-stat { text-align: right; font-size: 20px; }
+  .gr-stat-top { font-size: 20px; }
+  .gr-stat small, .ft-stats .ft-stat small { white-space: nowrap; font-size: 11.5px; }
+}
