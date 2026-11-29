@@ -1,9 +1,19 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import WhatsAppHandoff, { handoffText, openWhatsApp, type Handoff } from './WhatsAppHandoff';
 
-export default function ApplyForm({ roles }: { roles: string[] }) {
+export default function ApplyForm({ roles, internships = [] }: { roles: string[]; internships?: string[] }) {
+  const roleRef = useRef<HTMLSelectElement>(null);
+  // 'Apply' buttons on the page pre-select their role here.
+  useEffect(() => {
+    const pick = (e: Event) => {
+      const role = (e as CustomEvent<string>).detail;
+      if (roleRef.current && [...roleRef.current.options].some(o => o.value === role)) roleRef.current.value = role;
+    };
+    window.addEventListener('apply-role', pick);
+    return () => window.removeEventListener('apply-role', pick);
+  }, []);
   const [sending, setSending] = useState(false);
   const [result, setResult] = useState<{ ok: boolean; text: string } | null>(null);
   const [handoff, setHandoff] = useState<Handoff | null>(null);
@@ -69,8 +79,15 @@ export default function ApplyForm({ roles }: { roles: string[] }) {
         <label>Phone *<input name="phone" type="tel" required autoComplete="tel" /></label>
         <label>
           Role *
-          <select name="role" required defaultValue={roles[0]}>
-            {roles.map(r => <option key={r}>{r}</option>)}
+          <select name="role" required defaultValue={roles[0]} ref={roleRef}>
+            <optgroup label="Jobs">
+              {roles.map(r => <option key={r}>{r}</option>)}
+            </optgroup>
+            {internships.length > 0 && (
+              <optgroup label="Internships">
+                {internships.map(r => <option key={r}>{r}</option>)}
+              </optgroup>
+            )}
           </select>
         </label>
       </div>

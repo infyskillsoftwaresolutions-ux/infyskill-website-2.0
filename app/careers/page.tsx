@@ -1,11 +1,12 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import ApplyForm from '@/components/ApplyForm';
+import ApplyLink from '@/components/ApplyLink';
 import { Page, PageHero, SectionHead } from '@/components/blocks';
 
 export const metadata: Metadata = {
   title: 'Careers — join InfySkill',
-  description: 'Join InfySkill as a Business Development Executive, Campus Ambassador or Technical Trainer and help thousands of students get job-ready.',
+  description: 'Join InfySkill as a Business Development Executive, Campus Ambassador or Technical Trainer, or apply for internships in web development, data analysis, digital marketing and HR.',
 };
 
 // TODO: confirm location, full-time/part-time and requirements for each role; add trainer domains.
@@ -24,6 +25,33 @@ const roles = [
     title: 'Technical Trainer',
     text: 'Teach classes at partner colleges and online. Help students understand concepts and build real projects.',
     tags: ['Teach in colleges', 'Online classes', 'Domains to be announced'],
+  },
+];
+
+const internships = [
+  {
+    title: 'Web Developer Intern',
+    duration: '2–4 months',
+    text: 'Build and improve responsive web pages and features for InfySkill websites and platforms, and fix issues across phones and laptops.',
+    tags: ['HTML, CSS & JavaScript', 'React basics', 'Git'],
+  },
+  {
+    title: 'Data Analyst Intern',
+    duration: '2–4 months',
+    text: 'Clean and analyse data, build reports and dashboards, and turn numbers into clear insights for the team.',
+    tags: ['Excel / Google Sheets', 'SQL basics', 'Python or Power BI'],
+  },
+  {
+    title: 'Digital Marketing Intern',
+    duration: '3–6 months',
+    text: 'Plan and create social media content, support campaigns and track results across Instagram, LinkedIn and YouTube.',
+    tags: ['Social media', 'Content & Canva', 'Basic SEO'],
+  },
+  {
+    title: 'HR Intern',
+    duration: '3–6 months',
+    text: 'Support recruitment from sourcing and screening to interview scheduling, and help with onboarding and employee records.',
+    tags: ['Communication', 'Recruitment basics', 'Spreadsheets'],
   },
 ];
 
@@ -74,9 +102,29 @@ export default function CareersPage() {
                   <p>{r.text}</p>
                   <div className="tags">{r.tags.map(t => <span key={t}>{t}</span>)}</div>
                 </div>
-                <Link className="is-btn is-btn-line is-btn-sm" href="#apply">Apply →</Link>
+                <ApplyLink role={r.title} />
               </div>
             ))}
+          </div>
+
+          <div className="cr-intern" id="internships">
+            <div className="cr-intern-head">
+              <h3>Internships <span>4 open</span></h3>
+              <p>For students and recent graduates. Work with our team on real tasks and get an internship certificate on completion.</p>
+            </div>
+            <div className="cr-intern-grid">
+              {internships.map(r => (
+                <article className="cr-intern-card" key={r.title}>
+                  <div className="cr-intern-top">
+                    <h4>{r.title}</h4>
+                    <span className="cr-dur">⏱ {r.duration}</span>
+                  </div>
+                  <p>{r.text}</p>
+                  <div className="tags">{r.tags.map(t => <span key={t}>{t}</span>)}</div>
+                  <ApplyLink role={`${r.title} (${r.duration})`} label="Apply for this internship →" />
+                </article>
+              ))}
+            </div>
           </div>
         </div>
       </section>
@@ -100,7 +148,7 @@ export default function CareersPage() {
               ))}
             </div>
           </div>
-          <ApplyForm roles={roles.map(r => r.title)} />
+          <ApplyForm roles={roles.map(r => r.title)} internships={internships.map(r => `${r.title} (${r.duration})`)} />
         </div>
       </section>
     </Page>
