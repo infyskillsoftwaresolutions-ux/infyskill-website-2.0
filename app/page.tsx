@@ -65,7 +65,7 @@ export default function HomePage() {
                 <span>1st yr · Python basics</span>
                 <span>2nd yr · Data Science</span>
                 <span>3rd yr · Internship</span>
-                <span style={{ color: 'var(--is-blue)' }}>Final yr · Placement ✓</span>
+                <span style={{ color: 'var(--is-blue-ink)' }}>Final yr · Placement ✓</span>
               </div>
             </div>
             <div className="is-float is-f-badge">

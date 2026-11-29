@@ -60,7 +60,7 @@ export default function InternshipsPage() {
             {roles.map(r => (
               <div className="is-card" key={r.title}>
                 <div className="num" aria-hidden="true">{r.code}</div>
-                <small style={{ color: 'var(--is-blue)', fontWeight: 700, textTransform: 'uppercase', fontSize: 12 }}>{r.area}</small>
+                <small style={{ color: 'var(--is-blue-ink)', fontWeight: 700, textTransform: 'uppercase', fontSize: 12 }}>{r.area}</small>
                 <h3>{r.title}</h3>
                 <p>{r.text}</p>
                 <div className="is-pills" style={{ marginTop: 14 }}>
