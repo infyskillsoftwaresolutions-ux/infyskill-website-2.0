@@ -1,0 +1,40 @@
+<!doctype html><html><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="base.css"><style>
+.live{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;color:#08703c;background:#e8f7ee;border-radius:999px;padding:5px 10px;margin-left:10px;vertical-align:middle}
+.live i{width:8px;height:8px;border-radius:50%;background:#16a34a}
+.panel{display:grid;grid-template-columns:300px 1fr;gap:22px;margin-top:28px}
+.sum{background:#fff;border:1px solid #e8ebf2;border-radius:22px;padding:26px}
+.big{font-size:60px;font-weight:800;letter-spacing:-.03em;line-height:1}
+.bar{display:flex;align-items:center;gap:8px;font-size:13px;color:#5b6478;margin-top:6px}.bar s{flex:1;height:8px;border-radius:99px;background:#eef0f5;text-decoration:none;position:relative;overflow:hidden}.bar s i{position:absolute;inset:0;background:#f5a623;border-radius:99px}
+.btn{display:block;text-align:center;padding:12px;border-radius:999px;font-weight:800;font-size:14px;margin-top:12px}
+.btn.b{background:#3d57e8;color:#fff}.btn.l{border:1px solid #d6dbe7;color:#1d2433}
+.list{display:grid;gap:12px}
+.rv{display:grid;grid-template-columns:40px 1fr;gap:12px}
+.rv .meta{display:flex;align-items:center;gap:10px}.rv small{color:#6b7387;font-size:12.5px}
+.rv p{margin-top:6px;font-size:15px;line-height:1.55;color:#1d2433}
+.pw{display:flex;justify-content:flex-end;align-items:center;gap:6px;font-size:12.5px;color:#6b7387;margin-top:8px}
+</style></head><body>
+<div class="cap">Option B · Live Google reviews (update automatically) <span>Needs a Google Cloud key with billing · Google picks the 5 reviews</span></div>
+<div class="sec"><div class="wrap">
+ <span class="eyebrow">Google reviews</span><span class="live"><i></i>Live from Google</span>
+ <h2>What students say <em>on Google.</em></h2>
+ <div class="panel">
+  <div class="sum">
+   <div class="big">4.7</div><div class="stars" style="font-size:22px;margin-top:6px">★★★★★</div>
+   <div style="font-weight:700;margin-top:6px">154 reviews</div>
+   <div style="margin-top:14px">
+    <div class="bar">5<s><i style="width:84%"></i></s></div><div class="bar">4<s><i style="width:9%"></i></s></div><div class="bar">3<s><i style="width:3%"></i></s></div><div class="bar">2<s><i style="width:1%"></i></s></div><div class="bar">1<s><i style="width:3%"></i></s></div>
+   </div>
+   <span class="btn b">★ Write a review</span><span class="btn l">See all on Google ↗</span>
+  </div>
+  <div class="list">
+   <div class="card rv"><span class="av" style="background:#3d57e8">S</span><div><div class="meta"><b>Student name</b><span class="stars">★★★★★</span><small>2 weeks ago</small></div><p>“The hands-on projects gave me real-time exposure to practical skills.”</p></div></div>
+   <div class="card rv"><span class="av" style="background:#c2410c">B</span><div><div class="meta"><b>Batna Bhaskara Rao</b><span class="stars">★★★★★</span><small>1 month ago</small></div><p>“Good teaching and good experience. Good explanation.”</p></div></div>
+   <div class="card rv"><span class="av" style="background:#0f766e">S</span><div><div class="meta"><b>Student name</b><span class="stars">★★★★★</span><small>1 month ago</small></div><p>“Interesting to learn this course. Have learnt to solve the problem.”</p></div></div>
+   <div class="card rv"><span class="av" style="background:#7c3aed">R</span><div><div class="meta"><b>Reviewer</b><span class="stars">★★★★★</span><small>2 months ago</small></div><p class="ph">Newest review text from Google appears here automatically.</p></div></div>
+   <div class="card rv"><span class="av" style="background:#64748b">R</span><div><div class="meta"><b>Reviewer</b><span class="stars">★★★★☆</span><small>2 months ago</small></div><p class="ph">Google shows up to 5 recent reviews; we cannot choose or hide them.</p></div></div>
+   <div class="pw">Reviews powered by <span class="g"><b>G</b><b>o</b><b>o</b><b>g</b><b>l</b><b>e</b></span></div>
+  </div>
+ </div>
+ <div class="note">Rating, count and reviews refresh by themselves (for example once a day). The star bars above are illustrative; Google's free review feed does not include the exact split.</div>
+</div></div>
+</body></html>

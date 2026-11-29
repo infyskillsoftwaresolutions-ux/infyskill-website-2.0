@@ -2,7 +2,8 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { CompanyLogos, CourseCard, CtaBand, EventGallery, Journey, Page, SectionHead, StatsBar, Why } from '@/components/blocks';
 import { allCourses } from '@/lib/courses';
-import Testimonials, { RecognitionLogos } from '@/components/Testimonials';
+import { RecognitionLogos } from '@/components/Testimonials';
+import { GoogleBadge, GoogleRatingPanel, GoogleReviewCards } from '@/components/GoogleReviews';
 import { site } from '@/lib/site';
 
 const popular = ['Full Stack Web Development', 'Data Science', 'AI (Generative & Agentic)', 'Programming in Python', 'DSA with Python', 'Cyber Security & Ethical Hacking'];
@@ -40,6 +41,7 @@ export default function HomePage() {
               <Link className="is-btn is-btn-blue" href="/contact?topic=Free counselling call">Book a free counselling call →</Link>
               <Link className="is-btn is-btn-line" href="/academy">Explore courses</Link>
             </div>
+            <GoogleBadge />
             <div className="is-ticks">
               <span><i>✓</i>Live online classes</span>
               <span><i>✓</i>English &amp; Telugu</span>
@@ -143,8 +145,9 @@ export default function HomePage() {
 
       <section className="is-section">
         <div className="is-wrap">
-          <SectionHead center eyebrow="Student reviews" title={<>In our students&apos; <em>own words.</em></>} sub="Real feedback from students who attended our courses and bootcamps." />
-          <Testimonials limit={3} />
+          <SectionHead center eyebrow="Student reviews" title={<>In our students&apos; <em>own words.</em></>} sub="Rated 4.7 on Google by our students. Here is what they say." />
+          <GoogleRatingPanel />
+          <GoogleReviewCards />
           <div className="is-actions" style={{ justifyContent: "center" }}>
             <Link className="is-btn is-btn-line" href="/students#reviews">Read more student reviews →</Link>
           </div>

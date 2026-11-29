@@ -1211,3 +1211,43 @@ main > .is-ctaband:last-child .is-cta { box-shadow: 0 30px 60px -30px rgba(11, 2
 .wa-handoff-alt { font-size: 13px !important; }
 .is-page .wa-handoff-alt a, .wa-handoff-alt a, .wa-handoff-alt button { color: #0f5c32; font-weight: 700; text-decoration: underline; background: none; border: 0; padding: 4px 0; font-size: 13px; cursor: pointer; font-family: inherit; }
 .is-form-fields { display: grid; gap: 16px; } .is-form-fields[hidden] { display: none; }
+
+/* ---------- Google rating & reviews ---------- */
+.gr-g { font-weight: 800; letter-spacing: -.02em; }
+.gr-g b:nth-child(1), .gr-g b:nth-child(4) { color: #4285f4; } .gr-g b:nth-child(2), .gr-g b:nth-child(6) { color: #ea4335; } .gr-g b:nth-child(3) { color: #c98a00; } .gr-g b:nth-child(5) { color: #34a853; }
+.gr-stars { color: #e8a317; letter-spacing: 2px; }
+.gr-badge { display: inline-flex; align-items: center; gap: 12px; margin-top: 22px; background: #fff; border: 1px solid var(--is-line); border-radius: 999px; padding: 8px 18px 8px 10px; box-shadow: 0 8px 24px -12px rgba(15, 23, 42, .22); transition: transform .15s; }
+.gr-badge:hover { transform: translateY(-1px); }
+.gr-gi { width: 34px; height: 34px; border-radius: 50%; border: 1px solid #ececec; display: grid; place-items: center; font-weight: 800; color: #4285f4; font-size: 18px; flex: none; }
+.gr-line { font-size: 15px; } .gr-line b { font-size: 17px; font-weight: 800; }
+.gr-badge small { display: block; color: var(--is-muted); font-size: 12.5px; font-weight: 600; margin-top: 1px; }
+.gr-panel { display: flex; align-items: center; gap: 24px; background: #fff; border: 1px solid var(--is-line); border-radius: 22px; padding: 22px 26px; margin-bottom: 20px; }
+.gr-big { font-size: 52px; font-weight: 800; letter-spacing: -.03em; line-height: 1; }
+.gr-panel .gr-stars { font-size: 20px; }
+.gr-count { font-weight: 700; margin-top: 2px !important; }
+.gr-panel small { color: var(--is-muted); font-size: 13px; }
+.gr-btns { margin-left: auto; display: flex; gap: 10px; flex-wrap: wrap; }
+.gr-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; align-items: start; }
+.gr-card { margin: 0; background: #fff; border: 1px solid var(--is-line); border-radius: 22px; padding: 22px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 8px 24px rgba(15, 23, 42, .04); }
+.gr-top { display: flex; justify-content: space-between; align-items: center; }
+.gr-label { font-size: 12.5px; font-weight: 700; color: var(--is-muted); }
+.gr-card blockquote { margin: 0; font-size: 15px; line-height: 1.65; color: #2a3142; }
+.gr-card figcaption { display: flex; align-items: center; gap: 10px; }
+.gr-card figcaption b { display: block; font-size: 15px; } .gr-card figcaption small { color: var(--is-muted); font-size: 12.5px; }
+.gr-card figcaption a { margin-left: auto; font-size: 12.5px; font-weight: 700; color: var(--is-blue-ink); padding: 6px 0; white-space: nowrap; }
+.gr-av { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-weight: 800; font-size: 14px; flex: none; }
+.gr-av.t0 { background: var(--is-blue-ink); } .gr-av.t1 { background: #c2410c; } .gr-av.t2 { background: #0f766e; }
+.gr-chip { display: inline-flex; align-items: center; gap: 6px; background: #fff; color: #1d2433 !important; border-radius: 10px; height: 46px; padding: 0 14px; font-weight: 800; font-size: 14px; white-space: nowrap; }
+.gr-chip-g { color: #1d2433; }
+.gr-more { margin-top: 36px; }
+.gr-more h3 { font-size: 20px; font-weight: 800; text-align: center; margin-bottom: 16px; }
+@media (max-width: 1080px) { .gr-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 720px) {
+  .gr-grid { grid-template-columns: 1fr; }
+  .gr-panel { flex-wrap: wrap; gap: 14px 18px; padding: 20px; }
+  .gr-big { font-size: 44px; }
+  .gr-btns { margin-left: 0; width: 100%; }
+  .gr-btns .is-btn { flex: 1; justify-content: center; }
+  .gr-badge { padding-right: 14px; }
+}
+.ft-badges li.ft-google { width: auto; padding: 0; background: transparent; } .ft-badges li.ft-google .gr-chip { height: 46px; }

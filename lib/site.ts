@@ -19,7 +19,7 @@ export const site = {
   youtube: 'https://youtube.com/@infyskill_edutech',
   infytrakUrl: 'https://infytrak.infyskill.in',
   infyquizUrl: 'https://iq.infyskill.com',
-  googleReviewsUrl: 'https://share.google/HSBci0B8pJYKmUWRV',
+  googleReviewsUrl: 'https://share.google/G8UwfwiaRp0NHqhPh',
 };
 
 export function whatsappLink(message: string) {

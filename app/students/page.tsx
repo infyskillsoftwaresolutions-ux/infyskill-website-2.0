@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { CtaBand, Faq, Page, PageHero, Photo, SectionHead, Why } from '@/components/blocks';
 import { site } from '@/lib/site';
 import Testimonials from '@/components/Testimonials';
+import { GoogleRatingPanel, GoogleReviewCards } from '@/components/GoogleReviews';
 
 export const metadata: Metadata = {
   title: 'For students — your roadmap from first year to first job',
@@ -115,7 +116,12 @@ export default function StudentsPage() {
       <section className="is-section soft" id="reviews">
         <div className="is-wrap">
           <SectionHead center eyebrow="Student reviews" title={<>What our students <em>say about us.</em></>} sub="Feedback shared by students after our courses and bootcamps." />
-          <Testimonials />
+          <GoogleRatingPanel />
+          <GoogleReviewCards />
+          <div className="gr-more">
+            <h3>More feedback from our bootcamps</h3>
+            <Testimonials />
+          </div>
         </div>
       </section>
 

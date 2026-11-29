@@ -1,0 +1,17 @@
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Plus Jakarta Sans',sans-serif;color:#0f172a;background:#f7f8fc;width:1280px}
+.cap{background:#0f172a;color:#fff;padding:14px 40px;font-weight:800;font-size:18px;display:flex;justify-content:space-between;align-items:center}
+.cap span{font-weight:600;font-size:14px;opacity:.75}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.sec{padding:56px 0}
+.eyebrow{display:inline-block;font-size:13px;font-weight:700;color:#3d57e8;background:#eef1ff;padding:6px 12px;border-radius:999px}
+h2{font-size:40px;font-weight:800;letter-spacing:-.03em;line-height:1.1;margin-top:14px}
+h2 em{font-style:normal;color:#4f6bff}
+.sub{color:#5b6478;font-size:17px;margin-top:10px}
+.g{font-weight:800;letter-spacing:-.02em}
+.g b:nth-child(1){color:#4285F4}.g b:nth-child(2){color:#EA4335}.g b:nth-child(3){color:#FBBC05}.g b:nth-child(4){color:#4285F4}.g b:nth-child(5){color:#34A853}.g b:nth-child(6){color:#EA4335}
+.stars{color:#f5a623;letter-spacing:2px}
+.card{background:#fff;border:1px solid #e8ebf2;border-radius:20px;padding:22px}
+.av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800}
+.ph{color:#9aa3b5;font-style:italic}
+.note{margin-top:26px;background:#fff8e6;border:1px solid #f5dfa3;color:#7a5a00;border-radius:14px;padding:12px 16px;font-size:14px;font-weight:600}
