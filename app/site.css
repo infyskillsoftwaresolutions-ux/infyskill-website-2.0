@@ -178,7 +178,7 @@ body {
 .is-prod .foot small { font-size: 13px; color: var(--is-muted); font-weight: 600; }
 .is-trak .badge i { background: var(--is-trak); color: #fff; }
 .is-trak .is-feat span::before { color: var(--is-trak); }
-.is-quizc .badge i { background: var(--is-quiz); color: var(--is-gold); }
+.is-quizc .badge i { background: var(--is-quiz); color: #f5c451; }
 .is-quizc .is-feat span::before { color: var(--is-quiz); }
 .is-mock { margin-top: 28px; border-radius: 18px; padding: 18px; display: grid; gap: 10px; }
 .is-trak .is-mock { background: var(--is-trak-soft); }
@@ -672,7 +672,7 @@ body {
   .rx-paper-wrap { max-height: none; }
   .rx-switch { display: flex; gap: 6px; background: #fff; border: 1px solid var(--rx-line); border-radius: 999px; padding: 5px; margin-bottom: 14px; position: sticky; top: 84px; z-index: 5; }
   .rx-switch button { flex: 1; font: 700 14px var(--font-sans), sans-serif; padding: 10px; border-radius: 999px; border: 0; background: none; cursor: pointer; color: #3a4256; }
-  .rx-switch button.on { background: var(--is-blue); color: #fff; }
+  .rx-switch button.on { background: var(--is-blue-ink); color: #fff; }
   .rx[data-view='edit'] .rx-preview { display: none; }
   .rx[data-view='preview'] .rx-edit { display: none; }
 }
@@ -918,7 +918,7 @@ body {
 .ts-more { align-self: flex-start; font: 700 13.5px var(--font-sans), sans-serif; color: var(--is-blue-ink); background: none; border: 0; padding: 0; cursor: pointer; margin-top: -6px; }
 .ts-card figcaption { display: flex; align-items: center; gap: 12px; padding-top: 14px; border-top: 1px solid var(--is-line); margin-top: auto; }
 .ts-av { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; color: #fff; flex: none; }
-.tone-0 .ts-av { background: var(--is-blue); } .tone-1 .ts-av { background: var(--is-orange); } .tone-2 .ts-av { background: #0f766e; }
+.tone-0 .ts-av { background: var(--is-blue-ink); } .tone-1 .ts-av { background: #c2410c; } .tone-2 .ts-av { background: #0f766e; }
 .ts-card figcaption b { display: block; font-size: 15px; }
 .ts-card figcaption small { color: var(--is-muted); font-size: 13px; }
 .ts-orig { margin-left: auto; font-size: 12.5px; font-weight: 700; color: var(--is-muted); }
