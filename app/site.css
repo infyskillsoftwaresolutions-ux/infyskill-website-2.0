@@ -856,7 +856,7 @@ body {
 .st-tag { align-self: flex-start; font-size: 12px; font-weight: 800; padding: 5px 10px; border-radius: 99px; }
 .tone-blue .st-tag { background: var(--is-blue-soft); color: var(--is-blue-ink); }
 .tone-purple .st-tag { background: #f1ebff; color: #6d28d9; }
-.tone-green .st-tag { background: #e6f6ec; color: #15803d; }
+.tone-green .st-tag { background: #e6f6ec; color: #166534; }
 .st-tool h3 { font-size: 22px; font-weight: 800; letter-spacing: -.02em; margin-top: 12px; }
 .st-tool p { color: var(--is-muted); line-height: 1.6; margin-top: 8px; font-size: 15px; }
 .st-tool ul { margin-top: 14px; display: grid; gap: 7px; }
@@ -873,7 +873,7 @@ body {
 .st-path a { display: grid; gap: 4px; height: 100%; background: #fff; border: 1px solid var(--is-line); border-radius: 20px; padding: 22px; transition: border-color .15s; }
 .st-path a:hover { border-color: #c8d0f5; }
 .st-step-icon { width: 48px; height: 48px; border-radius: 14px; background: var(--is-blue-soft); display: grid; place-items: center; font-size: 22px; margin-bottom: 8px; }
-.st-path small { font-size: 12px; font-weight: 800; color: var(--is-orange); text-transform: uppercase; letter-spacing: .08em; }
+.st-path small { font-size: 12px; font-weight: 800; color: #c2410c; text-transform: uppercase; letter-spacing: .08em; }
 .st-path b { font-size: 17px; }
 .st-path a > span:last-child { color: var(--is-muted); font-size: 14px; line-height: 1.5; }
 
@@ -882,7 +882,7 @@ body {
 .st-more-card { display: flex; gap: 18px; align-items: flex-start; background: #fff; border: 1px solid var(--is-line); border-radius: 22px; padding: 24px; transition: transform .2s, box-shadow .2s; }
 .st-more-card:hover { transform: translateY(-3px); box-shadow: var(--is-shadow); }
 .st-more-icon { flex: none; width: 52px; height: 52px; border-radius: 15px; display: grid; place-items: center; font-weight: 800; font-size: 18px; }
-.st-more-card.quiz .st-more-icon { background: #0f5b3a; color: #f2b632; }
+.st-more-card.quiz .st-more-icon { background: #0f5b3a; color: #f5c451; }
 .st-more-card.verify .st-more-icon { background: #e6f6ec; color: #15803d; font-size: 22px; }
 .st-more-card h3 { font-size: 18px; font-weight: 800; }
 .st-more-card p { color: var(--is-muted); font-size: 14.5px; line-height: 1.55; margin-top: 6px; }
@@ -1086,7 +1086,7 @@ main > .is-ctaband:last-child .is-cta { box-shadow: 0 30px 60px -30px rgba(11, 2
 .tm-ide-bar { display: flex; align-items: center; gap: .7em; padding: .7em .9em; background: #21252b; border-bottom: 1px solid #2f3542; }
 .tm-lang { font: 800 .9em var(--font-sans), sans-serif; color: #fff; background: #3572a5; padding: .25em .5em; border-radius: .4em; }
 .tm-ide-bar i { font-style: normal; font-size: 1.05em; color: #c8cfdc; flex: 1; }
-.tm-run { font: 800 1em var(--font-sans), sans-serif; color: #fff; background: #16a34a; padding: .4em .9em; border-radius: .6em; }
+.tm-run { font: 800 1em var(--font-sans), sans-serif; color: #fff; background: #15803d; padding: .4em .9em; border-radius: .6em; }
 .tm-code { padding: .8em 0; font-size: 1.1em; line-height: 1.75; color: #abb2bf; }
 .tm-code div { white-space: pre; }
 .tm-code u { text-decoration: none; display: inline-block; width: 2.4em; text-align: right; padding-right: 1em; color: #5c6370; }
