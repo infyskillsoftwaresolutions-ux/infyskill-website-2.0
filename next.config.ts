@@ -1,10 +1,36 @@
 import type { NextConfig } from 'next';
 
+// Once NEXT_PUBLIC_APP_URL points to the real domain (e.g. https://infyskill.in), visits to the
+// Vercel address are sent there permanently, so Google sees only one copy of the site.
+const VERCEL_HOST = 'infyskill-website-2.vercel.app';
+const primaryHost = (() => {
+  try {
+    return process.env.NEXT_PUBLIC_APP_URL ? new URL(process.env.NEXT_PUBLIC_APP_URL).host : null;
+  } catch {
+    return null;
+  }
+})();
+const domainRedirect =
+  primaryHost && primaryHost !== VERCEL_HOST
+    ? [{ source: '/:path*', has: [{ type: 'host' as const, value: VERCEL_HOST }], destination: `https://${primaryHost}/:path*`, permanent: true }]
+    : [];
+
+const securityHeaders = [
+  { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
+  { key: 'X-Content-Type-Options', value: 'nosniff' },
+  { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+  { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=(), payment=()' },
+];
+
 const nextConfig: NextConfig = {
   devIndicators: false,
   images: { formats: ['image/avif', 'image/webp'] },
+  async headers() {
+    return [{ source: '/:path*', headers: securityHeaders }];
+  },
   async redirects() {
     return [
+      ...domainRedirect,
       // Old URLs kept working for printed links, bookmarks and Google.
       { source: '/insights', destination: '/verify-certificate', permanent: true },
       { source: '/platforms', destination: '/student-tools', permanent: true },

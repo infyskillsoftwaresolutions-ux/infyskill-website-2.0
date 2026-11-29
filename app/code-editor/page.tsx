@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { CtaBand, Page, SectionHead } from '@/components/blocks';
-import CodeEditor from '@/components/tools/CodeEditor';
+import CodeEditor from '@/components/tools/CodeEditorLazy';
 
 export const metadata: Metadata = {
   title: 'Online Code Editor — run Python, Java, C, C++ & JavaScript free',

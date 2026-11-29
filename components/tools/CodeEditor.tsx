@@ -35,6 +35,7 @@ export default function CodeEditor() {
   const [copied, setCopied] = useState(false);
   const [menu, setMenu] = useState<'lang' | 'examples' | null>(null);
   const [ask, setAsk] = useState<string[] | null>(null);
+  const [prefsReady, setPrefsReady] = useState(false);
   const [ran, setRan] = useState<{ fields: InputField[]; stdin: string } | null>(null);
   const rootRef = useRef<HTMLDivElement>(null);
   const fields = useMemo(() => detectInputs(code, lang), [code, lang]);
@@ -48,13 +49,15 @@ export default function CodeEditor() {
       if (typeof p.fontSize === 'number') setFontSize(p.fontSize);
       if (p.lang && languages.some(l => l.id === p.lang)) setLang(p.lang);
     } catch {}
+    setPrefsReady(true);
   }, []);
 
   useEffect(() => {
+    if (!prefsReady) return; // do not overwrite saved choices before they are restored
     try {
       localStorage.setItem(PREFS, JSON.stringify({ dark, fontSize, lang }));
     } catch {}
-  }, [dark, fontSize, lang]);
+  }, [dark, fontSize, lang, prefsReady]);
 
   useEffect(() => {
     let saved: string | null = null;
@@ -89,7 +92,15 @@ export default function CodeEditor() {
     };
   }, [full]);
 
-  const extensions = useMemo(() => [langExtension(lang), EditorView.lineWrapping, EditorView.theme({ '&': { fontSize: `${fontSize}px` } })], [lang, fontSize]);
+  const extensions = useMemo(
+    () => [
+      langExtension(lang),
+      EditorView.lineWrapping,
+      EditorView.theme({ '&': { fontSize: `${fontSize}px` } }),
+      EditorView.contentAttributes.of({ 'aria-label': `${language.label} code editor` }),
+    ],
+    [lang, fontSize, language.label],
+  );
 
   /** Run the code. Without `override`, first ask for input if the program needs it and the Input box lacks it. */
   const run = useCallback(async (override?: string) => {
