@@ -7,7 +7,7 @@ import { python } from '@codemirror/lang-python';
 import { java } from '@codemirror/lang-java';
 import { cpp } from '@codemirror/lang-cpp';
 import { javascript } from '@codemirror/lang-javascript';
-import { oneDark } from '@codemirror/theme-one-dark';
+import { infyDark, infyLight } from '@/lib/editor-theme';
 import { examples, languages, type LanguageId } from '@/lib/languages';
 import { detectInputs, echoInputs, isMissingInputError, type InputField } from '@/lib/stdin-detect';
 
@@ -283,7 +283,7 @@ export default function CodeEditor() {
             value={code}
             onChange={setCode}
             extensions={extensions}
-            theme={dark ? oneDark : 'light'}
+            theme={dark ? infyDark : infyLight}
             height="100%"
             className="ide-cm"
             basicSetup={{ lineNumbers: true, foldGutter: false, highlightActiveLine: true, autocompletion: true }}

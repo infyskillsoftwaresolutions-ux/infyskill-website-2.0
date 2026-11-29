@@ -786,7 +786,8 @@ body {
 .ide-cm .cm-editor { height: 100%; }
 .ide-cm .cm-editor.cm-focused { outline: none; }
 .ide-cm .cm-scroller { font-family: ui-monospace, "Cascadia Code", Consolas, monospace; line-height: 1.6; }
-.ide:not(.dark) .ide-cm .cm-gutters { background: #f7f8fb; border-right: 1px solid var(--line); color: #a0a7b8; }
+.ide:not(.dark) .ide-cm .cm-gutters { background: #f7f8fb; border-right: 1px solid var(--line); color: #5f6779; }
+.ide.dark .ide-cm .cm-gutters { color: #9aa3b4; }
 .ide-side { display: grid; grid-template-rows: 160px minmax(0, 1fr); min-width: 0; min-height: 0; }
 .ide-input, .ide-output { display: flex; flex-direction: column; min-height: 0; }
 .ide-input { border-bottom: 1px solid var(--line); }
