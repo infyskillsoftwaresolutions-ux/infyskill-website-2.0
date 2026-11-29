@@ -6,7 +6,7 @@ import { Page, PageHero, SectionHead } from '@/components/blocks';
 
 export const metadata: Metadata = {
   title: 'Careers — join InfySkill',
-  description: 'Join InfySkill as a Business Development Executive, Campus Ambassador or Technical Trainer, or apply for internships in web development, data analysis, digital marketing and HR.',
+  description: 'Join InfySkill as a BDE, Campus Ambassador or Technical Trainer, or apply for internships in web development, data analysis, digital marketing and HR.',
 };
 
 // TODO: confirm location, full-time/part-time and requirements for each role; add trainer domains.

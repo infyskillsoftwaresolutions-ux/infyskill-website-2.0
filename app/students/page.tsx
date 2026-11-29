@@ -6,7 +6,7 @@ import Testimonials from '@/components/Testimonials';
 import { GoogleRatingPanel, GoogleReviewCards } from '@/components/GoogleReviews';
 
 export const metadata: Metadata = {
-  title: 'For students — your roadmap from first year to first job',
+  title: 'For Students – First Year to First Job',
   description: 'Free counselling, a personal roadmap, live courses, internships with InfySkill Software Solutions and placement support for on-campus and off-campus jobs.',
 };
 

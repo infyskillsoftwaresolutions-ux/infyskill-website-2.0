@@ -6,7 +6,7 @@ import EnquiryForm from '@/components/EnquiryForm';
 export const metadata: Metadata = {
   title: 'Final-year project guidance',
   description:
-    'Final-year and academic project guidance for engineering and degree students: AI/ML, web, IoT, data science, cloud and core engineering. Build it, understand it, present it.',
+    'Final-year project guidance for engineering and degree students in AI/ML, web, IoT, data science, cloud and core engineering, from idea to viva.',
 };
 
 const domains = [

@@ -4,12 +4,19 @@
 export const site = {
   name: 'InfySkill',
   legalName: 'InfySkill EduTech Pvt. Ltd.',
-  // Live address of this site. Set NEXT_PUBLIC_APP_URL=https://infyskill.in once the domain points here;
-  // until then Vercel production URL is used so link previews and the sitemap point at this site.
-  url:
-    process.env.NEXT_PUBLIC_APP_URL ||
-    (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : 'https://infyskill.in'),
-  address: { street: 'Visakhapatnam', locality: 'Visakhapatnam', region: 'Andhra Pradesh', country: 'IN', lat: 17.700572362199587, lng: 83.3022558615644 },
+  // Main address of the site (also set as NEXT_PUBLIC_APP_URL in Vercel). Used for canonical tags,
+  // link previews, the sitemap and Google business data.
+  url: process.env.NEXT_PUBLIC_APP_URL || 'https://www.infyskill.in',
+  // Address as on the InfySkill EduTech Google Business Profile.
+  address: {
+    street: '20-112-42, Agraharam St, Veedhichangal Rao Peta, Relliveedhi',
+    locality: 'Visakhapatnam',
+    region: 'Andhra Pradesh',
+    postalCode: '530001',
+    country: 'IN',
+    lat: 17.700572362199587,
+    lng: 83.3022558615644,
+  },
   email: 'info@infyskill.in',
   phones: ['+91 90800 87187', '+91 93471 40822'],
   whatsapp: '919080087187',

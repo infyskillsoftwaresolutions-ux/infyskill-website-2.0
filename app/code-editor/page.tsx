@@ -4,7 +4,7 @@ import { CtaBand, Page, SectionHead } from '@/components/blocks';
 import CodeEditor from '@/components/tools/CodeEditorLazy';
 
 export const metadata: Metadata = {
-  title: 'Online Code Editor — run Python, Java, C, C++ & JavaScript free',
+  title: 'Free Online Code Editor – Python, Java, C, C++',
   description: 'Free online code editor for students. Write and run Python, Java, C, C++ and JavaScript in your browser. No login needed.',
 };
 

@@ -13,12 +13,14 @@ const sans = Plus_Jakarta_Sans({
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
+  // Each page declares its own address on the main domain (www.infyskill.in) as the canonical URL.
+  alternates: { canonical: './' },
   title: {
-    default: 'InfySkill — Make your college years count | Courses, internships & placements',
+    default: 'InfySkill – Courses, Internships & Placements for Students',
     template: '%s | InfySkill',
   },
   description:
-    'InfySkill trains college students from 1st year with live online courses in English & Telugu, real internships and placement support. 15,000+ students trained across 20+ colleges. Free counselling call.',
+    'Live online courses in English & Telugu, internships and placement support for college students. 15,000+ trained across 20+ colleges. Book a free call.',
   openGraph: {
     type: 'website',
     siteName: 'InfySkill',
@@ -33,22 +35,30 @@ export const metadata: Metadata = {
 
 const orgJsonLd = {
   '@context': 'https://schema.org',
-  '@type': 'EducationalOrganization',
+  '@type': ['EducationalOrganization', 'LocalBusiness'],
+  '@id': `${site.url}/#organization`,
   name: site.legalName,
   alternateName: site.name,
   url: site.url,
   logo: `${site.url}/images/infyskill-logo.png`,
+  image: `${site.url}/images/events/vignan-infyskill-session-auditorium.jpg`,
+  description: 'InfySkill trains college students with live online courses in English and Telugu, internships and placement support, and partners with colleges for campus training.',
   email: site.email,
   telephone: site.phones[0],
   address: {
     '@type': 'PostalAddress',
+    streetAddress: site.address.street,
     addressLocality: site.address.locality,
+    postalCode: site.address.postalCode,
     addressRegion: site.address.region,
     addressCountry: site.address.country,
   },
   geo: { '@type': 'GeoCoordinates', latitude: site.address.lat, longitude: site.address.lng },
+  hasMap: site.mapsUrl,
+  areaServed: ['Andhra Pradesh', 'Telangana', 'India'],
+  knowsLanguage: ['English', 'Telugu'],
   founder: { '@type': 'Person', name: 'V. Samara Simha Reddy', jobTitle: 'Director & CEO' },
-  sameAs: [site.linkedin, site.youtube, 'https://infyskill.com'],
+  sameAs: [site.linkedin, site.youtube, site.googleReviewsUrl, 'https://infyskill.com'],
   contactPoint: site.phones.map(telephone => ({ '@type': 'ContactPoint', telephone, contactType: 'customer support', availableLanguage: ['English', 'Telugu'] })),
 };
 

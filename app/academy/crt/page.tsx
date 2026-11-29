@@ -5,7 +5,7 @@ import { site } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: 'Campus Recruitment Training (CRT)',
-  description: 'Placement preparation for final-year students: aptitude, reasoning, verbal ability, technical and coding skills, mock tests and interview practice, delivered on campus.',
+  description: 'On-campus placement training for final-year students: aptitude, reasoning, verbal, technical and coding skills, mock tests and interview practice.',
 };
 
 // TODO: confirm module list, typical durations and batch sizes with the InfySkill team.

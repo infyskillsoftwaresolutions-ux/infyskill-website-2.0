@@ -5,7 +5,7 @@ import { site } from '@/lib/site';
 import { CodeMini, PortfolioMini, ResumeMini } from '@/components/ToolMinis';
 
 export const metadata: Metadata = {
-  title: 'Free student tools — resume, portfolio and code editor',
+  title: 'Free Student Tools – Resume, Portfolio, Code',
   description: 'Free tools for students: ATS-friendly Resume Builder, Portfolio Website Builder, Online Code Editor, InfyQuiz and certificate verification. No login needed.',
 };
 

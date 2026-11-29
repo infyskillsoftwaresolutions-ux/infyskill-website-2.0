@@ -48,7 +48,7 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
               </a>
               <a className="is-step" href={site.mapsUrl} target="_blank" rel="noopener noreferrer">
                 <span className="n" aria-hidden="true">⌖</span>
-                <div><h2>Visit</h2><p>{site.city} · contact us before visiting</p></div>
+                <div><h2>Visit</h2><p>{site.address.street}, {site.address.locality} {site.address.postalCode} · please call before visiting</p></div>
               </a>
             </div>
           </div>

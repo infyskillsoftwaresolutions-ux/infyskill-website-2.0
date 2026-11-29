@@ -5,7 +5,7 @@ import { courseTracks } from '@/lib/courses';
 
 export const metadata: Metadata = {
   title: 'InfySkill Academy — live online courses',
-  description: '15 live online courses in AI, data, software, web and cloud. 2–3 months, English and Telugu, new batch every month, 1-year LMS access, certificate and internship opportunity.',
+  description: '15 live online courses in AI, data, software, web and cloud. 2–3 months, English & Telugu, monthly batches, 1-year LMS access and a certificate.',
 };
 
 const includes: [string, string][] = [

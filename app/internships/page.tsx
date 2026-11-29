@@ -7,7 +7,7 @@ import { site } from '@/lib/site';
 export const metadata: Metadata = {
   title: 'Internships for students',
   description:
-    'Internships for selected InfySkill students at InfySkill Software Solutions: 2 to 6 months, free and paid options, with an internship certificate, in development, AI/ML, marketing, business development and HR.',
+    'Internships at InfySkill Software Solutions for selected students: 2–6 months, free and paid options, certificate on completion, in tech, marketing and HR.',
 };
 
 const roles = [

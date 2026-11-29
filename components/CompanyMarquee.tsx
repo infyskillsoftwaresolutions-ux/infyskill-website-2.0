@@ -4,14 +4,15 @@ import { useState } from 'react';
 import Image from 'next/image';
 import { companies } from '@/lib/site';
 
-/** Company logos that scroll continuously. Pauses on hover, has a pause button, and stays still for reduced motion. */
+/** Company logos that scroll continuously. The repeated copy is hidden from screen readers (aria-hidden), so its alt text is never read twice.
+ * Pauses on hover, has a pause button, and stays still for reduced motion. */
 export default function CompanyMarquee() {
   const [paused, setPaused] = useState(false);
   const list = (hidden: boolean) => (
     <ul className="is-marquee-list" aria-hidden={hidden || undefined}>
       {companies.map(([name, file]) => (
         <li key={name}>
-          <Image src={`/images/${file}`} alt={hidden ? '' : name} width={130} height={44} />
+          <Image src={`/images/${file}`} alt={name} width={130} height={44} />
         </li>
       ))}
     </ul>

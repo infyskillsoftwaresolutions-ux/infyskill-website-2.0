@@ -4,7 +4,7 @@ import { CtaBand, EventGallery, Faq, Page, PageHero, SectionHead, StatsBar } fro
 
 export const metadata: Metadata = {
   title: 'For colleges — CRT, FDP, workshops & more',
-  description: 'InfySkill partners with colleges for CRT, FDPs, workshops, guest lectures, final-year project guidance, internships, hackathons, value-added courses, mock drives and assessment platforms.',
+  description: 'Campus training for colleges: CRT, FDPs, workshops, guest lectures, project guidance, internships, hackathons, mock drives and assessment platforms.',
 };
 
 const services = [

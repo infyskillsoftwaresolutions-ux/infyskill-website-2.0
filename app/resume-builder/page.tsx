@@ -4,7 +4,7 @@ import { CtaBand, Page, SectionHead } from '@/components/blocks';
 import ResumeBuilder from '@/components/tools/ResumeBuilder';
 
 export const metadata: Metadata = {
-  title: 'Free Resume Builder for students — download PDF',
+  title: 'Free Resume Builder – ATS-friendly PDF',
   description: 'Build a clean, professional resume in minutes. Three templates, live preview and free PDF download. No login needed.',
 };
 

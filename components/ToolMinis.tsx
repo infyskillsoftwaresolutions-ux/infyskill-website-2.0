@@ -56,7 +56,7 @@ export function PortfolioMini() {
               <span>Director &amp; CEO, InfySkill. Helping students make their college years count.</span>
               <div className="tm-btns"><em>Contact me</em><em className="o">Resume</em></div>
             </div>
-            <div className="tm-avatar"><Image src="/images/simhaReddy.jpeg" alt="" width={120} height={120} /></div>
+            <div className="tm-avatar"><Image src="/images/simhaReddy.jpeg" alt="V. Samara Simha Reddy" width={120} height={120} /></div>
           </div>
           <div className="tm-projects">
             <div><span className="t1" /><b>InfySkill Academy</b></div>
