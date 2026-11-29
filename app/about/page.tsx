@@ -109,7 +109,7 @@ export default function AboutPage() {
               <p>
                 <b>InfySkill EduTech Pvt. Ltd.</b> for training and products, and <b>InfySkill Software Solutions</b> for software services, where our interns work.
               </p>
-              <a className="is-link" href="https://infyskill.com" target="_blank" rel="noopener noreferrer" style={{ display: 'inline-block', marginTop: 12 }}>infyskill.com ↗</a>
+              <a className="is-link" href="https://infyskill.com" target="_blank" rel="noopener noreferrer" style={{ display: 'inline-block', marginTop: 8, padding: '6px 0' }}>infyskill.com ↗</a>
             </div>
           </div>
         </div>

@@ -74,9 +74,9 @@ export default function CollegesPage() {
                 <div className="is-card" key={s.title}>{body}</div>
               );
             })}
-            <Link className="is-card" href="/contact?topic=College partnership" style={{ background: 'var(--is-blue)', color: '#fff', borderColor: 'transparent', display: 'grid', alignContent: 'center' }}>
+            <Link className="is-card" href="/contact?topic=College partnership" style={{ background: 'var(--is-blue-ink)', color: '#fff', borderColor: 'transparent', display: 'grid', alignContent: 'center' }}>
               <h3 style={{ color: '#fff' }}>Need something else?</h3>
-              <p style={{ color: 'rgba(255,255,255,.85)' }}>Tell us what your students need and we&apos;ll design a programme.</p>
+              <p style={{ color: 'rgba(255,255,255,.92)' }}>Tell us what your students need and we&apos;ll design a programme.</p>
               <p style={{ marginTop: 14, fontWeight: 700, color: '#fff' }}>Talk to us →</p>
             </Link>
           </div>
