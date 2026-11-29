@@ -29,12 +29,12 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
             <div className="is-steps">
               <a className="is-step" href={`mailto:${site.email}`}>
                 <span className="n" aria-hidden="true">@</span>
-                <div><h3>Email</h3><p>{site.email}</p></div>
+                <div><h2>Email</h2><p>{site.email}</p></div>
               </a>
               <div className="is-step">
                 <span className="n" aria-hidden="true">☎</span>
                 <div>
-                  <h3>Call</h3>
+                  <h2>Call</h2>
                   <p>
                     {site.phones.map((p, i) => (
                       <span key={p}>{i > 0 && ' · '}<a href={`tel:${p.replace(/\s/g, '')}`}>{p}</a></span>
@@ -44,11 +44,11 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
               </div>
               <a className="is-step" href={whatsappLink('Hello InfySkill Team, I have an enquiry.')} target="_blank" rel="noopener noreferrer">
                 <span className="n" aria-hidden="true">✆</span>
-                <div><h3>WhatsApp</h3><p>Chat with our team</p></div>
+                <div><h2>WhatsApp</h2><p>Chat with our team</p></div>
               </a>
               <a className="is-step" href={site.mapsUrl} target="_blank" rel="noopener noreferrer">
                 <span className="n" aria-hidden="true">⌖</span>
-                <div><h3>Visit</h3><p>{site.city} · contact us before visiting</p></div>
+                <div><h2>Visit</h2><p>{site.city} · contact us before visiting</p></div>
               </a>
             </div>
           </div>
