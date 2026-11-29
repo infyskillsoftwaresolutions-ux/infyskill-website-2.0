@@ -19,7 +19,6 @@ export const metadata: Metadata = {
   },
   description:
     'InfySkill trains college students from 1st year with live online courses in English & Telugu, real internships and placement support. 15,000+ students trained across 20+ colleges. Free counselling call.',
-  icons: { icon: '/images/logoone.png', apple: '/images/logoone.png' },
   openGraph: {
     type: 'website',
     siteName: 'InfySkill',
