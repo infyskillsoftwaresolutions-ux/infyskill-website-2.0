@@ -1315,3 +1315,5 @@ main > .is-ctaband:last-child .is-cta { box-shadow: 0 30px 60px -30px rgba(11, 2
   .cr-intern-card { padding: 20px; }
   .cr-intern-card .is-btn { align-self: stretch; justify-content: center; }
 }
+/* Team: an odd last card sits centred on its own row */
+@media (min-width: 1081px) { .is-team > .is-person:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc(50% - 12px); } }

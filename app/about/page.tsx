@@ -128,6 +128,14 @@ export default function AboutPage() {
               </div>
             </div>
             <div className="is-person">
+              <div className="ph"><Image src="/images/ganagalla-pravallika.jpg" alt="Ganagalla Pravallika" fill sizes="200px" style={{ objectFit: 'cover', objectPosition: 'center 20%' }} /></div>
+              <div>
+                <h3>Ganagalla Pravallika</h3>
+                <p className="role">Director &amp; CTO</p>
+                <blockquote>Leads technology at InfySkill, building the platforms behind our training, from the learning portal and free student tools to InfyTrak and InfyQuiz, so every student gets a smooth, reliable learning experience.</blockquote>
+              </div>
+            </div>
+            <div className="is-person">
               <div className="ph"><Image src="/images/narasimha-varma.jpeg" alt="Mr. Narasimha Varma" fill sizes="200px" style={{ objectFit: 'cover' }} /></div>
               <div>
                 <h3>Mr. Narasimha Varma</h3>
