@@ -48,7 +48,7 @@ export default function AboutPage() {
 
       <section className="is-section">
         <div className="is-wrap is-split">
-          <Photo src="/images/events/vignan-infyskill-team-with-faculty.jpg" alt="InfySkill team with college faculty" />
+          <Photo src="/images/events/students-group-photo.jpg" alt="A large group of students with the InfySkill team at a partner college" position="center 62%" />
           <div>
             <span className="is-eyebrow">Our story</span>
             <h2 className="is-h2" style={{ marginTop: 16 }}>Why <em>we started.</em></h2>

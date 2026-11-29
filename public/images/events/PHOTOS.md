@@ -14,7 +14,7 @@ Edit the captions if a college, event or date is wrong.
 | vignan-certificate-of-excellence-award.jpg | Certificate of excellence presented on stage | Recognitions, Students |
 | vignan-certificate-presentation-stage.jpg | Certificate presentation with faculty and InfySkill team | Students, Colleges |
 | vignan-certificates-of-appreciation.jpg | Faculty and InfySkill team holding certificates of appreciation | For colleges, About |
-| vignan-infyskill-team-with-faculty.jpg | InfySkill team with college faculty | About (team), Colleges |
+| students-group-photo.jpg | Large group of students with the InfySkill team at a partner college | About (Why we started) |
 | vignan-group-photo-auditorium-1.jpg | Large group photo with students and team | About gallery |
 | vignan-group-photo-auditorium-2.jpg | Large group photo, wider shot | Colleges, gallery |
 | vignan-group-photo-conference.jpg | Group photo at the international conference stage | Gallery |
