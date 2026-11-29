@@ -3,7 +3,8 @@ import Link from 'next/link';
 import type { ReactNode } from 'react';
 import Navbar from './Navbar';
 import Footer from './Footer';
-import { companies, recognitions, site, stats, whatsappLink } from '@/lib/site';
+import CompanyMarquee from './CompanyMarquee';
+import { recognitions, site, stats, whatsappLink } from '@/lib/site';
 
 /** Page shell: header, main landmark, footer. */
 export function Page({ children }: { children: ReactNode }) {
@@ -101,11 +102,7 @@ export function CompanyLogos() {
     <div className="is-logos">
       <div className="is-wrap">
         <p>Our learners now work at leading companies</p>
-        <div className="is-logo-row">
-          {companies.map(([name, file]) => (
-            <Image key={name} src={`/images/${file}`} alt={name} width={130} height={44} />
-          ))}
-        </div>
+        <CompanyMarquee />
       </div>
     </div>
   );
