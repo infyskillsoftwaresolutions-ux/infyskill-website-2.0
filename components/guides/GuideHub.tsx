@@ -34,7 +34,7 @@ function setParam(key: string, value: string) {
 }
 
 /** Guides home: search, category shortcuts, featured guides (passed in) and the filterable list. */
-export default function GuideHub({ guides, popular, featured }: { guides: GuideCard[]; popular: { label: string; slug: string }[]; featured: ReactNode }) {
+export default function GuideHub({ guides, popular, featured, visual }: { guides: GuideCard[]; popular: { label: string; slug: string }[]; featured: ReactNode; visual?: ReactNode }) {
   // Type and search live in the address bar (?type=exam&q=tcs), so filtered views can be shared as links.
   const search = useSyncExternalStore(subscribeUrl, () => window.location.search, () => '');
   const params = useMemo(() => new URLSearchParams(search), [search]);
@@ -83,6 +83,8 @@ export default function GuideHub({ guides, popular, featured }: { guides: GuideC
     <>
       <section className="gd-hero">
         <div className="is-wrap">
+          <div className="gd-hero-grid">
+          <div>
           <span className="is-eyebrow">📘 InfySkill Guides · Free for every student</span>
           <h1 className="is-h1"><em>Career roadmaps</em> &amp; exam patterns, <span className="is-o">step by step.</span></h1>
           <p className="is-lead">Know exactly what to learn: placement exam patterns, certification paths and career roadmaps, from scratch to job-ready, written by our trainers.</p>
@@ -95,6 +97,9 @@ export default function GuideHub({ guides, popular, featured }: { guides: GuideC
           <div className="gd-pop">
             <span>Popular:</span>
             {popular.map(p => <Link key={p.slug} href={`/guides/${p.slug}`}>{p.label}</Link>)}
+          </div>
+          </div>
+          {visual}
           </div>
           <div className="gd-cats">
             {categoryOrder.map(c => (
