@@ -87,6 +87,7 @@ body {
 .is-nav { display: flex; align-items: center; gap: 6px; }
 .is-nav > a, .is-nav-trigger { display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 14px; border-radius: 10px; font: 600 15px/1 var(--font-sans), sans-serif; color: #3a4256; background: none; border: 0; cursor: pointer; }
 .is-nav > a:hover, .is-nav-trigger:hover, .is-nav > a[aria-current='page'] { color: var(--is-blue-ink); background: var(--is-blue-soft); }
+.is-nav-badge { font-size: 10px; font-weight: 800; line-height: 1; background: var(--is-orange); color: #fff; padding: 3px 6px; border-radius: 999px; letter-spacing: .04em; text-transform: uppercase; margin-left: 2px; vertical-align: 2px; }
 .is-nav-trigger svg { width: 12px; height: 12px; transition: transform 0.15s; }
 .is-dd { position: relative; }
 .is-dd[data-open='true'] .is-nav-trigger svg { transform: rotate(180deg); }
@@ -258,6 +259,20 @@ body {
 .is-form-msg { font-size: 14px; font-weight: 600; padding: 12px 14px; border-radius: 12px; }
 .is-form-msg.ok { background: #e8f7ee; color: #0b6b3a; }
 .is-form-msg.err { background: #fdeceb; color: #a12a1f; }
+
+/* Header: keep every menu item on one line on smaller laptops */
+.is-nav > a, .is-nav-trigger, .is-head-r > a { white-space: nowrap; }
+/* No room for "Verify certificate" next to the menu; it stays in the footer and the phone menu. */
+.is-head-r > a:not(.is-btn) { display: none; }
+@media (max-width: 1400px) {
+  .is-nav { gap: 2px; }
+  .is-nav > a, .is-nav-trigger { padding: 0 11px; }
+}
+@media (max-width: 1240px) {
+  .is-header-in { gap: 16px; }
+  .is-nav > a, .is-nav-trigger { padding: 0 8px; font-size: 14px; }
+  .is-nav .is-nav-badge { display: none; }
+}
 
 /* Responsive */
 @media (max-width: 1080px) {
