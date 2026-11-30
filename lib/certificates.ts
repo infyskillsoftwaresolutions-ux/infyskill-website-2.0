@@ -1,4 +1,5 @@
 // Reads the InfySkill certificate register (a Google Sheet shared as "Anyone with the link: Viewer").
+// Tab: "Certificate Details" (found by its permanent ID, so renaming it is safe).
 //
 // The sheet may have a title, notes or summary boxes above the table, so we don't assume the
 // headers are in row 1: we find the row that contains a "Certificateid" header and read below it.
@@ -6,9 +7,13 @@
 // Designation, Duration, CertificateDowlandLink and the optional Type.
 
 const SHEET_ID = process.env.CERTIFICATE_SHEET_ID || '1qBC88TxFjuINhXS14C3_e_3-yvushF0F6dr1lZfuD3s';
-const SHEET_TAB = process.env.CERTIFICATE_SHEET_TAB || 'Sheet1';
+// The tab is found by its permanent ID ("gid" in the sheet's address), which stays the same when the
+// tab is renamed. If that tab is ever deleted or replaced, we also try these tab names in order.
+const SHEET_GID = process.env.CERTIFICATE_SHEET_GID || '2134609154'; // "Certificate Details"
+const SHEET_TABS = (process.env.CERTIFICATE_SHEET_TAB || 'Certificate Details,Sheet1').split(',').map(t => t.trim()).filter(Boolean);
 // headers=0 returns every row as-is (Google otherwise tries to merge rows into one header).
-const SHEET_CSV_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&headers=0&sheet=${encodeURIComponent(SHEET_TAB)}`;
+const csvUrl = (target: string) => `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&headers=0&${target}`;
+const SOURCES = [csvUrl(`gid=${SHEET_GID}`), ...SHEET_TABS.map(t => csvUrl(`sheet=${encodeURIComponent(t)}`))];
 
 export type CertificateType = 'internship' | 'course' | 'workshop';
 
@@ -103,13 +108,25 @@ export function buildIndex(rows: string[][]): Map<string, Certificate> {
   return index;
 }
 
-export async function findCertificate(id: string): Promise<Certificate | null> {
+async function loadIndex(url: string): Promise<Map<string, Certificate>> {
   // Cache the sheet for 5 minutes so every check doesn't download it again.
-  const res = await fetch(SHEET_CSV_URL, { next: { revalidate: 300 } });
+  const res = await fetch(url, { next: { revalidate: 300 } });
   if (!res.ok) throw new Error(`Sheet request failed: ${res.status}`);
   const type = res.headers.get('content-type') ?? '';
   // A private sheet returns a Google sign-in page instead of CSV.
   if (!type.includes('csv')) throw new Error(`Sheet did not return CSV (${type}). Is it shared as "Anyone with the link"?`);
-  const index = buildIndex(parseCsv(await res.text()));
-  return index.get(id.trim().toUpperCase()) ?? null;
+  return buildIndex(parseCsv(await res.text()));
+}
+
+export async function findCertificate(id: string): Promise<Certificate | null> {
+  const errors: string[] = [];
+  for (const url of SOURCES) {
+    try {
+      const index = await loadIndex(url);
+      return index.get(id.trim().toUpperCase()) ?? null;
+    } catch (error) {
+      errors.push(error instanceof Error ? error.message : String(error));
+    }
+  }
+  throw new Error(`Certificate table not found in the sheet: ${errors.join(' | ')}`);
 }
