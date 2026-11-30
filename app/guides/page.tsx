@@ -35,7 +35,7 @@ const years: { title: string; steps: Step[] }[] = [
   { title: '1st year', steps: [['Learn one programming language well', '/academy'], ['Explore career paths', '/guides/data-analyst-roadmap'], ['Build a daily coding habit', '/code-editor']] },
   { title: '2nd year', steps: [['DSA from scratch', '/guides/dsa-from-scratch'], ['Choose a career roadmap', '/guides/full-stack-developer-roadmap'], ['Get your first certification', '/guides/aws-cloud-practitioner-roadmap']] },
   { title: '3rd year', steps: [['Projects & internships', '/internships'], ['Start aptitude preparation', '/guides/tcs-nqt-exam-pattern'], ['Resume & portfolio', '/resume-builder']] },
-  { title: 'Final year', steps: [['Company exam patterns', '/guides/tcs-nqt-exam-pattern'], ['Mock tests on InfyQuiz', site.infyquizUrl], ['Interview preparation', '/contact?topic=Free counselling call']] },
+  { title: 'Final year', steps: [['Company exam patterns', '/guides?type=exam#all'], ['Mock tests on InfyQuiz', site.infyquizUrl], ['Interview preparation', '/contact?topic=Free counselling call']] },
 ];
 
 function Featured() {

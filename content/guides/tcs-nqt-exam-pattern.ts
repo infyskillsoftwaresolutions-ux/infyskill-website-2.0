@@ -151,7 +151,7 @@ const guide: Guide = {
     ['Which languages are allowed in the coding section?', 'Recent tests have allowed C, C++, Java, Python and Perl. Use the language you are fastest in.'],
     ['Can I retake TCS NQT to improve my score?', 'Yes. NQT is held regularly and you can take it again; check the current rules on the TCS iON NQT page.'],
   ],
-  related: ['dsa-from-scratch', 'full-stack-developer-roadmap', 'java-developer-roadmap'],
+  related: ['infosys-exam-pattern', 'wipro-elite-nth-exam-pattern', 'accenture-exam-pattern'],
   course: { title: 'Programming in Java', text: 'Need a strong coding base for the Advanced section? Learn Java and problem solving live with a trainer.' },
   quiz: { title: 'Take a free placement mock test', text: 'Timed aptitude and reasoning practice with an instant score on InfyQuiz.' },
   sources: [
