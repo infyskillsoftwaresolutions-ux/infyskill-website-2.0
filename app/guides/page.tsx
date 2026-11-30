@@ -6,9 +6,21 @@ import { guides } from '@/content/guides';
 import { categories, toCard } from '@/lib/guides';
 import { site } from '@/lib/site';
 
+const title = 'Career Roadmaps, Exam Patterns & Certification Guides';
+const description = 'Free step-by-step guides for students: career roadmaps, placement exam patterns like TCS NQT, AWS certification roadmaps and DSA plans.';
+
 export const metadata: Metadata = {
-  title: 'Career Roadmaps, Exam Patterns & Certification Guides',
-  description: 'Free step-by-step guides for students: career roadmaps, TCS and other placement exam patterns, AWS and global certification roadmaps, and DSA and aptitude guides.',
+  title,
+  description,
+  openGraph: {
+    type: 'website',
+    url: '/guides',
+    siteName: 'InfySkill',
+    locale: 'en_IN',
+    title: `${title} | InfySkill`,
+    description,
+    images: [{ url: '/images/events/vignan-infyskill-session-auditorium.jpg', alt: 'InfySkill session with college students' }],
+  },
 };
 
 const popular = [
@@ -64,9 +76,36 @@ function Featured() {
   );
 }
 
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    '@id': `${site.url}/guides`,
+    url: `${site.url}/guides`,
+    name: title,
+    description,
+    isPartOf: { '@type': 'WebSite', name: site.name, url: site.url },
+    publisher: { '@id': `${site.url}/#organization` },
+    mainEntity: {
+      '@type': 'ItemList',
+      numberOfItems: guides.length,
+      itemListElement: guides.map((g, i) => ({ '@type': 'ListItem', position: i + 1, url: `${site.url}/guides/${g.slug}`, name: g.title })),
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: site.url },
+      { '@type': 'ListItem', position: 2, name: 'Guides', item: `${site.url}/guides` },
+    ],
+  },
+];
+
 export default function GuidesPage() {
   return (
     <Page>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <GuideHub guides={guides.map(toCard)} popular={popular} featured={<Featured />} />
 
       <section className="gd-sec">

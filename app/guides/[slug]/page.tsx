@@ -26,7 +26,17 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: guide.title,
     description: guide.description,
     keywords: guide.keywords,
-    openGraph: { type: 'article', title: guide.title, description: guide.description, modifiedTime: guide.updated },
+    // A page-level openGraph replaces the site default entirely, so site name and image are repeated here.
+    openGraph: {
+      type: 'article',
+      url: `/guides/${guide.slug}`,
+      siteName: 'InfySkill',
+      locale: 'en_IN',
+      title: guide.title,
+      description: guide.description,
+      modifiedTime: guide.updated,
+      images: [{ url: '/images/events/vignan-infyskill-session-auditorium.jpg', alt: 'InfySkill session with college students' }],
+    },
   };
 }
 
