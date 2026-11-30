@@ -20,6 +20,7 @@ npm run dev                  # http://localhost:3000
 - `app/site.css` — the design system (all classes start with `is-`).
 - `components/blocks.tsx` — shared page sections (hero, stats, CTA, FAQ, trust band).
 - `app/page.tsx` — home page. New pages: `/academy`, `/academy/crt`, `/academy/fdp`, `/workshops`, `/infytrak`, `/infyquiz`, `/colleges`, `/students`, `/contact`.
+- `content/guides/` — the Guides section (`/guides`): one file per roadmap, exam pattern or certification guide. See `content/guides/README.md` to add one.
 - `app/api/enquiry` — contact form endpoint. Needs the SMTP variables; without them the form shows email/WhatsApp instead.
 - `app/styles.css` and `app/home.css` — styles for older pages that have not been rebuilt yet (courses, projects, internships, about, careers, webinars, tools, login).
 

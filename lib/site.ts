@@ -60,7 +60,7 @@ export const recognitions = [
   ['2022', 'Founded'],
 ] as const;
 
-export type NavItem = { label: string; href: string; description?: string; external?: boolean };
+export type NavItem = { label: string; href: string; description?: string; external?: boolean; badge?: string };
 export type NavGroup = { label: string; items: NavItem[] };
 
 export const navigation: (NavItem | NavGroup)[] = [
@@ -82,6 +82,7 @@ export const navigation: (NavItem | NavGroup)[] = [
       { label: "InfyQuiz", href: "/infyquiz", description: "Live interactive quizzes" },
     ],
   },
+  { label: "Guides", href: "/guides", badge: "New" },
   { label: "For colleges", href: "/colleges" },
   { label: "For students", href: "/students" },
   { label: "Careers", href: "/careers" },

@@ -11,6 +11,7 @@ const columns: { title: string; links: [string, string][] }[] = [
     title: 'Students',
     links: [
       ['All courses', '/academy'],
+      ['Career guides & roadmaps', '/guides'],
       ['For students', '/students'],
       ['Internships', '/internships'],
       ['Final-year projects', '/projects'],

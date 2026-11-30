@@ -141,8 +141,9 @@ export default function Navbar() {
                 </div>
               </div>
             ) : (
-              <Link key={item.href} href={item.href} aria-current={pathname === item.href ? 'page' : undefined}>
+              <Link key={item.href} href={item.href} aria-current={pathname === item.href || pathname.startsWith(`${item.href}/`) ? 'page' : undefined}>
                 {item.label}
+                {item.badge && <span className="is-nav-badge">{item.badge}</span>}
               </Link>
             ),
           )}
@@ -218,7 +219,7 @@ export default function Navbar() {
             })}
             {plainLinks.map(link => (
               <Link key={link.href} href={link.href} className="mm-row" aria-current={pathname === link.href ? 'page' : undefined}>
-                {link.label}
+                <span>{link.label}{link.badge && <span className="is-nav-badge">{link.badge}</span>}</span>
               </Link>
             ))}
           </div>
