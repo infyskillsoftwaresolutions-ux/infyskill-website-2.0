@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { CtaBand, Page } from '@/components/blocks';
 import GuideHub from '@/components/guides/GuideHub';
+import HeroVisual from '@/components/guides/HeroVisual';
 import { guides } from '@/content/guides';
 import { categories, toCard } from '@/lib/guides';
 import { site } from '@/lib/site';
@@ -106,7 +107,7 @@ export default function GuidesPage() {
   return (
     <Page>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <GuideHub guides={guides.map(toCard)} popular={popular} featured={<Featured />} />
+      <GuideHub guides={guides.map(toCard)} popular={popular} featured={<Featured />} visual={<HeroVisual />} />
 
       <section className="gd-sec">
         <div className="is-wrap">
