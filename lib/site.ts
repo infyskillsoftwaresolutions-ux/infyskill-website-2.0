@@ -84,6 +84,12 @@ export const navigation: (NavItem | NavGroup)[] = [
   },
   { label: "Guides", href: "/guides", badge: "New" },
   { label: "For colleges", href: "/colleges" },
-  { label: "For students", href: "/students" },
+  {
+    label: "For students",
+    items: [
+      { label: "For students", href: "/students", description: "Courses, internships & placement help" },
+      { label: "Verify certificate", href: "/verify-certificate", description: "Check an InfySkill certificate ID" },
+    ],
+  },
   { label: "Careers", href: "/careers" },
 ];

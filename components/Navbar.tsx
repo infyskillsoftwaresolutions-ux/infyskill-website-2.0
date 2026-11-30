@@ -18,13 +18,16 @@ const SUB_ICONS: Record<string, string> = {
   '/products': '🧩', '/infytrak': '📊', '/infyquiz': '⚡',
 };
 const groups = navigation.filter(isGroup);
+// The phone menu already shows "For students" as a card and "Verify certificate" as a row,
+// so the matching desktop dropdown is left out there.
+const mobileGroups = groups.filter(g => !AUDIENCES.some(a => a.label === g.label));
 const plainLinks: NavItem[] = [
   ...navigation
     .filter((i): i is NavItem => !isGroup(i) && !AUDIENCES.some(a => a.href === i.href))
     .map(i => (i.href === '/about' ? { ...i, label: 'About us' } : i)),
   { label: 'Verify certificate', href: '/verify-certificate' },
 ];
-const groupOf = (path: string) => groups.find(g => g.items.some(i => i.href === path))?.label ?? null;
+const groupOf = (path: string) => mobileGroups.find(g => g.items.some(i => i.href === path))?.label ?? null;
 
 function Chevron() {
   return (
@@ -149,7 +152,6 @@ export default function Navbar() {
           )}
         </nav>
         <div className="is-head-r">
-          <Link href="/verify-certificate">Verify certificate</Link>
           <Link href="/contact?topic=Free counselling call" className="is-btn is-btn-blue is-btn-sm">
             Free counselling
           </Link>
@@ -194,7 +196,7 @@ export default function Navbar() {
             ))}
           </div>
           <div className="mm-list">
-            {groups.map(g => {
+            {mobileGroups.map(g => {
               const open = mobileGroup === g.label;
               const id = `mm-${g.label.toLowerCase()}`;
               return (

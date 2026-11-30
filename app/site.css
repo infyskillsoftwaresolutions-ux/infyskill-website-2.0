@@ -262,8 +262,6 @@ body {
 
 /* Header: keep every menu item on one line on smaller laptops */
 .is-nav > a, .is-nav-trigger, .is-head-r > a { white-space: nowrap; }
-/* No room for "Verify certificate" next to the menu; it stays in the footer and the phone menu. */
-.is-head-r > a:not(.is-btn) { display: none; }
 @media (max-width: 1400px) {
   .is-nav { gap: 2px; }
   .is-nav > a, .is-nav-trigger { padding: 0 11px; }
