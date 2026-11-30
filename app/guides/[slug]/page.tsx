@@ -79,7 +79,7 @@ function SectionBody({ section, slug }: { section: Section; slug: string }) {
           <div className="gd-weights">
             {section.items.map(item => (
               <div key={item.name} className="gd-weight">
-                <div className="top"><b>{item.name}</b><span>{item.percent}%</span></div>
+                <div className="top"><b>{item.name}</b><span>{item.label ?? `${item.percent}%`}</span></div>
                 <div className="gd-bar"><i style={{ width: `${item.percent * 2.5}%` }} /></div>
                 <p>{item.topics}</p>
               </div>

@@ -93,7 +93,7 @@ const guide: Guide = {
     ['How many problems should I solve?', 'Around 150 well-understood problems across all topics is enough for most service and mid-size product company rounds.'],
     ['Is DSA needed for service companies like TCS or Infosys?', 'Yes, at a basic level. Their coding sections test arrays, strings, loops and simple algorithms.'],
   ],
-  related: ['tcs-nqt-exam-pattern', 'java-developer-roadmap', 'full-stack-developer-roadmap'],
+  related: ['interview-preparation-guide', 'tcs-nqt-exam-pattern', 'java-developer-roadmap'],
   course: { title: 'DSA with Python', text: 'Learn data structures, algorithms and interview problem solving live, with doubt sessions and mentor calls.' },
   quiz: { title: 'Test your coding basics', text: 'Quick quizzes on programming and DSA concepts on InfyQuiz.' },
 };
