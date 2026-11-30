@@ -33,7 +33,7 @@ export type Section =
       groups: { name: string; rows: [string, string, string, string][] }[];
     }
   | { type: 'syllabus'; id: string; title: string; tabs: { name: string; topics: [string, Weight][] }[] }
-  | { type: 'weights'; id: string; title: string; note?: string; items: { name: string; percent: number; topics: string }[] }
+  | { type: 'weights'; id: string; title: string; note?: string; items: { name: string; percent: number; topics: string; /** Shown instead of "N%", e.g. "25–30%" */ label?: string }[] }
   | { type: 'plan'; id: string; title: string; steps: [string, string][] }
   | { type: 'text'; id: string; title: string; paragraphs?: string[]; bullets?: string[] };
 
@@ -77,7 +77,7 @@ export type Guide = {
 export const categories: Record<GuideCategory, { label: string; plural: string; icon: string; text: string }> = {
   roadmap: { label: 'Career Roadmap', plural: 'Career Roadmaps', icon: '🗺️', text: 'Step-by-step paths to a job role' },
   exam: { label: 'Exam Pattern', plural: 'Exam Patterns', icon: '📝', text: 'TCS, Infosys, Wipro, Accenture & more' },
-  certification: { label: 'Certification', plural: 'Global Certifications', icon: '🏅', text: 'AWS, Azure, Google Cloud, Oracle' },
+  certification: { label: 'Certification', plural: 'Global Certifications', icon: '🏅', text: 'AWS, Azure, Google Cloud' },
   topic: { label: 'Topic Guide', plural: 'Topic Guides', icon: '💡', text: 'DSA, SQL, Aptitude, Interviews' },
 };
 

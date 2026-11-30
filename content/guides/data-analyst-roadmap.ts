@@ -74,7 +74,7 @@ const guide: Guide = {
     ['Power BI or Tableau?', 'Both are good. Power BI is more common in Indian job posts and is free to start on Windows.'],
     ['Do I need machine learning?', 'Not for analyst roles. Machine learning is for data scientists; learn it later if you want to move into that role.'],
   ],
-  related: ['aws-cloud-practitioner-roadmap', 'dsa-from-scratch', 'tcs-nqt-exam-pattern'],
+  related: ['sql-from-scratch', 'ai-ml-engineer-roadmap', 'quantitative-aptitude-guide'],
   course: { title: 'Data Analysis', text: 'Learn Excel, SQL, Python and dashboards live with a trainer, using real business datasets.' },
 };
 

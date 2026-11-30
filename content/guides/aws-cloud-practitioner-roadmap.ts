@@ -123,7 +123,7 @@ const guide: Guide = {
     ['How long is the certification valid?', 'AWS certifications are valid for 3 years.'],
     ['Do I need coding for this exam?', 'No. The exam tests concepts, services, security and pricing, not coding.'],
   ],
-  related: ['full-stack-developer-roadmap', 'data-analyst-roadmap', 'java-developer-roadmap'],
+  related: ['azure-az-900-roadmap', 'google-cloud-digital-leader-roadmap', 'full-stack-developer-roadmap'],
   course: { title: 'AWS', text: 'Learn core AWS services, deployment and cloud architecture live with a trainer, with hands-on labs.' },
   sources: [
     { label: 'AWS Certified Cloud Practitioner', href: 'https://aws.amazon.com/certification/certified-cloud-practitioner/' },
