@@ -2,7 +2,8 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import CodeMirror from '@uiw/react-codemirror';
-import { EditorView } from '@codemirror/view';
+import { EditorView, keymap } from '@codemirror/view';
+import { Prec } from '@codemirror/state';
 import { python } from '@codemirror/lang-python';
 import { java } from '@codemirror/lang-java';
 import { cpp } from '@codemirror/lang-cpp';
@@ -17,6 +18,21 @@ type Pane = 'code' | 'input' | 'output';
 const langExtension = (id: LanguageId) => (id === 'python' ? python() : id === 'java' ? java() : id === 'javascript' ? javascript() : cpp());
 const storageKey = (id: LanguageId) => `infyskill-code-${id}`;
 const PREFS = 'infyskill-code-prefs';
+
+// Ctrl+Enter / Cmd+Enter inside the editor runs the code. Highest priority, so the editor does not
+// insert a new line first. It signals the component with an 'ide-run' event.
+const runShortcut = Prec.highest(
+  keymap.of([
+    {
+      key: 'Mod-Enter',
+      preventDefault: true,
+      run: view => {
+        view.dom.dispatchEvent(new CustomEvent('ide-run', { bubbles: true }));
+        return true;
+      },
+    },
+  ]),
+);
 
 const badge: Record<LanguageId, string> = { python: 'Py', java: 'Jv', c: 'C', cpp: 'C++', javascript: 'JS' };
 
@@ -98,6 +114,7 @@ export default function CodeEditor() {
       EditorView.lineWrapping,
       EditorView.theme({ '&': { fontSize: `${fontSize}px` } }),
       EditorView.contentAttributes.of({ 'aria-label': `${language.label} code editor` }),
+      runShortcut,
     ],
     [lang, fontSize, language.label],
   );
@@ -141,9 +158,20 @@ export default function CodeEditor() {
     }
   }, [code, lang, running, stdin, full, fields]);
 
+  // The editor's Ctrl+Enter shortcut sends an 'ide-run' event; run the code when it arrives.
+  useEffect(() => {
+    const el = rootRef.current;
+    if (!el) return;
+    const onRun = () => void run();
+    el.addEventListener('ide-run', onRun);
+    return () => el.removeEventListener('ide-run', onRun);
+  }, [run]);
+
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if ((e.ctrlKey || e.metaKey) && e.key === 'Enter' && !(e.target as HTMLElement).closest('.ide-ask')) {
+      // Inside the code area the editor handles Ctrl+Enter itself (see the keymap above).
+      const target = e.target as HTMLElement;
+      if ((e.ctrlKey || e.metaKey) && e.key === 'Enter' && !target.closest('.ide-ask') && !target.closest('.cm-editor')) {
         e.preventDefault();
         run();
       }
