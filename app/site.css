@@ -1399,7 +1399,7 @@ main > .is-ctaband:last-child .is-cta { box-shadow: 0 30px 60px -30px rgba(11, 2
 .ide-btn.on { border-color: #4f6bff; background: rgba(79, 107, 255, .12); color: var(--is-blue-ink); }
 .ide.dark .ide-btn.on { color: #c7d0ff; background: rgba(79, 107, 255, .18); }
 .ide-count { font-size: 11px; font-weight: 800; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 99px; background: #4f6bff; color: #fff; display: inline-grid; place-items: center; }
-.ide-menu.wide { min-width: 270px; }
+.ide-menu.wide { min-width: 270px; max-height: min(440px, 60vh); overflow-y: auto; }
 .ide-menu-h { font: 800 11px var(--font-sans), sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding: 8px 10px 4px; }
 .ide-menu-h:not(:first-child) { border-top: 1px solid var(--line); margin-top: 4px; padding-top: 10px; }
 .ide-menu button small { display: block; font-weight: 500; font-size: 12px; color: var(--muted); margin-top: 2px; }

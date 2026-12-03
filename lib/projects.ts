@@ -2,6 +2,7 @@
 // them on the code runner, and ready-made system design starter projects.
 
 import type { LanguageId } from './languages';
+import { moreProjects } from './starters';
 
 export type ProjectFile = { name: string; code: string };
 
@@ -83,7 +84,7 @@ export type StarterProject = { name: string; about: string; main: string; files:
 const f = (name: string, code: string): ProjectFile => ({ name, code });
 
 /** System design starter projects shown in the Examples menu. */
-export const starterProjects: Record<LanguageId, StarterProject[]> = {
+const baseProjects: Record<LanguageId, StarterProject[]> = {
   java: [
     {
       name: 'Parking Lot',
@@ -607,3 +608,8 @@ module.exports = { byPriority };
     },
   ],
 };
+
+/** All starter projects per language, as listed in the Examples menu. */
+export const starterProjects = Object.fromEntries(
+  (Object.keys(baseProjects) as LanguageId[]).map(id => [id, [...baseProjects[id], ...moreProjects[id]]]),
+) as Record<LanguageId, StarterProject[]>;
