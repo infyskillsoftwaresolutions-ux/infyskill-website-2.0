@@ -1,6 +1,6 @@
 // Languages offered in the Online Code Editor, with their Judge0 language IDs.
 
-export type LanguageId = 'python' | 'java' | 'c' | 'cpp' | 'javascript';
+export type LanguageId = 'python' | 'java' | 'c' | 'cpp' | 'javascript' | 'web';
 
 export const languages: { id: LanguageId; label: string; judge0: number; file: string; starter: string }[] = [
   {
@@ -78,6 +78,14 @@ const skills = ["Python", "SQL", "React"];
 skills.forEach((skill, i) => console.log(\`\${i + 1}. \${skill}\`));
 `,
   },
+  {
+    // Runs in the browser with a live preview (see lib/web.ts); starts with index.html, style.css and script.js.
+    id: 'web',
+    label: 'Web: HTML, CSS, JS',
+    judge0: 0,
+    file: 'index.html',
+    starter: '<!DOCTYPE html>\n<html>\n<body>\n  <h1>Hello!</h1>\n</body>\n</html>\n',
+  },
 ];
 
 export function findLanguage(id: string) {
@@ -86,6 +94,7 @@ export function findLanguage(id: string) {
 
 /** Ready-made practice programs shown in the editor's "Examples" menu. */
 export const examples: Record<LanguageId, { name: string; code: string; stdin?: string }[]> = {
+  web: [], // web examples are multi-file projects (lib/web.ts)
   python: [
     { name: 'Sum of two numbers', code: 'a = int(input())\nb = int(input())\nprint("Sum =", a + b)\n', stdin: '12\n30' },
     { name: 'Check prime number', code: 'n = int(input())\nis_prime = n > 1 and all(n % i for i in range(2, int(n ** 0.5) + 1))\nprint(n, "is prime" if is_prime else "is not prime")\n', stdin: '29' },

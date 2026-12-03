@@ -46,7 +46,7 @@ export async function POST(req: Request) {
   const language = findLanguage(String(body.language ?? ''));
   const source = typeof body.source === 'string' ? body.source : '';
   const stdin = typeof body.stdin === 'string' ? body.stdin : '';
-  if (!language) return NextResponse.json({ message: 'Choose a language.' }, { status: 400 });
+  if (!language || language.id === 'web') return NextResponse.json({ message: 'Choose a language.' }, { status: 400 });
   if (stdin.length > MAX_STDIN) return NextResponse.json({ message: 'Your input is too long.' }, { status: 413 });
 
   // Several files: send them as a zip with build/run scripts (Judge0 "multi-file program", id 89).

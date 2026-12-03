@@ -3,6 +3,7 @@
 
 import type { LanguageId } from './languages';
 import { moreProjects } from './starters';
+import { webProjects } from './web';
 
 export type ProjectFile = { name: string; code: string };
 
@@ -16,6 +17,7 @@ export const extensions: Record<LanguageId, string[]> = {
   c: ['.c', '.h', '.txt'],
   cpp: ['.cpp', '.h', '.hpp', '.txt'],
   javascript: ['.js', '.json', '.txt'],
+  web: ['.html', '.css', '.js', '.json', '.txt', '.svg', '.png', '.jpg', '.jpeg', '.gif', '.webp'],
 };
 
 /** Which files can be the starting (MAIN) file. */
@@ -25,6 +27,7 @@ export const runnable: Record<LanguageId, string[]> = {
   c: ['.c'],
   cpp: ['.cpp'],
   javascript: ['.js'],
+  web: ['.html'],
 };
 
 const NAME_RE = /^[A-Za-z_][A-Za-z0-9_-]{0,48}\.[A-Za-z]{1,5}$/;
@@ -59,6 +62,12 @@ export function newFileCode(name: string, lang: LanguageId): string {
   if (lang === 'python' && ext === '.py') return `# ${name}\n`;
   if (lang === 'javascript' && ext === '.js') return `// ${name}\n\nmodule.exports = {};\n`;
   if (ext === '.c' || ext === '.cpp') return `// ${name}\n`;
+  if (ext === '.html') {
+    return `<!DOCTYPE html>\n<html lang="en">\n<head>\n  <meta charset="UTF-8">\n  <meta name="viewport" content="width=device-width, initial-scale=1.0">\n  <title>${base}</title>\n  <link rel="stylesheet" href="style.css">\n</head>\n<body>\n  <h1>${base}</h1>\n  <a href="index.html">← Home</a>\n</body>\n</html>\n`;
+  }
+  if (ext === '.css') return `/* ${name} */\n`;
+  if (ext === '.js') return `// ${name}\n`;
+  if (ext === '.svg') return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">\n  <circle cx="50" cy="50" r="40" fill="#4f6bff"/>\n</svg>\n`;
   return '';
 }
 
@@ -76,6 +85,8 @@ export function buildScripts(lang: LanguageId, main: string): { compile: string;
       return { compile: '#!/bin/bash\ng++ -O2 -std=c++17 -o main *.cpp\n', run: '#!/bin/bash\n./main\n' };
     case 'javascript':
       return { compile: '#!/bin/bash\ntrue\n', run: `#!/bin/bash\nnode ${main}\n` };
+    case 'web':
+      throw new Error('Web projects run in the browser, not on the code runner.');
   }
 }
 
@@ -85,6 +96,7 @@ const f = (name: string, code: string): ProjectFile => ({ name, code });
 
 /** System design starter projects shown in the Examples menu. */
 const baseProjects: Record<LanguageId, StarterProject[]> = {
+  web: webProjects,
   java: [
     {
       name: 'Parking Lot',

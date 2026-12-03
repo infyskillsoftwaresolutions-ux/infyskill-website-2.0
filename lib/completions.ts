@@ -170,5 +170,24 @@ export function completionsFor(lang: LanguageId): Extension[] {
       return [cppLanguage.data.of({ autocomplete: memberSource(cppStd, '::') }), cppLanguage.data.of({ autocomplete: wordSource(cppWords) }), cppLanguage.data.of({ autocomplete: completeAnyWord })];
     case 'javascript':
       return [javascriptLanguage.data.of({ autocomplete: memberSource(jsMembers) }), javascriptLanguage.data.of({ autocomplete: wordSource(jsWords) })];
+    case 'web':
+      // HTML tags/attributes and CSS properties come from their own language packs.
+      return [javascriptLanguage.data.of({ autocomplete: memberSource({ ...jsMembers, ...domMembers }) }), javascriptLanguage.data.of({ autocomplete: wordSource(webWords) })];
   }
 }
+
+/* --------------------------- Web (browser JS) ---------------------------- */
+const webWords: Completion[] = [
+  ...words('class', 'document window console localStorage Math JSON Array Object Date', 3),
+  ...words('function', 'alert prompt confirm fetch setTimeout setInterval parseInt parseFloat', 2),
+  snip('document.querySelector("${}")', { label: 'qs', detail: 'document.querySelector', type: 'text', boost: 5 }),
+  snip('${el}.addEventListener("${click}", () => {\n\t${}\n});', { label: 'listen', detail: 'addEventListener', type: 'text', boost: 4 }),
+  snip('console.log(${});', { label: 'log', detail: 'console.log', type: 'text', boost: 5 }),
+  snip('const ${name} = (${params}) => {\n\t${}\n};', { label: 'arrow', detail: 'arrow function', type: 'text', boost: 2 }),
+  snip('fetch("${url}")\n\t.then(res => res.json())\n\t.then(data => {\n\t\t${}\n\t});', { label: 'fetchjson', detail: 'fetch JSON', type: 'text', boost: 3 }),
+];
+const domMembers = {
+  document: 'querySelector() querySelectorAll() getElementById() createElement() addEventListener() body title',
+  window: 'addEventListener() alert() setTimeout() innerWidth innerHeight location scrollTo()',
+  localStorage: 'getItem() setItem() removeItem() clear()',
+};

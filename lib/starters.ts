@@ -7,6 +7,7 @@ import type { StarterProject } from './projects';
 const f = (name: string, code: string) => ({ name, code });
 
 export const moreProjects: Record<LanguageId, StarterProject[]> = {
+  web: [], // web starter projects live in lib/web.ts
   /* ================================ Java ================================ */
   java: [
     {

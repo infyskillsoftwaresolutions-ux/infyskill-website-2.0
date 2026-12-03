@@ -17,7 +17,7 @@ function crc32(data: Uint8Array): number {
   return (c ^ 0xffffffff) >>> 0;
 }
 
-export type ZipEntry = { name: string; content: string; executable?: boolean };
+export type ZipEntry = { name: string; content: string | Uint8Array; executable?: boolean };
 
 /** Build a ZIP archive from text files. */
 export function makeZip(entries: ZipEntry[]): Uint8Array {
@@ -28,7 +28,7 @@ export function makeZip(entries: ZipEntry[]): Uint8Array {
 
   for (const entry of entries) {
     const name = enc.encode(entry.name);
-    const data = enc.encode(entry.content);
+    const data = typeof entry.content === 'string' ? enc.encode(entry.content) : entry.content;
     const crc = crc32(data);
 
     const local = new Uint8Array(30 + name.length + data.length);

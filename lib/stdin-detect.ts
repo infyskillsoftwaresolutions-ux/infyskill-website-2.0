@@ -60,7 +60,7 @@ function tidy(label: string) {
   return label.replace(/\s+/g, ' ').replace(/[\s:=>\-–?]+$/, '').trim();
 }
 
-const READS: Record<LanguageId, RegExp> = {
+const READS: Record<Exclude<LanguageId, 'web'>, RegExp> = {
   python: /\binput\s*\(|\bsys\.stdin\b/g,
   java: /\.(?:nextInt|nextLine|next|nextDouble|nextFloat|nextLong|nextBoolean|nextShort|nextByte|readLine)\s*\(\s*\)/g,
   c: /\b(?:scanf|gets|getchar)\s*\(|\bfgets\s*\([^;]*\bstdin\b/g,
@@ -68,7 +68,7 @@ const READS: Record<LanguageId, RegExp> = {
   javascript: /readFileSync\s*\(\s*(?:0|["']\/dev\/stdin["'])|process\.stdin|require\(\s*["']readline["']\s*\)|\bprompt\s*\(/g,
 };
 
-const PRINTS: Record<LanguageId, RegExp> = {
+const PRINTS: Record<Exclude<LanguageId, 'web'>, RegExp> = {
   python: /\bprint\s*\(\s*f?(?:"((?:[^"\\\n]|\\.)*)"|'((?:[^'\\\n]|\\.)*)')/g,
   java: /System\.out\.print(?:ln|f)?\s*\(\s*"((?:[^"\\]|\\.)*)"/g,
   c: /\b(?:printf|puts)\s*\(\s*"((?:[^"\\]|\\.)*)"/g,
@@ -80,6 +80,7 @@ const PY_PROMPT = /^input\s*\(\s*f?(?:"((?:[^"\\\n]|\\.)*)"|'((?:[^'\\\n]|\\.)*)
 const MANY = (n: number) => `${n} values, e.g. 10 20 (separate with spaces)`;
 
 export function detectInputs(code: string, lang: LanguageId): InputField[] {
+  if (lang === 'web') return []; // web pages read input from the page itself
   const clean = stripComments(code, lang);
   const masked = maskStrings(clean);
   const lineOf = (pos: number) => clean.slice(0, pos).split('\n').length;

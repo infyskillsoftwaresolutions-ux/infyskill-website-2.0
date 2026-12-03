@@ -8,20 +8,30 @@ import { python } from '@codemirror/lang-python';
 import { java } from '@codemirror/lang-java';
 import { cpp } from '@codemirror/lang-cpp';
 import { javascript } from '@codemirror/lang-javascript';
+import { html } from '@codemirror/lang-html';
+import { css } from '@codemirror/lang-css';
 import { infyDark, infyLight } from '@/lib/editor-theme';
 import { completionsFor } from '@/lib/completions';
 import { examples, languages, type LanguageId } from '@/lib/languages';
 import { canBeMain, checkFileName, MAX_FILES, newFileCode, starterProjects, withExtension, type ProjectFile } from '@/lib/projects';
 import { makeZip } from '@/lib/zip';
 import { detectInputs, echoInputs, isMissingInputError, type InputField } from '@/lib/stdin-detect';
+import {
+  buildPreview, cleanImageName, dataUrlToBytes, isDataFile, MAX_IMAGE_CHARS, MAX_IMAGES_CHARS, prepareImage, RASTER_IMAGE, standalonePage, webDefaultFiles,
+} from '@/lib/web';
 
+type ConsoleLine = { level: string; text: string };
 type Result = { status: string; ok: boolean; stdout: string; stderr: string; compileOutput: string; message: string; time: string | null; memory: number | null };
 type Pane = 'code' | 'input' | 'output';
 type Project = { files: ProjectFile[]; main: string; active: string; open: string[] };
 type AskField = InputField & { file?: string };
 type NameEdit = { mode: 'new' } | { mode: 'rename'; name: string };
 
-const langExtension = (id: LanguageId) => (id === 'python' ? python() : id === 'java' ? java() : id === 'javascript' ? javascript() : cpp());
+/** Syntax highlighting for a file (web projects mix HTML, CSS and JS). */
+function langExtension(id: LanguageId, fileName: string) {
+  if (id === 'web') return /\.html$/i.test(fileName) ? html() : /\.css$/i.test(fileName) ? css() : /\.js$/i.test(fileName) ? javascript() : null;
+  return id === 'python' ? python() : id === 'java' ? java() : id === 'javascript' ? javascript() : cpp();
+}
 const storageKey = (id: LanguageId) => `infyskill-code-${id}`; // older single-file save
 const projectKey = (id: LanguageId) => `infyskill-project-${id}`;
 const PREFS = 'infyskill-code-prefs';
@@ -29,6 +39,12 @@ const isWide = () => typeof window !== 'undefined' && window.innerWidth >= 900;
 const isPlainText = (name: string) => /\.(txt|csv|json)$/i.test(name);
 
 const single = (name: string, code: string): Project => ({ files: [{ name, code }], main: name, active: name, open: [name] });
+const webStarter = (): Project => ({ files: webDefaultFiles.map(f => ({ ...f })), main: 'index.html', active: 'index.html', open: webDefaultFiles.map(f => f.name) });
+/** A fresh project for a language: one starter file, or index.html + style.css + script.js for web. */
+const starterProject = (id: LanguageId): Project => {
+  const l = languages.find(x => x.id === id)!;
+  return id === 'web' ? webStarter() : single(l.file, l.starter);
+};
 
 function validProject(p: unknown): p is Project {
   if (!p || typeof p !== 'object') return false;
@@ -54,7 +70,7 @@ function loadProject(id: LanguageId): Project {
   try {
     code = localStorage.getItem(storageKey(id));
   } catch {}
-  return single(l.file, code ?? l.starter);
+  return code === null ? starterProject(id) : single(l.file, code);
 }
 
 // Ctrl+Enter / Cmd+Enter inside the editor runs the code. Highest priority, so the editor does not
@@ -72,7 +88,17 @@ const runShortcut = Prec.highest(
   ]),
 );
 
-const badge: Record<LanguageId, string> = { python: 'Py', java: 'Jv', c: 'C', cpp: 'C++', javascript: 'JS' };
+const badge: Record<LanguageId, string> = { python: 'Py', java: 'Jv', c: 'C', cpp: 'C++', javascript: 'JS', web: '</>' };
+/** Colour of the small square before a file name. */
+function fileDot(f: ProjectFile, lang: LanguageId) {
+  if (lang === 'web') {
+    if (isDataFile(f) || /\.svg$/i.test(f.name)) return 'img';
+    return /\.html$/i.test(f.name) ? 'html' : /\.css$/i.test(f.name) ? 'css' : /\.js$/i.test(f.name) ? 'b-javascript' : 'txt';
+  }
+  return isPlainText(f.name) ? 'txt' : /\.(h|hpp)$/.test(f.name) ? 'hdr' : `b-${lang}`;
+}
+
+const PREVIEW_SANDBOX ='allow-scripts allow-modals allow-forms allow-popups allow-popups-to-escape-sandbox';
 
 export default function CodeEditor() {
   const [lang, setLang] = useState<LanguageId>('python');
@@ -95,12 +121,24 @@ export default function CodeEditor() {
   const [nameEdit, setNameEdit] = useState<NameEdit | null>(null);
   const [draftName, setDraftName] = useState('');
   const [nameError, setNameError] = useState('');
+  const [saveFailed, setSaveFailed] = useState(false);
+  // Web mode: live preview + console
+  const [auto, setAuto] = useState(true);
+  const [previewDoc, setPreviewDoc] = useState('');
+  const [previewPage, setPreviewPage] = useState('index.html');
+  const [previewKey, setPreviewKey] = useState(0);
+  const [consoleLines, setConsoleLines] = useState<ConsoleLine[]>([]);
+  const [uploadNote, setUploadNote] = useState('');
   const rootRef = useRef<HTMLDivElement>(null);
+  const frameRef = useRef<HTMLIFrameElement>(null);
+  const uploadRef = useRef<HTMLInputElement>(null);
 
   const { files, main, active, open } = project;
   const activeFile = files.find(f => f.name === active) ?? files[0];
   const code = activeFile.code;
-  const isMulti = files.length > 1 || files[0].name !== language.file;
+  const isWeb = lang === 'web';
+  const isMulti = isWeb || files.length > 1 || files[0].name !== language.file;
+  const activeIsData = isDataFile(activeFile);
 
   // Input boxes to ask for before running. In a project, look at every file (MAIN first).
   const fields: AskField[] = useMemo(() => {
@@ -116,6 +154,7 @@ export default function CodeEditor() {
       // eslint-disable-next-line react-hooks/set-state-in-effect
       if (typeof p.dark === 'boolean') setDark(p.dark);
       if (typeof p.fontSize === 'number') setFontSize(p.fontSize);
+      if (typeof p.auto === 'boolean') setAuto(p.auto);
       if (p.lang && languages.some(l => l.id === p.lang)) setLang(p.lang);
     } catch {}
     setPrefsReady(true);
@@ -124,9 +163,9 @@ export default function CodeEditor() {
   useEffect(() => {
     if (!prefsReady) return; // do not overwrite saved choices before they are restored
     try {
-      localStorage.setItem(PREFS, JSON.stringify({ dark, fontSize, lang }));
+      localStorage.setItem(PREFS, JSON.stringify({ dark, fontSize, lang, auto }));
     } catch {}
-  }, [dark, fontSize, lang, prefsReady]);
+  }, [dark, fontSize, lang, auto, prefsReady]);
 
   // Load this language's project when the language changes.
   useEffect(() => {
@@ -135,16 +174,53 @@ export default function CodeEditor() {
     setProject(p);
     setShowFiles(p.files.length > 1 && isWide());
     setNameEdit(null);
+    setPreviewPage(p.main);
+    setConsoleLines([]);
   }, [lang]);
 
   useEffect(() => {
     const t = setTimeout(() => {
       try {
         localStorage.setItem(projectKey(lang), JSON.stringify(project));
-      } catch {}
+        setSaveFailed(false);
+      } catch {
+        setSaveFailed(true); // usually: too many large images for this browser's storage
+      }
     }, 400);
     return () => clearTimeout(t);
   }, [project, lang]);
+
+  /** Rebuild the web preview now. */
+  const refreshPreview = useCallback(() => {
+    setConsoleLines([]);
+    setPreviewDoc(buildPreview(files, files.some(f => f.name === previewPage) ? previewPage : main));
+    setPreviewKey(k => k + 1);
+  }, [files, previewPage, main]);
+
+  // Web mode with Auto on: update the preview shortly after typing stops.
+  useEffect(() => {
+    if (!isWeb || !auto) return;
+    const t = setTimeout(refreshPreview, previewDoc ? 600 : 0);
+    return () => clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isWeb, auto, files, previewPage]);
+
+  // Messages from the preview frame: console output, errors and clicks on links to other pages.
+  useEffect(() => {
+    if (!isWeb) return;
+    const onMessage = (e: MessageEvent) => {
+      if (!frameRef.current || e.source !== frameRef.current.contentWindow) return;
+      const data = e.data as { infyPreview?: number; level?: string; text?: string; nav?: string };
+      if (!data || data.infyPreview !== 1) return;
+      if (typeof data.nav === 'string') setPreviewPage(data.nav);
+      else if (typeof data.text === 'string') {
+        const line = { level: String(data.level || 'log'), text: data.text.slice(0, 2000) };
+        setConsoleLines(lines => [...lines.slice(-199), line]);
+      }
+    };
+    window.addEventListener('message', onMessage);
+    return () => window.removeEventListener('message', onMessage);
+  }, [isWeb]);
 
   // Close menus on outside click; lock page scroll in full-screen mode.
   useEffect(() => {
@@ -170,16 +246,19 @@ export default function CodeEditor() {
     else if (tab.offsetLeft + tab.offsetWidth > strip.scrollLeft + strip.clientWidth) strip.scrollLeft = tab.offsetLeft + tab.offsetWidth - strip.clientWidth;
   }, [active, open]);
 
-  const plain = isPlainText(active);
+  const fileLang = langExtension(lang, active);
+  const plain = isPlainText(active) || !fileLang;
   const extensions = useMemo(
     () => [
-      ...(plain ? [] : [langExtension(lang), ...completionsFor(lang)]),
+      ...(plain || !fileLang ? [] : [fileLang, ...completionsFor(lang)]),
       EditorView.lineWrapping,
       EditorView.theme({ '&': { fontSize: `${fontSize}px` } }),
       EditorView.contentAttributes.of({ 'aria-label': `${language.label} code editor` }),
       runShortcut,
     ],
-    [lang, fontSize, language.label, plain],
+    // fileLang changes with the active file's type (HTML / CSS / JS), which `active` covers.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [lang, fontSize, language.label, plain, active],
   );
 
   const setCode = useCallback((value: string) => {
@@ -188,6 +267,12 @@ export default function CodeEditor() {
 
   /** Run the code. Without `override`, first ask for input if the program needs it and the Input box lacks it. */
   const run = useCallback(async (override?: string) => {
+    if (isWeb) {
+      // Web pages run in the browser: just rebuild the preview.
+      refreshPreview();
+      setPane('output');
+      return;
+    }
     if (running) return;
     const input = override ?? stdin;
     if (override === undefined && fields.length) {
@@ -227,7 +312,7 @@ export default function CodeEditor() {
       // On phones, bring the output into view.
       if (window.innerWidth < 900 && !full) rootRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
-  }, [files, main, isMulti, lang, running, stdin, full, fields]);
+  }, [files, main, isMulti, lang, running, stdin, full, fields, isWeb, refreshPreview]);
 
   // The editor's Ctrl+Enter shortcut sends an 'ide-run' event; run the code when it arrives.
   useEffect(() => {
@@ -296,16 +381,46 @@ export default function CodeEditor() {
     setProject({ files: sp.files.map(f => ({ ...f })), main: sp.main, active: sp.main, open: [sp.main, ...sp.files.filter(f => f.name !== sp.main).slice(0, 2).map(f => f.name)] });
     setShowFiles(isWide());
     setStdin(sp.stdin ?? '');
+    setPreviewPage(sp.main);
     clearRun();
     setMenu(null);
     setPane('code');
   }
 
   function reset() {
-    if (isMulti && !window.confirm('Start again with a single starter file? Your other files will be removed.')) return;
-    setProject(single(language.file, language.starter));
+    const msg = isWeb ? 'Start again with the starter page? Your files and images will be removed.' : 'Start again with a single starter file? Your other files will be removed.';
+    if (isMulti && !window.confirm(msg)) return;
+    setProject(starterProject(lang));
+    setPreviewPage('index.html');
     setStdin('');
     clearRun();
+  }
+
+  /** Add pictures to a web project (resized and stored in this browser). */
+  async function uploadImages(list: FileList | null) {
+    if (!list?.length) return;
+    setUploadNote('');
+    let current = files;
+    const added: string[] = [];
+    for (const file of Array.from(list)) {
+      try {
+        if (current.length >= MAX_FILES) throw new Error(`A project can have up to ${MAX_FILES} files.`);
+        const { dataUrl, ext } = await prepareImage(file);
+        if (dataUrl.length > MAX_IMAGE_CHARS) throw new Error(`${file.name} is too large. Please use an image under 1 MB.`);
+        const used = current.filter(isDataFile).reduce((n, f) => n + f.code.length, 0);
+        if (used + dataUrl.length > MAX_IMAGES_CHARS) throw new Error('Your images are too large in total. Remove one or use smaller pictures.');
+        const name = cleanImageName(file.name, ext, current.map(f => f.name));
+        current = [...current, { name, code: dataUrl }];
+        added.push(name);
+      } catch (err) {
+        setUploadNote(err instanceof Error ? err.message : 'Could not add this image.');
+      }
+    }
+    if (uploadRef.current) uploadRef.current.value = '';
+    if (!added.length) return;
+    const last = added[added.length - 1];
+    setProject(p => ({ ...p, files: [...p.files, ...current.slice(p.files.length)], active: last, open: p.open.includes(last) ? p.open : [...p.open, last] }));
+    setShowFiles(true);
   }
 
   /* ----------------------------- Files ----------------------------- */
@@ -349,6 +464,10 @@ export default function CodeEditor() {
     const name = withExtension(draftName, lang);
     if (nameEdit.mode === 'rename' && name === nameEdit.name) return cancelName();
     if (nameEdit.mode === 'new' && files.length >= MAX_FILES) return setNameError(`A project can have up to ${MAX_FILES} files.`);
+    if (isWeb && nameEdit.mode === 'new' && RASTER_IMAGE.test(name)) return setNameError('To add a picture, use ⇪ Upload image.');
+    if (nameEdit.mode === 'rename' && isDataFile(files.find(f => f.name === nameEdit.name)!) !== RASTER_IMAGE.test(name) && !/\.svg$/i.test(name)) {
+      return setNameError('Keep the same type of file (for an image, keep its picture extension).');
+    }
     const others = files.map(f => f.name).filter(n => nameEdit.mode === 'new' || n !== nameEdit.name);
     const problem = checkFileName(name, lang, others);
     if (problem) return setNameError(problem);
@@ -391,22 +510,31 @@ export default function CodeEditor() {
 
   async function copy() {
     try {
-      await navigator.clipboard.writeText(code);
+      // For a picture, copy the HTML that shows it.
+      await navigator.clipboard.writeText(activeIsData ? `<img src="${active}" alt="">` : code);
       setCopied(true);
       setTimeout(() => setCopied(false), 1500);
     } catch {}
   }
 
   function download() {
-    const blob = isMulti
-      ? new Blob([makeZip(files.map(f => ({ name: f.name, content: f.code }))) as BlobPart], { type: 'application/zip' })
-      : new Blob([code], { type: 'text/plain' });
+    // Pictures go into the zip as real image files, so index.html opens with them after unzipping.
+    const entries = files.map(f => ({ name: f.name, content: isDataFile(f) ? dataUrlToBytes(f.code) : f.code }));
+    const blob = isMulti ? new Blob([makeZip(entries) as BlobPart], { type: 'application/zip' }) : new Blob([code], { type: 'text/plain' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = isMulti ? `${language.label.toLowerCase().replace(/\W/g, '')}-project.zip` : language.file;
+    a.download = isWeb ? 'my-website.zip' : isMulti ? `${language.label.toLowerCase().replace(/\W/g, '')}-project.zip` : language.file;
     a.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  /** Show the web page full size in a new tab (still sandboxed). */
+  function openInNewTab() {
+    const doc = buildPreview(files, files.some(f => f.name === previewPage) ? previewPage : main);
+    const url = URL.createObjectURL(new Blob([standalonePage(doc, `${previewPage} – preview`)], { type: 'text/html' }));
+    window.open(url, '_blank', 'noopener');
+    setTimeout(() => URL.revokeObjectURL(url), 60_000);
   }
 
   const missingInput = !!result && !result.ok && isMissingInputError(`${result.stderr}\n${result.message}`);
@@ -415,8 +543,14 @@ export default function CodeEditor() {
   const before = result ? [result.compileOutput].filter(Boolean).join('\n') : '';
   const after = result ? [result.stderr, result.message].filter(Boolean).join('\n') : '';
   const hasOutput = !!(before || stdoutSegs.length || after);
-  const statusText = running ? 'Running…' : error ? 'Error' : missingInput ? 'Needs input' : result ? (result.ok && result.status === 'Accepted' ? '✓ Success' : result.status) : 'Ready';
-  const statusTone = running ? 'run' : missingInput ? 'warn' : error || (result && !result.ok) ? 'bad' : result ? 'ok' : 'idle';
+  const webErrors = consoleLines.filter(l => l.level === 'error').length;
+  const statusText = isWeb
+    ? webErrors ? `${webErrors} error${webErrors === 1 ? '' : 's'}` : auto ? 'Live' : 'Auto off'
+    : running ? 'Running…' : error ? 'Error' : missingInput ? 'Needs input' : result ? (result.ok && result.status === 'Accepted' ? '✓ Success' : result.status) : 'Ready';
+  const statusTone = isWeb
+    ? webErrors ? 'bad' : auto ? 'ok' : 'idle'
+    : running ? 'run' : missingInput ? 'warn' : error || (result && !result.ok) ? 'bad' : result ? 'ok' : 'idle';
+  const imageInfo = activeIsData ? `${Math.round((activeFile.code.length * 0.75) / 1024)} KB` : '';
   const fileCount = `${files.length} file${files.length === 1 ? '' : 's'}`;
 
   const nameBox = (
@@ -451,7 +585,7 @@ export default function CodeEditor() {
   );
 
   return (
-    <div ref={rootRef} className={`ide${dark ? ' dark' : ''}${full ? ' full' : ''}${showFiles ? ' with-files' : ''}`} data-pane={pane}>
+    <div ref={rootRef} className={`ide${dark ? ' dark' : ''}${full ? ' full' : ''}${showFiles ? ' with-files' : ''}${isWeb ? ' web' : ''}`} data-pane={pane}>
       {/* Toolbar */}
       <div className="ide-bar">
         <div className="ide-left">
@@ -468,6 +602,7 @@ export default function CodeEditor() {
                     <button type="button" role="option" aria-selected={l.id === lang} onClick={() => chooseLanguage(l.id)}>
                       <i className={`ide-badge b-${l.id}`}>{badge[l.id]}</i>
                       {l.label}
+                      {l.id === 'web' && l.id !== lang && <span className="ide-new">NEW</span>}
                       {l.id === lang && <span className="ide-check">✓</span>}
                     </button>
                   </li>
@@ -485,13 +620,13 @@ export default function CodeEditor() {
             </button>
             {menu === 'examples' && (
               <ul className="ide-menu wide" role="menu" aria-label="Examples">
-                <li className="ide-menu-h" role="presentation">Single file</li>
+                {examples[lang].length > 0 && <li className="ide-menu-h" role="presentation">Single file</li>}
                 {examples[lang].map((ex, i) => (
                   <li key={ex.name}>
                     <button type="button" role="menuitem" onClick={() => loadExample(i)}>{ex.name}</button>
                   </li>
                 ))}
-                <li className="ide-menu-h" role="presentation">Multi-file projects</li>
+                <li className="ide-menu-h" role="presentation">{isWeb ? 'Website projects' : 'Multi-file projects'}</li>
                 {starterProjects[lang].map((sp, i) => (
                   <li key={sp.name}>
                     <button type="button" role="menuitem" onClick={() => loadStarterProject(i)}>
@@ -524,8 +659,11 @@ export default function CodeEditor() {
       <div className="ide-tabs" role="tablist" aria-label="Editor panels">
         {(['code', 'input', 'output'] as Pane[]).map(p => (
           <button key={p} type="button" role="tab" aria-selected={pane === p} className={pane === p ? 'on' : ''} onClick={() => setPane(p)}>
-            {p === 'code' ? 'Code' : p === 'input' ? `Input${stdin ? ' •' : ''}` : 'Output'}
-            {p === 'output' && result && <i className={`ide-dot ${result.ok ? 'ok' : 'bad'}`} />}
+            {isWeb
+              ? p === 'code' ? 'Code' : p === 'output' ? 'Preview' : `Console${consoleLines.length ? ` (${consoleLines.length})` : ''}`
+              : p === 'code' ? 'Code' : p === 'input' ? `Input${stdin ? ' •' : ''}` : 'Output'}
+            {!isWeb && p === 'output' && result && <i className={`ide-dot ${result.ok ? 'ok' : 'bad'}`} />}
+            {isWeb && p === 'input' && webErrors > 0 && <i className="ide-dot bad" />}
           </button>
         ))}
       </div>
@@ -537,6 +675,7 @@ export default function CodeEditor() {
               Files
               <span>
                 <button type="button" onClick={startNew} title="New file" aria-label="New file">＋</button>
+                {isWeb && <button type="button" onClick={() => uploadRef.current?.click()} title="Upload image" aria-label="Upload image">⇪</button>}
                 <button type="button" className="ide-files-x" onClick={() => setShowFiles(false)} title="Hide files" aria-label="Hide files">✕</button>
               </span>
             </div>
@@ -548,13 +687,13 @@ export default function CodeEditor() {
                   ) : (
                     <>
                       <button type="button" className="ide-fbtn" onClick={() => openFile(f.name)} onDoubleClick={() => startRename(f.name)} aria-current={f.name === active ? 'true' : undefined}>
-                        <i className={`ide-fdot ${isPlainText(f.name) ? 'txt' : /\.(h|hpp)$/.test(f.name) ? 'hdr' : `b-${lang}`}`} aria-hidden="true" />
+                        <i className={`ide-fdot ${fileDot(f, lang)}`} aria-hidden="true" />
                         <span className="ide-fn">{f.name}</span>
                       </button>
-                      {f.name === main && isMulti && <em className="ide-main" title="The program starts here">▶ MAIN</em>}
+                      {f.name === main && isMulti && <em className="ide-main" title={isWeb ? 'The preview opens this page first' : 'The program starts here'}>▶ MAIN</em>}
                       <span className="ide-facts">
                         {f.name !== main && canBeMain(f.name, lang) && (
-                          <button type="button" onClick={() => setMain(f.name)} title={`Start the program from ${f.name}`} aria-label={`Set ${f.name} as main`}>▶</button>
+                          <button type="button" onClick={() => setMain(f.name)} title={isWeb ? `Open ${f.name} first` : `Start the program from ${f.name}`} aria-label={`Set ${f.name} as main`}>▶</button>
                         )}
                         <button type="button" onClick={() => startRename(f.name)} title="Rename" aria-label={`Rename ${f.name}`}>✎</button>
                         {files.length > 1 && (
@@ -570,8 +709,24 @@ export default function CodeEditor() {
             {nameEdit?.mode !== 'new' && (
               <button type="button" className="ide-newf" onClick={startNew}>＋ New file</button>
             )}
+            {isWeb && (
+              <>
+                <button type="button" className="ide-newf" onClick={() => uploadRef.current?.click()}>⇪ Upload image</button>
+                <input
+                  ref={uploadRef}
+                  type="file"
+                  accept="image/png,image/jpeg,image/gif,image/webp,image/svg+xml"
+                  multiple
+                  hidden
+                  onChange={e => void uploadImages(e.target.files)}
+                />
+                {uploadNote && <p className="ide-fnote" role="alert">{uploadNote}</p>}
+              </>
+            )}
             <p className="ide-files-tip">
-              {lang === 'java'
+              {isWeb
+                ? 'index.html is your page. Link files with <link href="style.css"> and <script src="script.js">. Show an uploaded picture with <img src="photo.jpg">.'
+                : lang === 'java'
                 ? 'All files run together. The ▶ MAIN class needs a main() method. Each public class goes in a file with the same name.'
                 : lang === 'python'
                   ? 'All files run together. Use import to use code from another file. The ▶ MAIN file runs first.'
@@ -608,19 +763,64 @@ export default function CodeEditor() {
             <button type="button" className="ide-icon" onClick={() => setShowFiles(true)} aria-label="Manage files" title="Manage files">🗂</button>
             <button type="button" className="ide-icon" onClick={startNew} aria-label="New file" title="New file">＋</button>
           </div>
-          <CodeMirror
-            key={`${lang}:${active}`}
-            value={code}
-            onChange={setCode}
-            extensions={extensions}
-            theme={dark ? infyDark : infyLight}
-            height="100%"
-            className="ide-cm"
-            basicSetup={{ lineNumbers: true, foldGutter: false, highlightActiveLine: true, autocompletion: !plain }}
-            aria-label="Code editor"
-          />
+          {activeIsData ? (
+            <div className="ide-imgview">
+              {/* eslint-disable-next-line @next/next/no-img-element -- a picture the student uploaded (data: URL) */}
+              <img src={code} alt={active} />
+              <p><b>{active}</b> · {imageInfo}</p>
+              <p>
+                Use it in HTML: <code>{`<img src="${active}" alt="">`}</code>{' '}
+                <button type="button" className="ide-link" onClick={copy}>{copied ? 'Copied ✓' : 'Copy'}</button>
+              </p>
+              <p className="dim">or in CSS: <code>{`background-image: url(${active});`}</code></p>
+            </div>
+          ) : (
+            <CodeMirror
+              key={`${lang}:${active}`}
+              value={code}
+              onChange={setCode}
+              extensions={extensions}
+              theme={dark ? infyDark : infyLight}
+              height="100%"
+              className="ide-cm"
+              basicSetup={{ lineNumbers: true, foldGutter: false, highlightActiveLine: true, autocompletion: !plain }}
+              aria-label="Code editor"
+            />
+          )}
         </section>
 
+        {isWeb ? (
+          <div className="ide-side">
+            <section className="ide-output ide-preview" aria-label="Preview">
+              <div className="ide-head">
+                <span className="ide-url" title="Page shown in the preview">{previewPage}</span>
+                <span className="ide-pctl">
+                  <label className="ide-tog" title="Update the preview as you type">
+                    <input type="checkbox" checked={auto} onChange={e => setAuto(e.target.checked)} />
+                    <i aria-hidden="true" /> Auto
+                  </label>
+                  <button type="button" className="ide-mini" onClick={refreshPreview} title="Reload the preview" aria-label="Reload the preview">⟳</button>
+                  <button type="button" className="ide-mini" onClick={openInNewTab} title="Open the page full size in a new tab">↗ <span className="ide-hide-sm">New tab</span></button>
+                </span>
+              </div>
+              <iframe key={previewKey} ref={frameRef} title="Website preview" sandbox={PREVIEW_SANDBOX} srcDoc={previewDoc} />
+            </section>
+            <section className="ide-input ide-console" aria-label="Console" aria-live="polite">
+              <div className="ide-head">
+                Console
+                <span className="ide-pctl">
+                  {webErrors > 0 && <span className="ide-status bad">{webErrors} error{webErrors === 1 ? '' : 's'}</span>}
+                  {consoleLines.length > 0 && <button type="button" className="ide-link" onClick={() => setConsoleLines([])}>Clear</button>}
+                </span>
+              </div>
+              <pre>
+                {consoleLines.length
+                  ? consoleLines.map((l, i) => <span key={i} className={`ide-cl ${l.level}`}>{l.level === 'error' ? '⚠ ' : l.level === 'warn' ? '△ ' : ''}{l.text}{'\n'}</span>)
+                  : <span className="ide-cl dim">console.log messages and errors from your page show here.</span>}
+              </pre>
+            </section>
+          </div>
+        ) : (
         <div className="ide-side">
           <section className={`ide-input${missingInput ? ' glow' : ''}`} aria-label="Input">
             <div className="ide-head">Input <small>values your program reads</small></div>
@@ -671,17 +871,24 @@ export default function CodeEditor() {
             />
           )}
         </div>
+        )}
       </div>
 
       {/* Status bar */}
       <div className="ide-foot">
         <span className={`ide-state ${statusTone}`}>● {statusText}</span>
-        <span>{language.label}{isMulti ? ` · ${fileCount}` : ''}</span>
+        <span>{isWeb ? 'Web' : language.label}{isMulti ? ` · ${fileCount}` : ''}</span>
         {result?.time && <span>⏱ {result.time}s</span>}
         {result?.memory ? <span className="ide-hide-sm">{Math.round(result.memory / 1024)} MB</span> : null}
         <span className="ide-grow" />
-        {isMulti && <span>▶ {main} runs first</span>}
-        <span className="ide-hide-sm">Saved in this browser</span>
+        {isMulti && !isWeb && <span className="ide-hide-sm">▶ {main} runs first</span>}
+        {isMulti && <button type="button" className="ide-link ide-sm-only" onClick={download}>⬇ .zip</button>}
+        {isWeb && <button type="button" className="ide-link ide-sm-only" onClick={openInNewTab}>↗ Full page</button>}
+        {saveFailed ? (
+          <span className="ide-savewarn" role="status">⚠ Too large to save in this browser. Download the .zip to keep your work.</span>
+        ) : (
+          <span className="ide-hide-sm">{isWeb ? 'Runs in your browser · ' : ''}Saved in this browser</span>
+        )}
       </div>
     </div>
   );
