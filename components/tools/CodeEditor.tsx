@@ -9,6 +9,7 @@ import { java } from '@codemirror/lang-java';
 import { cpp } from '@codemirror/lang-cpp';
 import { javascript } from '@codemirror/lang-javascript';
 import { infyDark, infyLight } from '@/lib/editor-theme';
+import { completionsFor } from '@/lib/completions';
 import { examples, languages, type LanguageId } from '@/lib/languages';
 import { detectInputs, echoInputs, isMissingInputError, type InputField } from '@/lib/stdin-detect';
 
@@ -111,6 +112,7 @@ export default function CodeEditor() {
   const extensions = useMemo(
     () => [
       langExtension(lang),
+      ...completionsFor(lang),
       EditorView.lineWrapping,
       EditorView.theme({ '&': { fontSize: `${fontSize}px` } }),
       EditorView.contentAttributes.of({ 'aria-label': `${language.label} code editor` }),
