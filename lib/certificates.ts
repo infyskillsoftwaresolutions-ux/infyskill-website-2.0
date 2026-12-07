@@ -3,8 +3,9 @@
 //
 // The sheet may have a title, notes or summary boxes above the table, so we don't assume the
 // headers are in row 1: we find the row that contains a "Certificateid" header and read below it.
-// Columns are matched by header name (any order, any case): Certificateid, Name, Workshopname,
-// Designation, Duration, CertificateDowlandLink and the optional Type.
+// Columns are matched by header name (any order, any case, spaces ignored). The current headers are
+// Name, Programme, Type, Designation, Duration, Certificate ID and Certificate Link; the older names
+// (Workshopname, Internshipname, CourseDomain, Certificateid, CertificateDowlandLink, Role) also work.
 
 const SHEET_ID = process.env.CERTIFICATE_SHEET_ID || '1qBC88TxFjuINhXS14C3_e_3-yvushF0F6dr1lZfuD3s';
 // The tab is found by its permanent ID ("gid" in the sheet's address), which stays the same when the
@@ -73,28 +74,40 @@ function toType(value: string): CertificateType | '' {
   return '';
 }
 
-const FALLBACK_HEADER = ['name', 'workshopname', 'designation', 'duration', 'certificateid', 'type', 'certificatedowlandlink'];
+// Accepted header names for each field, after removing spaces and lower-casing.
+const HEADERS = {
+  id: ['certificateid', 'certificateno', 'certificatenumber', 'certid'],
+  name: ['name', 'studentname', 'fullname'],
+  programme: ['programme', 'program', 'workshopname', 'internshipname', 'coursedomain', 'coursename', 'course'],
+  designation: ['designation', 'role'],
+  duration: ['duration', 'dates'],
+  link: ['certificatelink', 'certificatedowlandlink', 'certificatedownloadlink', 'downloadlink', 'link'],
+  type: ['type', 'certificatetype'],
+};
+// Used only if the header row is missing: the sheet's column order,
+// A Name, B Programme, C Type, D Designation, E Duration, F Certificate ID, G Certificate Link.
+const FALLBACK_HEADER = ['name', 'programme', 'type', 'designation', 'duration', 'certificateid', 'certificatelink'];
+const FALLBACK_ID_COLUMN = 5;
 // Certificate IDs are a single word of letters, digits and dashes, e.g. INFY-FT-202604 or ISETAI202604.
 const ID_LIKE = /^[A-Z0-9][A-Z0-9-]{3,}$/i;
 
 /** Turns the sheet's rows into a lookup by certificate ID (upper case). First row wins for duplicate IDs. */
 export function buildIndex(rows: string[][]): Map<string, Certificate> {
-  const headerAt = rows.findIndex(r => r.some(c => key(c) === 'certificateid'));
-  // If the header row was deleted or overwritten, fall back to the tab's usual column order:
-  // A Name, B Workshopname, C Designation, D Duration, E Certificateid, F Type, G CertificateDowlandLink.
+  const headerAt = rows.findIndex(r => r.some(c => HEADERS.id.includes(key(c))));
+  // If the header row was deleted or overwritten, fall back to the tab's usual column order.
   const header = headerAt === -1 ? FALLBACK_HEADER : rows[headerAt].map(key);
-  if (headerAt === -1 && !rows.some(r => ID_LIKE.test(clean(r[4])))) {
-    throw new Error('Certificate sheet has no "Certificateid" header');
+  if (headerAt === -1 && !rows.some(r => ID_LIKE.test(clean(r[FALLBACK_ID_COLUMN])))) {
+    throw new Error('Certificate sheet has no "Certificate ID" header');
   }
-  const col = (name: string) => header.indexOf(name);
+  const col = (names: string[]) => header.findIndex(h => names.includes(h));
   const c = {
-    id: col('certificateid'),
-    name: col('name'),
-    programme: col('workshopname'),
-    designation: col('designation'),
-    duration: col('duration'),
-    link: col('certificatedowlandlink'),
-    type: col('type'),
+    id: col(HEADERS.id),
+    name: col(HEADERS.name),
+    programme: col(HEADERS.programme),
+    designation: col(HEADERS.designation),
+    duration: col(HEADERS.duration),
+    link: col(HEADERS.link),
+    type: col(HEADERS.type),
   };
   const get = (r: string[], i: number) => (i >= 0 ? clean(r[i]) : '');
 
