@@ -73,11 +73,19 @@ function toType(value: string): CertificateType | '' {
   return '';
 }
 
+const FALLBACK_HEADER = ['name', 'workshopname', 'designation', 'duration', 'certificateid', 'type', 'certificatedowlandlink'];
+// Certificate IDs are a single word of letters, digits and dashes, e.g. INFY-FT-202604 or ISETAI202604.
+const ID_LIKE = /^[A-Z0-9][A-Z0-9-]{3,}$/i;
+
 /** Turns the sheet's rows into a lookup by certificate ID (upper case). First row wins for duplicate IDs. */
 export function buildIndex(rows: string[][]): Map<string, Certificate> {
   const headerAt = rows.findIndex(r => r.some(c => key(c) === 'certificateid'));
-  if (headerAt === -1) throw new Error('Certificate sheet has no "Certificateid" header');
-  const header = rows[headerAt].map(key);
+  // If the header row was deleted or overwritten, fall back to the tab's usual column order:
+  // A Name, B Workshopname, C Designation, D Duration, E Certificateid, F Type, G CertificateDowlandLink.
+  const header = headerAt === -1 ? FALLBACK_HEADER : rows[headerAt].map(key);
+  if (headerAt === -1 && !rows.some(r => ID_LIKE.test(clean(r[4])))) {
+    throw new Error('Certificate sheet has no "Certificateid" header');
+  }
   const col = (name: string) => header.indexOf(name);
   const c = {
     id: col('certificateid'),
