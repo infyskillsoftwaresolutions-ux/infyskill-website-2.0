@@ -55,7 +55,6 @@ export const recognitions = [
   ['ISO', 'Certified'],
   ['DPIIT', 'Startup India'],
   ['MCA', 'Registered'],
-  ['AICTE', 'Approved'],
   ['MSME', 'Registered'],
   ['2022', 'Founded'],
 ] as const;

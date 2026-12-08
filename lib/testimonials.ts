@@ -58,6 +58,5 @@ export const recognitionLogos = [
   { name: 'ISO 9001 Certified', note: 'Quality management', image: '/images/isoCert.jpeg' },
   { name: 'Startup India', note: 'DPIIT recognised', image: '/images/dpiitCert.png' },
   { name: 'Ministry of Corporate Affairs', note: 'Registered company', image: '/images/mcaCert.jpeg' },
-  { name: 'AICTE', note: 'Approved', image: '/images/aicteCert.jpeg' },
   { name: 'MSME', note: 'Registered enterprise', image: '/images/msme-logo.png' },
 ];

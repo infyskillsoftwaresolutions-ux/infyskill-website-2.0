@@ -17,7 +17,7 @@ type State =
   | { status: 'missing'; id: string }
   | { status: 'error'; message: string };
 
-const RECOGNITION_ICONS: Record<string, string> = { ISO: '🏅', DPIIT: '🚀', MCA: '🏛️', AICTE: '🎓', MSME: '🏭' };
+const RECOGNITION_ICONS: Record<string, string> = { ISO: '🏅', DPIIT: '🚀', MCA: '🏛️', MSME: '🏭' };
 
 /** Puts the checked ID in the address bar (?id=…) so the result can be shared as a link. */
 function setUrlId(id: string) {
