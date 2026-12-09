@@ -1,0 +1,24 @@
+# InfySkill website on the Hostinger VPS. Lives in /opt/infyskill-website, separate from InfyTrak.
+# It has no public port of its own: InfyTrak's Caddy (container "infytrak-caddy") receives
+# infyskill.in and www.infyskill.in and forwards them to this container over the shared
+# Docker network "supabase_default".
+
+services:
+  web:
+    container_name: infyskill-website
+    image: infyskill-website:latest
+    build:
+      context: ../..
+      args:
+        NEXT_PUBLIC_APP_URL: ${NEXT_PUBLIC_APP_URL:-https://www.infyskill.in}
+    env_file:
+      - path: .env
+        required: false
+    restart: unless-stopped
+    mem_limit: 1g
+    networks: [proxy]
+
+networks:
+  proxy:
+    name: supabase_default
+    external: true

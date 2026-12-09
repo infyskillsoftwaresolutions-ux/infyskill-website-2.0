@@ -24,6 +24,9 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   devIndicators: false,
+  // Builds a self-contained server in .next/standalone for the Docker image on the VPS
+  // (see deploy/vps/README.md). Vercel ignores this setting.
+  output: 'standalone',
   images: { formats: ['image/avif', 'image/webp'] },
   async headers() {
     return [{ source: '/:path*', headers: securityHeaders }];
