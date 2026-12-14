@@ -12,6 +12,8 @@ export const COOKIE = 'isa_session';
 const SESSION_HOURS = 12;
 const PENDING_MINUTES = 10; // time allowed between the password and the code
 const MAX_TOTP_TRIES = 5;
+/** ADMIN_2FA=off in the server's .env skips the authenticator code (password only). Anything else keeps it on. */
+export const twoFactorOn = () => (process.env.ADMIN_2FA ?? '').trim().toLowerCase() !== 'off';
 
 export type Admin = { id: number; email: string; name: string; totpEnabled: boolean };
 type SessionRow = { id: string; adminId: number; verified: number; totpTries: number; expiresAt: string };
@@ -51,7 +53,7 @@ async function readSession(): Promise<SessionRow | null> {
 }
 
 /** Step 1. Returns what comes next, or null if the email/password is wrong. */
-export async function signInWithPassword(email: string, password: string, ip: string, userAgent: string): Promise<'code' | 'setup' | null> {
+export async function signInWithPassword(email: string, password: string, ip: string, userAgent: string): Promise<'ok' | 'code' | 'setup' | null> {
   const a = db()
     .prepare('SELECT id, password_hash AS hash, totp_enabled AS totp, disabled FROM admins WHERE email = ?')
     .get(email.trim()) as { id: number; hash: string; totp: number; disabled: number } | undefined;
@@ -59,6 +61,16 @@ export async function signInWithPassword(email: string, password: string, ip: st
   if (!a || !ok || a.disabled) return null;
   db().prepare(`DELETE FROM sessions WHERE expires_at < strftime('%Y-%m-%dT%H:%M:%fZ','now')`).run();
   const token = randomBytes(32).toString('base64url');
+  if (!twoFactorOn()) {
+    // Password only: straight to a full session.
+    db()
+      .prepare('INSERT INTO sessions (id, admin_id, verified, expires_at, ip, user_agent) VALUES (?, ?, 1, ?, ?, ?)')
+      .run(sha(token), a.id, iso(SESSION_HOURS * 3_600_000), ip.slice(0, 64), userAgent.slice(0, 200));
+    db().prepare(`UPDATE admins SET last_login_at = strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE id = ?`).run(a.id);
+    logActivity(email.trim().toLowerCase(), 'signed in', 'password only');
+    await setCookie(token, SESSION_HOURS * 3600);
+    return 'ok';
+  }
   db()
     .prepare('INSERT INTO sessions (id, admin_id, verified, expires_at, ip, user_agent) VALUES (?, ?, 0, ?, ?, ?)')
     .run(sha(token), a.id, iso(PENDING_MINUTES * 60_000), ip.slice(0, 64), userAgent.slice(0, 200));

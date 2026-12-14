@@ -67,3 +67,12 @@ docker logs --tail 100 infyskill-website          # recent logs
 docker restart infyskill-website                  # restart the website only
 cat /opt/infyskill-website/DEPLOYED_COMMIT        # which commit is live
 ```
+
+### Authenticator code on/off
+
+Sign-in asks for an authenticator code by default. To use password only, add this line to
+`/opt/infyskill-website/.env` and redeploy (or `docker compose -p infyskill-website up -d`):
+
+    ADMIN_2FA=off
+
+Remove the line (or set `ADMIN_2FA=on`) to require the code again.

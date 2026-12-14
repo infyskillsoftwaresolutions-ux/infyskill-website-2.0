@@ -33,6 +33,7 @@ export default function SignIn() {
       const { ok, json } = await post('/api/admin/login', { email, password });
       if (!ok) return setError(json.message || 'Could not sign in.');
       setPassword('');
+      if (json.next === 'ok') return window.location.assign('/admin');
       if (json.next === 'setup') {
         const res = await fetch('/api/admin/code');
         const data = await res.json();
