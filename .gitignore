@@ -15,3 +15,6 @@ next-env.d.ts
 # local tooling
 .claude/
 design/page-previews/
+
+# admin database (on the server it lives in /opt/infyskill-website/data)
+/data

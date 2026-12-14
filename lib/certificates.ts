@@ -7,6 +7,8 @@
 // Name, Programme, Type, Designation, Duration, Certificate ID and Certificate Link; the older names
 // (Workshopname, Internshipname, CourseDomain, Certificateid, CertificateDowlandLink, Role) also work.
 
+import { getByCertId } from './server/certificates-store';
+
 const SHEET_ID = process.env.CERTIFICATE_SHEET_ID || '1qBC88TxFjuINhXS14C3_e_3-yvushF0F6dr1lZfuD3s';
 // The tab is found by its permanent ID ("gid" in the sheet's address), which stays the same when the
 // tab is renamed. If that tab is ever deleted or replaced, we also try these tab names in order.
@@ -129,9 +131,9 @@ export function buildIndex(rows: string[][]): Map<string, Certificate> {
   return index;
 }
 
-async function loadIndex(url: string): Promise<Map<string, Certificate>> {
-  // Cache the sheet for 5 minutes so every check doesn't download it again.
-  const res = await fetch(url, { next: { revalidate: 300 } });
+async function loadIndex(url: string, fresh = false): Promise<Map<string, Certificate>> {
+  // Cache the sheet for 5 minutes so every check doesn't download it again (imports read it fresh).
+  const res = await fetch(url, fresh ? { cache: 'no-store' } : { next: { revalidate: 300 } });
   if (!res.ok) throw new Error(`Sheet request failed: ${res.status}`);
   const type = res.headers.get('content-type') ?? '';
   // A private sheet returns a Google sign-in page instead of CSV.
@@ -139,12 +141,57 @@ async function loadIndex(url: string): Promise<Map<string, Certificate>> {
   return buildIndex(parseCsv(await res.text()));
 }
 
-export async function findCertificate(id: string): Promise<Certificate | null> {
+/** Certificates as recorded in the admin database; revoked ones say so. */
+export type CheckedCertificate = Certificate & { status: 'valid' | 'revoked'; revokedReason?: string };
+
+// The Google Sheet is still checked for IDs that aren't in the admin database yet, while staff move
+// over. Set CERTIFICATE_SHEET_FALLBACK=off once everything is managed in /admin.
+const SHEET_FALLBACK = process.env.CERTIFICATE_SHEET_FALLBACK !== 'off';
+
+export async function findCertificate(id: string): Promise<CheckedCertificate | null> {
+  try {
+    const row = getByCertId(id);
+    if (row) {
+      return {
+        id: row.certId,
+        name: row.name,
+        programme: row.programme,
+        designation: row.designation,
+        duration: row.duration,
+        type: row.type,
+        link: /^https:\/\//i.test(row.link) ? row.link : '',
+        status: row.status,
+        ...(row.status === 'revoked' ? { revokedReason: row.revokedReason } : {}),
+      };
+    }
+  } catch (error) {
+    // The database should always be there; if it isn't, the sheet still answers.
+    console.error('Certificate database lookup failed', error);
+  }
+  if (!SHEET_FALLBACK) return null;
+  const found = await findInSheet(id);
+  return found ? { ...found, status: 'valid' } : null;
+}
+
+async function findInSheet(id: string): Promise<Certificate | null> {
   const errors: string[] = [];
   for (const url of SOURCES) {
     try {
       const index = await loadIndex(url);
       return index.get(id.trim().toUpperCase()) ?? null;
+    } catch (error) {
+      errors.push(error instanceof Error ? error.message : String(error));
+    }
+  }
+  throw new Error(`Certificate table not found in the sheet: ${errors.join(' | ')}`);
+}
+
+/** Every certificate in the sheet right now (read fresh), for the one-click import in /admin. */
+export async function sheetCertificates(): Promise<Certificate[]> {
+  const errors: string[] = [];
+  for (const url of SOURCES) {
+    try {
+      return [...(await loadIndex(url, true)).values()];
     } catch (error) {
       errors.push(error instanceof Error ? error.message : String(error));
     }

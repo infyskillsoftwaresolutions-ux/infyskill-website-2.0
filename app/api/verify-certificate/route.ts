@@ -16,7 +16,13 @@ export async function POST(req: Request) {
 
     const certificate = await findCertificate(id);
     if (!certificate) return NextResponse.json({ message: 'Certificate not found' }, { status: 404 });
-    return NextResponse.json({ certificate });
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+    const { status, revokedReason, ...details } = certificate;
+    if (status === 'revoked') {
+      // Revoked: say so plainly, without the person's details or the staff-only reason.
+      return NextResponse.json({ message: 'Certificate revoked', revoked: true, id: details.id }, { status: 410 });
+    }
+    return NextResponse.json({ certificate: details });
   } catch (error) {
     console.error('Certificate check failed', error);
     return NextResponse.json({ message: 'The verification service is unavailable right now.' }, { status: 502 });

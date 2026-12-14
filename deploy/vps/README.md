@@ -24,8 +24,41 @@ The previous code stays in `/opt/infyskill-website/src.old` for a quick rollback
 
 `/opt/infyskill-website/.env` on the server (not in Git). Optional keys: `SMTP_HOST`, `SMTP_PORT`,
 `SMTP_USER`, `SMTP_PASS`, `EMAIL_FROM`, `ENQUIRY_TO` (enquiry emails), `JUDGE0_URL`,
-`JUDGE0_API_KEY` (code runner), `CERTIFICATE_SHEET_ID`, `CERTIFICATE_SHEET_GID`.
+`JUDGE0_API_KEY` (code runner), `CERTIFICATE_SHEET_ID`, `CERTIFICATE_SHEET_GID`,
+`CERTIFICATE_SHEET_FALLBACK=off` (stop checking the Google Sheet once all certificates are in /admin).
 After changing it, run the deploy again.
+
+## Admin area (www.infyskill.in/admin)
+
+Certificates are kept in a small database file on the server, outside the container, so
+rebuilds and deploys never touch it:
+
+| | |
+|---|---|
+| Database | `/opt/infyskill-website/data/infyskill.db` |
+| Backups | `/opt/infyskill-website/data/backups/` (one per day, last 14 kept) |
+
+One-time setup (the folder must belong to user 1000, the `node` user inside the container):
+
+```bash
+mkdir -p /opt/infyskill-website/data && chown 1000:1000 /opt/infyskill-website/data
+cp /opt/infyskill-website/src/deploy/vps/backup.cron /etc/cron.d/infyskill-website-backup
+```
+
+Staff logins are managed only from the server. Each command asks for what it needs; passwords are
+typed on the server and never shown:
+
+```bash
+docker exec -it infyskill-website node scripts/admin.mjs add          # new staff login
+docker exec -it infyskill-website node scripts/admin.mjs password     # change a password
+docker exec -it infyskill-website node scripts/admin.mjs reset-2fa    # lost phone: set up the app again
+docker exec -it infyskill-website node scripts/admin.mjs disable      # remove access (enable to restore)
+docker exec -it infyskill-website node scripts/admin.mjs list         # who has access
+docker exec infyskill-website node scripts/admin.mjs backup           # backup now
+```
+
+To restore a backup: stop the container, copy the backup over `data/infyskill.db`
+(and delete `infyskill.db-wal` / `infyskill.db-shm` if present), start the container.
 
 ## Useful commands on the server
 

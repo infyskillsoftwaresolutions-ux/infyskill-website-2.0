@@ -1,0 +1,4 @@
+# Nightly backup of the website's admin database (certificates, staff logins, activity log).
+# Install on the server: cp deploy/vps/backup.cron /etc/cron.d/infyskill-website-backup
+# Runs at 02:00 server time; keeps the last 14 days in /opt/infyskill-website/data/backups.
+0 2 * * * root docker exec infyskill-website node scripts/admin.mjs backup >> /var/log/infyskill-website-backup.log 2>&1

@@ -15,6 +15,7 @@ type State =
   | { status: 'loading' }
   | { status: 'found'; certificate: Certificate; checkedAt: Date }
   | { status: 'missing'; id: string }
+  | { status: 'revoked'; id: string }
   | { status: 'error'; message: string };
 
 const RECOGNITION_ICONS: Record<string, string> = { ISO: '🏅', DPIIT: '🚀', MCA: '🏛️', MSME: '🏭' };
@@ -47,6 +48,9 @@ export default function CertificateCheck() {
       if (res.ok) {
         setState({ status: 'found', certificate: json.certificate, checkedAt: new Date() });
         setUrlId(json.certificate.id);
+      } else if (res.status === 410) {
+        setState({ status: 'revoked', id: String(json.id || value).toUpperCase() });
+        setUrlId('');
       } else if (res.status === 404) {
         setState({ status: 'missing', id: value.toUpperCase() });
         setUrlId('');
@@ -108,6 +112,19 @@ export default function CertificateCheck() {
                   Still not found? Email <a className="is-link" href={`mailto:${site.email}?subject=${encodeURIComponent(`Certificate check: ${state.id}`)}`}>{site.email}</a> with a photo of the certificate.
                 </li>
               </ul>
+            </div>
+          </div>
+        )}
+
+        {state.status === 'revoked' && (
+          <div className="vc-miss">
+            <span className="vc-miss-ic" aria-hidden="true">!</span>
+            <div>
+              <h3>Certificate {state.id} has been revoked</h3>
+              <p>
+                It was issued by {site.legalName} but is no longer valid. For details, email{' '}
+                <a className="is-link" href={`mailto:${site.email}?subject=${encodeURIComponent(`Revoked certificate: ${state.id}`)}`}>{site.email}</a>.
+              </p>
             </div>
           </div>
         )}
