@@ -12,7 +12,7 @@ const GROUPS: { title?: string; links: { href: string; label: string; icon: stri
       { href: '/admin/bulk', label: 'Bulk upload', icon: '⬆️' },
     ],
   },
-  { title: 'Exams', links: [{ href: '/admin/exams', label: 'Exams', icon: '📝', soon: true }] },
+  { title: 'Exams', links: [{ href: '/admin/exams', label: 'Exams', icon: '📝' }] },
   {
     title: 'Admin',
     links: [

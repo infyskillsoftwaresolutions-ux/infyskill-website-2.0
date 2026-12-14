@@ -21,6 +21,7 @@ const pages: [string, number][] = [
   ['/resume-builder', 0.8],
   ['/portfolio-builder', 0.7],
   ['/code-editor', 0.7],
+  ['/exams', 0.8],
   ['/verify-certificate', 0.6],
   ['/careers', 0.6],
   ['/contact', 0.7],

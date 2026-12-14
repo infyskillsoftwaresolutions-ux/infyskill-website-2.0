@@ -83,7 +83,7 @@ export default function CertificatesManager() {
           <span className="sr">Search</span>
           <input value={q} onChange={e => filter(() => setQ(e.target.value))} placeholder="Search by name, certificate ID or programme…" />
         </label>
-        {[['', 'All types'], ['internship', 'Internship'], ['course', 'Course'], ['workshop', 'Workshop']].map(([v, l]) => (
+        {[['', 'All types'], ['internship', 'Internship'], ['course', 'Course'], ['workshop', 'Workshop'], ['exam', 'Exam']].map(([v, l]) => (
           <button key={v} className="chip" aria-pressed={type === v} onClick={() => filter(() => setType(v))}>{l}</button>
         ))}
         <select className="select" aria-label="Year" value={year} onChange={e => filter(() => setYear(e.target.value))}>

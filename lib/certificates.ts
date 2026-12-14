@@ -18,7 +18,7 @@ const SHEET_TABS = (process.env.CERTIFICATE_SHEET_TAB || 'Certificate Details,Sh
 const csvUrl = (target: string) => `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&headers=0&${target}`;
 const SOURCES = [csvUrl(`gid=${SHEET_GID}`), ...SHEET_TABS.map(t => csvUrl(`sheet=${encodeURIComponent(t)}`))];
 
-export type CertificateType = 'internship' | 'course' | 'workshop';
+export type CertificateType = 'internship' | 'course' | 'workshop' | 'exam';
 
 export type Certificate = {
   id: string;

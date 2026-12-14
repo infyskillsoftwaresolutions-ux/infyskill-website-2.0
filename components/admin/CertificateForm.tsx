@@ -8,7 +8,7 @@ export type Cert = {
   certId: string;
   name: string;
   programme: string;
-  type: '' | 'internship' | 'course' | 'workshop';
+  type: '' | 'internship' | 'course' | 'workshop' | 'exam';
   designation: string;
   duration: string;
   link: string;

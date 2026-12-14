@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from 'react';
 import { TYPE_LABEL } from './bits';
+import { parseTable as parse } from '@/lib/csv';
 
 type Row = { certId: string; name: string; programme: string; type: string; designation: string; duration: string; link: string; email: string };
 type Result = { row: number; ok: boolean; problems: string[] };
@@ -16,28 +17,6 @@ const HEADERS: Record<string, keyof Row> = {
   'certificate link': 'link', link: 'link', 'pdf link': 'link', url: 'link',
   email: 'email', 'email id': 'email', 'email address': 'email', mail: 'email',
 };
-
-/** Reads rows pasted from Excel/Google Sheets (tab separated) or a CSV file. */
-function parse(text: string): string[][] {
-  const tab = text.includes('\t');
-  const rows: string[][] = [];
-  let row: string[] = [], cell = '', quoted = false;
-  for (let i = 0; i < text.length; i++) {
-    const ch = text[i];
-    if (quoted) {
-      if (ch === '"' && text[i + 1] === '"') { cell += '"'; i++; }
-      else if (ch === '"') quoted = false;
-      else cell += ch;
-    } else if (ch === '"' && cell === '') quoted = true;
-    else if (ch === (tab ? '\t' : ',')) { row.push(cell); cell = ''; }
-    else if (ch === '\n' || ch === '\r') {
-      if (ch === '\r' && text[i + 1] === '\n') i++;
-      row.push(cell); rows.push(row); row = []; cell = '';
-    } else cell += ch;
-  }
-  if (cell || row.length) { row.push(cell); rows.push(row); }
-  return rows.filter(r => r.some(c => c.trim()));
-}
 
 export default function BulkUpload() {
   const [text, setText] = useState('');

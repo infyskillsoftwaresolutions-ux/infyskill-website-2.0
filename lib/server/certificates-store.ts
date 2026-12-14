@@ -2,7 +2,7 @@
 // "Verify certificate" page reads from here first (the Google Sheet is only a fallback).
 import { db, logActivity, transaction } from './db';
 
-export type CertType = '' | 'internship' | 'course' | 'workshop';
+export type CertType = '' | 'internship' | 'course' | 'workshop' | 'exam';
 export type CertStatus = 'valid' | 'revoked';
 
 export type CertRow = {
@@ -18,6 +18,10 @@ export type CertRow = {
   revokedReason: string;
   email: string;
   emailedAt: string | null;
+  examId: number | null;
+  score: number | null;
+  maxScore: number | null;
+  passPercent: number | null;
   source: string;
   createdAt: string;
   updatedAt: string;
@@ -36,13 +40,13 @@ export type CertInput = {
   email: string;
 };
 
-const TYPES: CertType[] = ['', 'internship', 'course', 'workshop'];
+const TYPES: CertType[] = ['', 'internship', 'course', 'workshop', 'exam'];
 // Certificate IDs: letters, digits and dashes, 4-40 characters (same rule as the verify page).
 export const CERT_ID = /^[A-Z0-9][A-Z0-9-]{3,39}$/;
 const YEAR_SQL = `CAST(substr(duration, -4) AS INTEGER)`; // durations end with the year, e.g. "... to 01/12/2026"
 
 const COLS = `id, cert_id AS certId, name, programme, type, designation, duration, link, status,
-  revoked_reason AS revokedReason, email, emailed_at AS emailedAt, source, created_at AS createdAt, updated_at AS updatedAt,
+  revoked_reason AS revokedReason, email, emailed_at AS emailedAt, exam_id AS examId, score, max_score AS maxScore, pass_percent AS passPercent, source, created_at AS createdAt, updated_at AS updatedAt,
   created_by AS createdBy, updated_by AS updatedBy`;
 
 const tidy = (v: unknown, max: number) => (typeof v === 'string' ? v.replace(/ /g, ' ').replace(/\s+/g, ' ').trim().slice(0, max) : '');
@@ -52,6 +56,7 @@ export function toType(value: unknown): CertType {
   if (v.startsWith('intern')) return 'internship';
   if (v.startsWith('course')) return 'course';
   if (v.startsWith('workshop')) return 'workshop';
+  if (v.startsWith('exam')) return 'exam';
   return '';
 }
 
@@ -123,7 +128,7 @@ export function all(): CertRow[] {
 
 /** Next free ID like INFY-IN-2026-0001 (IN internship, CO course, WS workshop). */
 export function suggestId(type: CertType, year = new Date().getFullYear()): string {
-  const code = type === 'course' ? 'CO' : type === 'workshop' ? 'WS' : 'IN';
+  const code = type === 'course' ? 'CO' : type === 'workshop' ? 'WS' : type === 'exam' ? 'EX' : 'IN';
   const prefix = `INFY-${code}-${year}-`;
   const rows = db().prepare(`SELECT cert_id AS c FROM certificates WHERE cert_id LIKE ?`).all(`${prefix}%`) as { c: string }[];
   const max = rows.reduce((m, r) => Math.max(m, Number(r.c.slice(prefix.length)) || 0), 0);
@@ -193,8 +198,8 @@ export type Stats = {
   total: number;
   valid: number;
   revoked: number;
-  byType: Record<'internship' | 'course' | 'workshop' | 'none', number>;
-  byYear: { year: number; internship: number; course: number; workshop: number; none: number }[];
+  byType: Record<'internship' | 'course' | 'workshop' | 'exam' | 'none', number>;
+  byYear: { year: number; internship: number; course: number; workshop: number; exam: number; none: number }[];
   thisYear: number;
   thisWeek: number;
   attention: { noType: number; noYear: number; noLink: number; noDesignation: number };
@@ -204,7 +209,7 @@ export function stats(): Stats {
   const d = db();
   const one = (sql: string, ...a: (string | number)[]) => Number((d.prepare(sql).get(...a) as { n: number }).n);
   const byTypeRows = d.prepare(`SELECT type, COUNT(*) AS n FROM certificates WHERE status = 'valid' GROUP BY type`).all() as { type: string; n: number }[];
-  const byType = { internship: 0, course: 0, workshop: 0, none: 0 };
+  const byType = { internship: 0, course: 0, workshop: 0, exam: 0, none: 0 };
   for (const r of byTypeRows) byType[(r.type || 'none') as keyof typeof byType] = Number(r.n);
   const yearRows = d
     .prepare(`SELECT ${YEAR_SQL} AS year, type, COUNT(*) AS n FROM certificates WHERE status = 'valid' AND duration GLOB '*20[0-9][0-9]' GROUP BY 1, 2 ORDER BY 1`)
@@ -212,7 +217,7 @@ export function stats(): Stats {
   const years = new Map<number, Stats['byYear'][number]>();
   for (const r of yearRows) {
     const y = Number(r.year);
-    if (!years.has(y)) years.set(y, { year: y, internship: 0, course: 0, workshop: 0, none: 0 });
+    if (!years.has(y)) years.set(y, { year: y, internship: 0, course: 0, workshop: 0, exam: 0, none: 0 });
     years.get(y)![(r.type || 'none') as 'internship'] += Number(r.n);
   }
   const now = new Date().getFullYear();

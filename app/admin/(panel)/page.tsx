@@ -7,7 +7,7 @@ import { TypeTag, when } from '@/components/admin/bits';
 export const dynamic = 'force-dynamic';
 export const metadata = { title: 'Overview' };
 
-const COLORS = { internship: '#3d57e8', course: '#15803d', workshop: '#f97316', none: '#cbd2df' } as const;
+const COLORS = { internship: '#3d57e8', course: '#15803d', workshop: '#f97316', exam: '#7c3aed', none: '#cbd2df' } as const;
 const pct = (n: number, total: number) => (total ? Math.round((n / total) * 100) : 0);
 
 function greeting() {
@@ -21,10 +21,10 @@ export default async function Overview() {
   const latest = list({ pageSize: 5 }).rows;
   const activity = recentActivity(6);
   const today = new Intl.DateTimeFormat('en-IN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Kolkata' }).format(new Date());
-  const typed = s.byType.internship + s.byType.course + s.byType.workshop + s.byType.none;
-  const a = pct(s.byType.internship, typed), b = a + pct(s.byType.course, typed), c = b + pct(s.byType.workshop, typed);
-  const ring = `conic-gradient(${COLORS.internship} 0 ${a}%, ${COLORS.course} ${a}% ${b}%, ${COLORS.workshop} ${b}% ${c}%, ${COLORS.none} ${c}% 100%)`;
-  const maxYear = Math.max(1, ...s.byYear.map(y => y.internship + y.course + y.workshop + y.none));
+  const typed = s.byType.internship + s.byType.course + s.byType.workshop + s.byType.exam + s.byType.none;
+  const a = pct(s.byType.internship, typed), b = a + pct(s.byType.course, typed), c = b + pct(s.byType.workshop, typed), e = c + pct(s.byType.exam, typed);
+  const ring = `conic-gradient(${COLORS.internship} 0 ${a}%, ${COLORS.course} ${a}% ${b}%, ${COLORS.workshop} ${b}% ${c}%, ${COLORS.exam} ${c}% ${e}%, ${COLORS.none} ${e}% 100%)`;
+  const maxYear = Math.max(1, ...s.byYear.map(y => y.internship + y.course + y.workshop + y.exam + y.none));
   const firstName = (admin.name || admin.email.split('@')[0]).split(' ')[0];
 
   return (
@@ -57,12 +57,13 @@ export default async function Overview() {
             <span><i style={{ background: COLORS.internship }} />Internship</span>
             <span><i style={{ background: COLORS.course }} />Course</span>
             <span><i style={{ background: COLORS.workshop }} />Workshop</span>
+            {s.byType.exam > 0 && <span><i style={{ background: COLORS.exam }} />Exam</span>}
           </div>
           {s.byYear.length ? (
             <>
               <div className="ychart">
                 {s.byYear.map(y => {
-                  const total = y.internship + y.course + y.workshop + y.none;
+                  const total = y.internship + y.course + y.workshop + y.exam + y.none;
                   const h = (n: number) => `${(n / maxYear) * 170}px`;
                   return (
                     <div className="ycol" key={y.year} title={`${y.year}: ${y.internship} internships, ${y.course} courses, ${y.workshop} workshops`}>
@@ -71,6 +72,7 @@ export default async function Overview() {
                         <span style={{ height: h(y.internship), background: COLORS.internship }} />
                         <span style={{ height: h(y.course), background: COLORS.course }} />
                         <span style={{ height: h(y.workshop), background: COLORS.workshop }} />
+                        <span style={{ height: h(y.exam), background: COLORS.exam }} />
                         <span style={{ height: h(y.none), background: COLORS.none }} />
                       </div>
                     </div>
@@ -94,6 +96,7 @@ export default async function Overview() {
               <div><i style={{ background: COLORS.internship }} />Internship<span>{s.byType.internship}</span><em>{pct(s.byType.internship, typed)}%</em></div>
               <div><i style={{ background: COLORS.course }} />Course<span>{s.byType.course}</span><em>{pct(s.byType.course, typed)}%</em></div>
               <div><i style={{ background: COLORS.workshop }} />Workshop<span>{s.byType.workshop}</span><em>{pct(s.byType.workshop, typed)}%</em></div>
+              {s.byType.exam > 0 && <div><i style={{ background: COLORS.exam }} />Exam<span>{s.byType.exam}</span><em>{pct(s.byType.exam, typed)}%</em></div>}
               {s.byType.none > 0 && <div><i style={{ background: COLORS.none }} />Not set<span>{s.byType.none}</span><em>{pct(s.byType.none, typed)}%</em></div>}
             </div>
           </div>

@@ -271,7 +271,7 @@ async function renderDesigned(c: CertRow, background: Buffer): Promise<Uint8Arra
   pdf.registerFontkit(fontkit);
   pdf.setTitle(`Certificate ${c.certId}`);
   pdf.setAuthor(COMPANY);
-  pdf.setSubject(`Certificate ${SUBTITLE[c.type]?.toLowerCase() ?? 'of completion'}`);
+  pdf.setSubject(c.type === 'exam' ? 'Certificate of achievement' : `Certificate ${SUBTITLE[c.type]?.toLowerCase() ?? 'of completion'}`);
   pdf.setCreator('www.infyskill.in');
 
   const [bg] = await pdf.embedPdf(background, [0]);
@@ -287,6 +287,7 @@ async function renderDesigned(c: CertRow, background: Buffer): Promise<Uint8Arra
   ]).then(files => Promise.all(files.map(b => pdf.embedFont(b, { subset: true }))));
 
   const type = c.type;
+  if (type === 'exam') return renderExam(pdf, page, c, { display, serif, serifBold, caps });
   const { range, end, len } = period(c.duration);
   const programme = titleCase(c.programme.trim());
   const role = titleCase((c.designation || 'Intern').trim());
@@ -341,6 +342,72 @@ async function renderDesigned(c: CertRow, background: Buffer): Promise<Uint8Arra
   centreAt(page, `Certificate id : ${c.certId}`, serif, 11.5, cx, 59.5);
   centreAt(page, 'https://www.infyskill.in/verify-certificate', serif, 11.5, cx, 39.2, LINK_BLUE);
 
+  return pdf.save();
+}
+
+/** "52" or "52.5". */
+const num = (n: number) => (Number.isInteger(n) ? String(n) : n.toFixed(1));
+
+/** Grade bands printed on exam certificates. */
+export function examGrade(percent: number): string {
+  if (percent >= 85) return 'Distinction';
+  if (percent >= 70) return 'Merit';
+  return 'Pass';
+}
+
+type Fonts = { display: PDFFont; serif: PDFFont; serifBold: PDFFont; caps: PDFFont };
+
+/** Exam certificate: who qualified which exam, with score, percentage, grade, exam date and pass mark. */
+async function renderExam(pdf: PDFDocument, page: PDFPage, c: CertRow, f: Fonts): Promise<Uint8Array> {
+  const W = page.getWidth();
+  spaced(page, 'CERTIFICATE', f.display, 37, 434.4, INK, 3.6);
+  spaced(page, 'OF ACHIEVEMENT', f.display, 20, 397, DEEP_BLUE, 2.2);
+  spaced(page, 'THIS IS TO CERTIFY THAT', f.caps, 12.5, 363.6, INK, 3.4);
+
+  const name = safe(f.serifBold, c.name.trim().toUpperCase());
+  centreAt(page, name, f.serifBold, fit(f.serifBold, name, 24, 15, 560), W / 2, 314);
+
+  spaced(page, 'HAS SUCCESSFULLY QUALIFIED THE ONLINE CERTIFICATION EXAM', f.caps, 11, 272, INK, 2.6);
+  const title = safe(f.serifBold, titleCase(c.programme.trim()));
+  centreAt(page, title, f.serifBold, fit(f.serifBold, title, 27, 16, 640), W / 2, 233, BRAND_BLUE);
+
+  // Score panel.
+  const max = c.maxScore ?? 0;
+  const score = c.score ?? 0;
+  const percent = max > 0 ? Math.round((score / max) * 1000) / 10 : 0;
+  const { end } = period(c.duration);
+  const examDate = end ? dmy(end) : '';
+  const cells: [string, string, boolean][] = [
+    ['SCORE', max > 0 ? `${num(score)} / ${num(max)}` : '—', false],
+    ['PERCENTAGE', max > 0 ? `${num(percent)}%` : '—', false],
+    ['GRADE', max > 0 ? examGrade(percent) : '—', true],
+    ['EXAM DATE', examDate || '—', false],
+  ];
+  const bw = 138, gap = 12, bh = 42, by = 168;
+  let x = W / 2 - (cells.length * bw + (cells.length - 1) * gap) / 2;
+  for (const [label, value, blue] of cells) {
+    page.drawRectangle({ x, y: by, width: bw, height: bh, color: rgb(1, 1, 1), opacity: 0.88, borderColor: GOLD, borderWidth: 0.8, borderOpacity: 1 });
+    spaced(page, label, f.caps, 7.5, by + bh - 13, GREY, 1.4, x + bw / 2);
+    const v = safe(f.serifBold, value);
+    centreAt(page, v, f.serifBold, fit(f.serifBold, v, 15, 10, bw - 14), x + bw / 2, by + 9, blue ? BRAND_BLUE : INK);
+    x += bw + gap;
+  }
+  const pass = c.passPercent != null ? `Pass mark ${num(c.passPercent)}%  ·  ` : '';
+  const note = safe(f.serif, `${pass}Assessed online on InfyTrak by InfySkill EduTech Pvt. Ltd`);
+  centreAt(page, note, f.serif, fit(f.serif, note, 10.5, 8, 420), W / 2, 152, GREY);
+
+  // Signatory, date of issue, QR, ID and verify address — same places as the other certificates.
+  centreAt(page, 'Ganagalla Pravallika', f.serifBold, 11, 125.5, 70.1);
+  centreAt(page, 'Co-Founder & CTO', f.serif, 11, 125.5, 52.7);
+  centreAt(page, 'InfySkill EduTech Pvt.Ltd', f.serif, 11, 125.5, 36);
+  centreAt(page, `Date of Issue: ${examDate || dmy(new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Kolkata' }).format(new Date()).replace(/Sept/, 'Sep'))}`, f.serif, 11.5, 428, 37.3);
+  const cx = 672.5;
+  const qr = await pdf.embedPng(await QRCode.toBuffer(verifyUrl(c.certId), { type: 'png', margin: 1, width: 400, errorCorrectionLevel: 'M' }));
+  const qs = 66;
+  page.drawRectangle({ x: cx - qs / 2 - 3, y: 77, width: qs + 6, height: qs + 6, color: rgb(1, 1, 1) });
+  page.drawImage(qr, { x: cx - qs / 2, y: 80, width: qs, height: qs });
+  centreAt(page, `Certificate id : ${c.certId}`, f.serif, 11.5, cx, 59.5);
+  centreAt(page, 'https://www.infyskill.in/verify-certificate', f.serif, 11.5, cx, 39.2, LINK_BLUE);
   return pdf.save();
 }
 

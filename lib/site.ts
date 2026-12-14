@@ -82,6 +82,7 @@ export const navigation: (NavItem | NavGroup)[] = [
     ],
   },
   { label: "Guides", href: "/guides", badge: "New" },
+  { label: "Exams", href: "/exams", badge: "New" },
   { label: "For colleges", href: "/colleges" },
   {
     label: "For students",

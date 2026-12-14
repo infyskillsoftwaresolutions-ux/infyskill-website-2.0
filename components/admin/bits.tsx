@@ -1,6 +1,6 @@
 // Small pieces shared by admin pages (safe for server and client components).
 
-export const TYPE_LABEL: Record<string, string> = { internship: 'Internship', course: 'Course', workshop: 'Workshop', '': 'Not set' };
+export const TYPE_LABEL: Record<string, string> = { internship: 'Internship', course: 'Course', workshop: 'Workshop', exam: 'Exam', '': 'Not set' };
 
 export function TypeTag({ type }: { type: string }) {
   return <span className={`tag ${type || 'none'}`}>{TYPE_LABEL[type] ?? type}</span>;
