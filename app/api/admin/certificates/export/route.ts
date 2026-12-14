@@ -14,9 +14,9 @@ const cell = (v: unknown) => {
 
 export async function GET(req: Request) {
   return withAdmin(req, admin => {
-    const head = ['Name', 'Programme', 'Type', 'Designation', 'Duration', 'Certificate ID', 'Certificate Link', 'Status', 'Revoked reason', 'Added on', 'Added by'];
+    const head = ['Name', 'Email', 'Programme', 'Type', 'Designation', 'Duration', 'Certificate ID', 'Certificate Link', 'Status', 'Revoked reason', 'Added on', 'Added by'];
     const lines = all().map(r =>
-      [r.name, r.programme, r.type ? r.type[0].toUpperCase() + r.type.slice(1) : '', r.designation, r.duration, r.certId, r.link, r.status, r.revokedReason, r.createdAt.slice(0, 10), r.createdBy]
+      [r.name, r.email, r.programme, r.type ? r.type[0].toUpperCase() + r.type.slice(1) : '', r.designation, r.duration, r.certId, r.link, r.status, r.revokedReason, r.createdAt.slice(0, 10), r.createdBy]
         .map(cell)
         .join(','),
     );

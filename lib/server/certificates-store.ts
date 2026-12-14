@@ -16,6 +16,8 @@ export type CertRow = {
   link: string;
   status: CertStatus;
   revokedReason: string;
+  email: string;
+  emailedAt: string | null;
   source: string;
   createdAt: string;
   updatedAt: string;
@@ -31,6 +33,7 @@ export type CertInput = {
   designation: string;
   duration: string;
   link: string;
+  email: string;
 };
 
 const TYPES: CertType[] = ['', 'internship', 'course', 'workshop'];
@@ -39,7 +42,7 @@ export const CERT_ID = /^[A-Z0-9][A-Z0-9-]{3,39}$/;
 const YEAR_SQL = `CAST(substr(duration, -4) AS INTEGER)`; // durations end with the year, e.g. "... to 01/12/2026"
 
 const COLS = `id, cert_id AS certId, name, programme, type, designation, duration, link, status,
-  revoked_reason AS revokedReason, source, created_at AS createdAt, updated_at AS updatedAt,
+  revoked_reason AS revokedReason, email, emailed_at AS emailedAt, source, created_at AS createdAt, updated_at AS updatedAt,
   created_by AS createdBy, updated_by AS updatedBy`;
 
 const tidy = (v: unknown, max: number) => (typeof v === 'string' ? v.replace(/ /g, ' ').replace(/\s+/g, ' ').trim().slice(0, max) : '');
@@ -62,6 +65,7 @@ export function validate(raw: Partial<Record<keyof CertInput, unknown>>): { valu
     designation: tidy(raw.designation, 60),
     duration: tidy(raw.duration, 80),
     link: tidy(raw.link, 500),
+    email: tidy(raw.email, 160).toLowerCase(),
   };
   const errors: Record<string, string> = {};
   if (!CERT_ID.test(value.certId)) errors.certId = 'Use 4–40 letters, numbers or dashes.';
@@ -69,6 +73,7 @@ export function validate(raw: Partial<Record<keyof CertInput, unknown>>): { valu
   if (!value.programme) errors.programme = 'Enter the programme.';
   if (!value.type) errors.type = 'Choose Internship, Course or Workshop.';
   if (value.link && !/^https:\/\/\S+$/i.test(value.link)) errors.link = 'The link must start with https://';
+  if (value.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.email)) errors.email = 'That email address doesn’t look right.';
   return Object.keys(errors).length ? { errors } : { value, errors };
 }
 
@@ -91,9 +96,9 @@ export function list({ q = '', type = '', status = '', year = '', page = 1, page
   const args: (string | number)[] = [];
   const term = q.trim();
   if (term) {
-    where.push(`(cert_id LIKE ? OR name LIKE ? OR programme LIKE ? OR designation LIKE ?)`);
+    where.push(`(cert_id LIKE ? OR name LIKE ? OR programme LIKE ? OR designation LIKE ? OR email LIKE ?)`);
     const like = `%${term.replace(/[%_]/g, '')}%`;
-    args.push(like, like, like, like);
+    args.push(like, like, like, like, like);
   }
   if (TYPES.includes(type as CertType) && type) { where.push('type = ?'); args.push(type); }
   if (type === 'none') where.push(`type = ''`);
@@ -128,10 +133,10 @@ export function suggestId(type: CertType, year = new Date().getFullYear()): stri
 export function create(input: CertInput, actor: string, source = 'admin'): CertRow {
   const info = db()
     .prepare(
-      `INSERT INTO certificates (cert_id, name, programme, type, designation, duration, link, source, created_by, updated_by)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      `INSERT INTO certificates (cert_id, name, programme, type, designation, duration, link, email, source, created_by, updated_by)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
     )
-    .run(input.certId, input.name, input.programme, input.type, input.designation, input.duration, input.link, source, actor, actor);
+    .run(input.certId, input.name, input.programme, input.type, input.designation, input.duration, input.link, input.email ?? '', source, actor, actor);
   return getById(Number(info.lastInsertRowid))!;
 }
 
@@ -140,10 +145,10 @@ export function update(id: number, input: CertInput, actor: string): CertRow | n
   if (!before) return null;
   db()
     .prepare(
-      `UPDATE certificates SET cert_id = ?, name = ?, programme = ?, type = ?, designation = ?, duration = ?, link = ?,
+      `UPDATE certificates SET cert_id = ?, name = ?, programme = ?, type = ?, designation = ?, duration = ?, link = ?, email = ?,
          updated_at = strftime('%Y-%m-%dT%H:%M:%fZ','now'), updated_by = ? WHERE id = ?`,
     )
-    .run(input.certId, input.name, input.programme, input.type, input.designation, input.duration, input.link, actor, id);
+    .run(input.certId, input.name, input.programme, input.type, input.designation, input.duration, input.link, input.email ?? '', actor, id);
   const changed = (Object.keys(input) as (keyof CertInput)[]).filter(k => String(before[k]) !== String(input[k]));
   if (changed.length) logActivity(actor, 'edited', `${input.certId}: changed ${changed.join(', ')}`);
   return getById(id);
@@ -242,4 +247,8 @@ export function activityPage(page = 1, pageSize = 50) {
     id: number; at: string; actor: string; action: string; detail: string;
   }[];
   return { rows, total, page: p, pages };
+}
+
+export function markEmailed(id: number) {
+  db().prepare(`UPDATE certificates SET emailed_at = strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE id = ?`).run(id);
 }

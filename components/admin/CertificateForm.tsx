@@ -14,6 +14,8 @@ export type Cert = {
   link: string;
   status: 'valid' | 'revoked';
   revokedReason: string;
+  email: string;
+  emailedAt: string | null;
   source: string;
   createdAt: string;
   updatedAt: string;
@@ -21,9 +23,9 @@ export type Cert = {
   updatedBy: string;
 };
 
-type Draft = { certId: string; name: string; programme: string; type: Cert['type']; designation: string; duration: string; link: string };
+type Draft = { certId: string; name: string; programme: string; type: Cert['type']; designation: string; duration: string; link: string; email: string };
 
-const EMPTY: Draft = { certId: '', name: '', programme: '', type: 'internship', designation: 'Intern', duration: '', link: '' };
+const EMPTY: Draft = { certId: '', name: '', programme: '', type: 'internship', designation: 'Intern', duration: '', link: '', email: '' };
 const ROLE_FOR: Record<string, string> = { internship: 'Intern', course: 'Student', workshop: 'Participant' };
 
 // Dates are stored the way the sheet has them: "25/08/2026 to 01/12/2026" (or one date).
@@ -56,6 +58,7 @@ export default function CertificateForm({ cert, onClose, onSaved }: { cert: Cert
   const [busy, setBusy] = useState(false);
   const [revoke, setRevoke] = useState(false);
   const [reason, setReason] = useState('');
+  const [mailing, setMailing] = useState(false);
   const nameRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -98,6 +101,18 @@ export default function CertificateForm({ cert, onClose, onSaved }: { cert: Cert
       setMessage(`Saved ${json.certificate.certId}. Add the next one.`);
       nameRef.current?.focus();
     }
+  }
+
+  async function sendEmail() {
+    if (!cert) return;
+    if (d.email !== cert.email) return setMessage('Save the new email first, then send.');
+    setMailing(true);
+    setMessage('');
+    const { ok, json } = await send(`/api/admin/certificates/${cert.id}/email`, 'POST', {});
+    setMailing(false);
+    if (!ok) return setMessage(json.message || 'Could not send the email.');
+    setMessage(`Sent to ${cert.email}.`);
+    onSaved(json.certificate, true);
   }
 
   async function changeStatus(status: 'revoked' | 'valid') {
@@ -172,6 +187,10 @@ export default function CertificateForm({ cert, onClose, onSaved }: { cert: Cert
         <input id="cf-link" className="in" value={d.link} onChange={e => set('link', e.target.value)} placeholder="https://drive.google.com/…" {...field('link')} />
         {errors.link && <div className="err" id="e-link">{errors.link}</div>}
 
+        <label className="lb" htmlFor="cf-email">Student email <span style={{ fontWeight: 500 }}>(to send the certificate PDF)</span></label>
+        <input id="cf-email" type="email" className="in" value={d.email} onChange={e => set('email', e.target.value)} placeholder="student@example.com" {...field('email')} />
+        {errors.email && <div className="err" id="e-email">{errors.email}</div>}
+
         <div className="idbox">
           {customId ? (
             <div style={{ flex: 1 }}>
@@ -188,7 +207,18 @@ export default function CertificateForm({ cert, onClose, onSaved }: { cert: Cert
         {errors.certId && <div className="err" id="e-certId">{errors.certId}</div>}
         {editing && <div className="hint">Changing the ID breaks links and QR codes already shared for the old ID.</div>}
 
-        {message && <div className={`alert ${message.startsWith('Saved') ? 'good' : 'bad'}`} role="status">{message}</div>}
+        {cert && cert.status === 'valid' && (
+          <div className="pdfbox">
+            <a className="btn sm" href={`/api/admin/certificates/${cert.id}/pdf?view`} target="_blank" rel="noopener">📄 View PDF</a>
+            <a className="btn sm" href={`/api/admin/certificates/${cert.id}/pdf`}>⬇️ Download</a>
+            <button type="button" className="btn sm" disabled={mailing || !cert.email} onClick={sendEmail} title={cert.email ? `Send to ${cert.email}` : 'Save a student email first'}>
+              {mailing ? 'Sending…' : '✉️ Email certificate'}
+            </button>
+            <span className="hint" style={{ margin: 0 }}>{cert.emailedAt ? `Emailed ${cert.emailedAt.slice(0, 10)}` : cert.email ? 'Not emailed yet' : 'No email saved'}</span>
+          </div>
+        )}
+
+        {message && <div className={`alert ${/^(Saved|Sent)/.test(message) ? 'good' : 'bad'}`} role="status">{message}</div>}
 
         {cert && (
           <div className="meta">

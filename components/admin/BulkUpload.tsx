@@ -3,7 +3,7 @@
 import { useMemo, useState } from 'react';
 import { TYPE_LABEL } from './bits';
 
-type Row = { certId: string; name: string; programme: string; type: string; designation: string; duration: string; link: string };
+type Row = { certId: string; name: string; programme: string; type: string; designation: string; duration: string; link: string; email: string };
 type Result = { row: number; ok: boolean; problems: string[] };
 
 const HEADERS: Record<string, keyof Row> = {
@@ -14,6 +14,7 @@ const HEADERS: Record<string, keyof Row> = {
   duration: 'duration', dates: 'duration', date: 'duration',
   'certificate id': 'certId', 'cert id': 'certId', id: 'certId', 'certificate no': 'certId',
   'certificate link': 'link', link: 'link', 'pdf link': 'link', url: 'link',
+  email: 'email', 'email id': 'email', 'email address': 'email', mail: 'email',
 };
 
 /** Reads rows pasted from Excel/Google Sheets (tab separated) or a CSV file. */
@@ -56,7 +57,7 @@ export default function BulkUpload() {
     const cols: (keyof Row | undefined)[] = hasHeader ? head : ['name', 'certId', 'designation', 'link'];
     const unknown = hasHeader ? table[0].filter((_, i) => !head[i]).map(h => h.trim()).filter(Boolean) : [];
     const rows = (hasHeader ? table.slice(1) : table).map(cells => {
-      const r: Row = { certId: '', name: '', programme, type, designation: '', duration, link: '' };
+      const r: Row = { certId: '', name: '', programme, type, designation: '', duration, link: '', email: '' };
       cols.forEach((k, i) => { if (k && cells[i]?.trim()) r[k] = cells[i].trim(); });
       if (!r.designation) r.designation = type === 'course' ? 'Student' : type === 'workshop' ? 'Participant' : 'Intern';
       return r;
@@ -145,7 +146,7 @@ export default function BulkUpload() {
             <textarea id="bu-text" className="in" value={text} onChange={e => { setText(e.target.value); setResults(null); }} placeholder={'Name\tCertificate ID\tCertificate Link\nRavi Kumar\tISETWD14112026\thttps://drive.google.com/…'} />
             <div className="hint">
               Or <label style={{ color: '#3d57e8', fontWeight: 700, cursor: 'pointer' }}>choose a CSV file<input type="file" accept=".csv,text/csv" hidden onChange={e => e.target.files?.[0] && readFile(e.target.files[0])} /></label>.
-              Columns it understands: Name, Programme, Type, Designation, Duration, Certificate ID, Certificate Link. Up to 1,000 rows.
+              Columns it understands: Name, Email, Programme, Type, Designation, Duration, Certificate ID, Certificate Link. Up to 1,000 rows.
             </div>
             {unknown.length > 0 && <div className="hint" style={{ color: '#c2561d' }}>Ignored columns: {unknown.join(', ')}</div>}
             {message && <div className="alert bad">{message}</div>}

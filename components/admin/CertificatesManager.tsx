@@ -59,6 +59,7 @@ export default function CertificatesManager() {
     setToast(`Saved ${c.certId}`);
     setTimeout(() => setToast(''), 2500);
     if (!again) setOpen(null);
+    else setOpen(o => (o && o !== 'new' && o.id === c.id ? c : o)); // e.g. after emailing: show the new "Emailed" date
     load();
   }
 

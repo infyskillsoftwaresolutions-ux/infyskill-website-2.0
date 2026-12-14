@@ -40,6 +40,7 @@ export async function POST(req: Request) {
           designation: c.designation.trim(),
           duration: c.duration.trim(),
           link: /^https:\/\//i.test(c.link) ? c.link : '',
+          email: '',
         },
       );
     }

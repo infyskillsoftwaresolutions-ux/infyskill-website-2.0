@@ -23,6 +23,9 @@ COPY --from=build --chown=node:node /app/public ./public
 # Staff-login and backup command: node scripts/admin.mjs (see deploy/vps/README.md).
 COPY --from=build --chown=node:node /app/scripts/admin.mjs ./scripts/admin.mjs
 COPY --from=build --chown=node:node /app/lib/server/schema.mjs /app/lib/server/password.mjs ./lib/server/
+# Fonts for certificate PDFs. The certificate background (signature, seal) is NOT in the image:
+# it lives on the server at /opt/infyskill-website/data/certificate/background.pdf.
+COPY --from=build --chown=node:node /app/assets/certificate-fonts ./assets/certificate-fonts
 # The admin database lives here; on the server it is the folder /opt/infyskill-website/data.
 ENV DATA_DIR=/app/data NODE_OPTIONS=--disable-warning=ExperimentalWarning
 RUN mkdir -p /app/data && chown node:node /app/data
