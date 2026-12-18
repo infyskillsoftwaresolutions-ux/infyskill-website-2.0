@@ -28,6 +28,8 @@ export type FormDef = {
   thanks: string;
   status: 'draft' | 'open' | 'closed';
   onePerEmail: boolean;
+  /** Email each certificate as soon as it is created. */
+  autoEmail: boolean;
   consent: boolean;
   closesOn: string;
   maxResponses: number;

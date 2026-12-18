@@ -33,7 +33,7 @@ function toDraft(f: Saved | null): Draft {
   }
   return {
     slug: '', title: '', description: '', kind: 'workshop', programme: '', programmeMode: 'same', programmes: [], college: '', startDate: '', endDate: '', datesMode: 'same',
-    questions: template('workshop'), thanks: DEFAULT_THANKS, onePerEmail: true, consent: true, closesOn: '', maxResponses: '500', accepting: true,
+    questions: template('workshop'), thanks: DEFAULT_THANKS, onePerEmail: true, autoEmail: true, consent: true, closesOn: '', maxResponses: '500', accepting: true,
   };
 }
 
@@ -369,11 +369,13 @@ export default function FormBuilder({ form: initial, responses, siteUrl }: { for
             <h2 className="fm-h">Settings</h2>
             {toggle('Accept responses', d.accepting, accepting => patch({ accepting }))}
             {toggle('One response per email', d.onePerEmail && hasEmail, onePerEmail => patch({ onePerEmail }), !hasEmail)}
+            {d.kind !== 'blank' && toggle('Email certificates automatically', d.autoEmail && hasEmail, autoEmail => patch({ autoEmail }), !hasEmail)}
             {toggle('Ask for consent', d.consent, consent => patch({ consent }))}
             <div className="fm-row"><label htmlFor="fm-close">Close on</label><input id="fm-close" type="date" className="in" {...text('closesOn')} /></div>
             {err('closesOn')}
             <div className="fm-row"><label htmlFor="fm-max">Maximum responses</label><input id="fm-max" className="in" inputMode="numeric" {...text('maxResponses')} /></div>
             {err('maxResponses')}
+            {d.kind !== 'blank' && d.autoEmail && hasEmail && <div className="hint">Each student gets their PDF when you press Create certificates.</div>}
             <div className="hint">The form stays open until the end of the closing day.</div>
           </section>
           <section className="card">

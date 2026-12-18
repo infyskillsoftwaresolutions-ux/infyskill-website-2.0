@@ -255,5 +255,5 @@ export function activityPage(page = 1, pageSize = 50) {
 }
 
 export function markEmailed(id: number) {
-  db().prepare(`UPDATE certificates SET emailed_at = strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE id = ?`).run(id);
+  db().prepare(`UPDATE certificates SET email_state = '', emailed_at = strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE id = ?`).run(id);
 }

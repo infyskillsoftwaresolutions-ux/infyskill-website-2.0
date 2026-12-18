@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { QuestionInput, type AnswerValue } from '@/components/forms/StudentForm';
 import CopyLink from './CopyLink';
@@ -87,24 +87,34 @@ export default function FormResponses({ form, initial, unsent, mailReady, siteUr
   }
 
   async function emailAll() {
+    if (sending.current) return;
+    sending.current = true;
     setBusy(true);
     setMsg(null);
-    let sent = 0;
-    let after: number | null = 0;
-    const failed: string[] = [];
-    while (after !== null) {
-      const { ok, json } = await post('email-certificates', { after });
-      if (!ok) {
-        setBusy(false);
-        return setMsg({ ok: false, text: `${sent ? `Sent ${sent}, then stopped. ` : ''}${json.message ?? 'Sending stopped.'}` });
-      }
-      sent += json.sent;
-      failed.push(...json.failed);
-      after = json.next;
-    }
+    const { ok, json } = await post('email-certificates', {});
+    sending.current = false;
     setBusy(false);
-    setMsg(failed.length ? { ok: false, text: `Sent ${sent}. Could not send ${failed.join(', ')}. Check the email addresses and try again.` } : { ok: true, text: `Sent ${sent} certificate email${sent === 1 ? '' : 's'}.` });
+    if (!ok) setMsg({ ok: false, text: json.message ?? 'Could not start. Please try again.' });
   }
+
+  // While emails go out in the background, refresh the list every few seconds.
+  const going = rows.filter(r => r.emailState === 'queued' || r.emailState === 'sending').length;
+  const failed = rows.filter(r => r.emailState === 'failed' && !r.emailedAt).length;
+  useEffect(() => {
+    if (!going) return;
+    const timer = setTimeout(async () => {
+      try {
+        const res = await fetch(`/api/admin/forms/${form.id}/responses`);
+        if (!res.ok) return;
+        const json = await res.json();
+        setRows(json.responses);
+        setLeft(json.unsent);
+      } catch {
+        setRows(r => [...r]); // offline for a moment: try again
+      }
+    }, 3000);
+    return () => clearTimeout(timer);
+  }, [going, rows, form.id]);
 
   const toggle = (id: number) => setPicked(p => {
     const next = new Set(p);
@@ -135,10 +145,11 @@ export default function FormResponses({ form, initial, unsent, mailReady, siteUr
       </div>
 
       {msg && <div className={`alert ${msg.ok ? 'good' : 'bad'}`} role="status" style={{ margin: '0 0 14px' }}>{msg.text}</div>}
-      {left > 0 && (
+      {going > 0 && <div className="fm-note" role="status" style={{ margin: '0 0 14px' }}>Sending {going} certificate email{going === 1 ? '' : 's'}… You can leave this page.</div>}
+      {left > going && (
         <div className="note-warn">
-          <span>{left} certificate{left === 1 ? '' : 's'} not emailed yet.{!mailReady && ' Email isn’t set up on the server yet.'}</span>
-          <button className="btn p sm" disabled={busy || !mailReady} onClick={emailAll}>Email certificates</button>
+          <span>{left - going} certificate{left - going === 1 ? '' : 's'} not emailed yet.{failed > 0 && ` ${failed} could not be sent: check the email address, then try again.`}{!mailReady && ' Email isn’t set up on the server yet.'}</span>
+          <button className="btn p sm" disabled={busy || !mailReady} onClick={emailAll}>{failed > 0 ? 'Try again' : 'Email certificates'}</button>
         </div>
       )}
 
@@ -183,7 +194,7 @@ export default function FormResponses({ form, initial, unsent, mailReady, siteUr
                         {r.status === 'issued' ? <span className="fm-tg done">Certificate created</span>
                           : r.status === 'rejected' ? <span className="fm-tg rj">Rejected</span>
                           : r.flag || r.missing ? <>{r.flag && <span className="fm-tg chk">{r.flag}</span>} {r.missing && <span className="fm-tg chk">{r.missing}</span>}</> : <span className="fm-tg new">New</span>}
-                        {r.emailedAt && <div className="cl">Emailed</div>}
+                        {r.emailedAt ? <div className="cl">Emailed</div> : r.emailState === 'failed' ? <div className="cl" style={{ color: 'var(--r)' }}>Email failed</div> : r.emailState ? <div className="cl">Sending…</div> : null}
                       </td>
                       {certificates && <td className="id">{r.certId ?? ''}</td>}
                       <td><button className="btn link" onClick={() => setEdit(r)}>{r.status === 'issued' ? 'View' : 'Edit'}</button></td>

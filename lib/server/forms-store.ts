@@ -1,6 +1,6 @@
 // Student detail forms, their responses, and turning checked responses into certificates.
 import { db, logActivity, transaction } from './db';
-import { create as createCertificate, getById as getCertById, suggestId, type CertRow } from './certificates-store';
+import { create as createCertificate, suggestId } from './certificates-store';
 import {
   BLANK_THANKS, checkAnswer, dateErrors, DEFAULT_THANKS, DETAIL, detailQuestions, hasOptions, KIND_LABEL, MAX_PROGRAMMES, MAX_QUESTIONS,
   missingDetail, QUESTION_TYPES, slugify, validDay,
@@ -26,6 +26,7 @@ export type FormResponse = {
   certificateId: number | null;
   certId: string | null;
   emailedAt: string | null;
+  emailState: '' | 'queued' | 'sending' | 'failed';
   createdAt: string;
   /** Why this response needs a look, e.g. "Same roll number". Empty when nothing looks repeated. */
   flag: string;
@@ -33,10 +34,10 @@ export type FormResponse = {
 
 const COLS = `id, slug, title, description, kind, programme, programme_mode AS programmeMode, programmes, college,
   start_date AS startDate, end_date AS endDate, dates_mode AS datesMode, questions,
-  thanks, status, one_per_email AS onePerEmail, consent, closes_on AS closesOn, max_responses AS maxResponses,
+  thanks, status, one_per_email AS onePerEmail, auto_email AS autoEmail, consent, closes_on AS closesOn, max_responses AS maxResponses,
   created_at AS createdAt, updated_at AS updatedAt, created_by AS createdBy`;
-type Raw = Omit<Form, 'questions' | 'programmes' | 'onePerEmail' | 'consent'> & { questions: string; programmes: string; onePerEmail: number; consent: number };
-const toForm = (r: Raw): Form => ({ ...r, questions: JSON.parse(r.questions), programmes: JSON.parse(r.programmes), onePerEmail: !!r.onePerEmail, consent: !!r.consent });
+type Raw = Omit<Form, 'questions' | 'programmes' | 'onePerEmail' | 'autoEmail' | 'consent'> & { questions: string; programmes: string; onePerEmail: number; autoEmail: number; consent: number };
+const toForm = (r: Raw): Form => ({ ...r, questions: JSON.parse(r.questions), programmes: JSON.parse(r.programmes), onePerEmail: !!r.onePerEmail, autoEmail: !!r.autoEmail, consent: !!r.consent });
 
 const str = (v: unknown, max: number) => (typeof v === 'string' ? v.replace(/\s+/g, ' ').trim().slice(0, max) : '');
 const TYPES = new Set(QUESTION_TYPES.map(t => t[0]));
@@ -130,6 +131,7 @@ export function validateForm(b: Record<string, unknown>, id = 0): { value?: Form
       college: str(b.college, 160),
       thanks: str(b.thanks, 400) || (kind === 'blank' ? BLANK_THANKS : DEFAULT_THANKS),
       onePerEmail: b.onePerEmail === true,
+      autoEmail: b.autoEmail !== false,
       consent: b.consent === true,
     },
   };
@@ -159,15 +161,15 @@ export function listForms(): (Form & { responses: number; fresh: number; issued:
 
 const args = (f: FormDef) => [
   f.slug, f.title, f.description, f.kind, f.programme, f.college, f.startDate, f.endDate, JSON.stringify(f.questions), f.thanks,
-  f.status, f.onePerEmail ? 1 : 0, f.consent ? 1 : 0, f.closesOn, f.maxResponses, f.programmeMode, JSON.stringify(f.programmes), f.datesMode,
+  f.status, f.onePerEmail ? 1 : 0, f.consent ? 1 : 0, f.closesOn, f.maxResponses, f.programmeMode, JSON.stringify(f.programmes), f.datesMode, f.autoEmail ? 1 : 0,
 ];
 
 export function createForm(f: FormDef, actor: string): Form {
   const info = db()
     .prepare(
       `INSERT INTO forms (slug, title, description, kind, programme, college, start_date, end_date, questions, thanks, status,
-        one_per_email, consent, closes_on, max_responses, programme_mode, programmes, dates_mode, created_by, updated_by)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+        one_per_email, consent, closes_on, max_responses, programme_mode, programmes, dates_mode, auto_email, created_by, updated_by)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
     )
     .run(...args(f), actor, actor);
   logActivity(actor, 'created form', `${f.title} (/f/${f.slug})`);
@@ -179,7 +181,7 @@ export function updateForm(id: number, f: FormDef, actor: string): Form {
     .prepare(
       `UPDATE forms SET slug = ?, title = ?, description = ?, kind = ?, programme = ?, college = ?, start_date = ?, end_date = ?,
         questions = ?, thanks = ?, status = ?, one_per_email = ?, consent = ?, closes_on = ?, max_responses = ?,
-        programme_mode = ?, programmes = ?, dates_mode = ?,
+        programme_mode = ?, programmes = ?, dates_mode = ?, auto_email = ?,
         updated_by = ?, updated_at = strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE id = ?`,
     )
     .run(...args(f), actor, id);
@@ -270,7 +272,7 @@ export function listResponses(form: Form): FormResponse[] {
       .prepare(
         `SELECT r.id, r.name, r.email, r.answers, r.status, r.certificate_id AS certificateId, c.cert_id AS certId,
           c.emailed_at AS emailedAt, r.created_at AS createdAt, r.programme, r.start_date AS startDate, r.end_date AS endDate,
-          c.programme AS certProgramme, c.duration AS certDuration
+          COALESCE(c.email_state, '') AS emailState, c.programme AS certProgramme, c.duration AS certDuration
          FROM form_responses r LEFT JOIN certificates c ON c.id = r.certificate_id WHERE r.form_id = ? ORDER BY r.id`,
       )
       .all(form.id) as RawResponse[]
@@ -365,15 +367,15 @@ const dmy = (iso: string) => iso.split('-').reverse().join('/');
 const printed = (start: string, end: string) => (end && end !== start ? `${dmy(start)} to ${dmy(end)}` : dmy(start));
 
 /** Creates one certificate per chosen response, all or nothing. Rejected, finished and incomplete responses are skipped. */
-export function issueCertificates(form: Form, ids: number[], actor: string): { issued: number; skipped: number; missing: number; error?: string } {
+export function issueCertificates(form: Form, ids: number[], actor: string): { issued: number; skipped: number; missing: number; certIds: number[]; error?: string } {
   const type = form.kind;
-  if (type === 'blank') return { issued: 0, skipped: 0, missing: 0, error: 'This is a blank form, so it doesn’t create certificates.' };
+  if (type === 'blank') return { issued: 0, skipped: 0, missing: 0, certIds: [], error: 'This is a blank form, so it doesn’t create certificates.' };
   if ((form.programmeMode === 'same' && !form.programme) || (form.datesMode === 'same' && missingDetail(type, 'x', form.startDate, form.endDate))) {
-    return { issued: 0, skipped: 0, missing: 0, error: 'Edit the form and add the name and dates first. They are printed on the certificate.' };
+    return { issued: 0, skipped: 0, missing: 0, certIds: [], error: 'Edit the form and add the name and dates first. They are printed on the certificate.' };
   }
   const roleId = form.questions.find(q => q.role === 'role')?.id;
   return transaction(() => {
-    let issued = 0;
+    const certIds: number[] = [];
     let missing = 0;
     const mark = db().prepare(`UPDATE form_responses SET status = 'issued', certificate_id = ? WHERE id = ?`);
     const unique = [...new Set(ids)].sort((a, b) => a - b);
@@ -393,20 +395,20 @@ export function issueCertificates(form: Form, ids: number[], actor: string): { i
         'form',
       );
       mark.run(cert.id, id);
-      issued++;
+      certIds.push(cert.id);
     }
+    const issued = certIds.length;
     if (issued) logActivity(actor, 'created', `${issued} certificate(s) from the form ${form.title}`);
-    return { issued, missing, skipped: unique.length - issued - missing };
+    return { issued, missing, certIds, skipped: unique.length - issued - missing };
   });
 }
 
 const UNSENT = `FROM form_responses r JOIN certificates c ON c.id = r.certificate_id
   WHERE r.form_id = ? AND c.status = 'valid' AND c.email <> '' AND c.emailed_at IS NULL`;
 
-/** Certificates of this form not emailed yet, after the given one (so a bad address can't hold up the rest). */
-export function unsentFormCertificates(formId: number, after: number, limit: number): CertRow[] {
-  const ids = db().prepare(`SELECT c.id ${UNSENT} AND c.id > ? ORDER BY c.id LIMIT ?`).all(formId, after, limit) as { id: number }[];
-  return ids.map(r => getCertById(r.id)!);
+/** Certificates of this form not emailed yet. */
+export function unsentFormIds(formId: number): number[] {
+  return (db().prepare(`SELECT c.id ${UNSENT} ORDER BY c.id`).all(formId) as { id: number }[]).map(r => r.id);
 }
 export function unsentFormCount(formId: number): number {
   return (db().prepare(`SELECT COUNT(*) AS n ${UNSENT}`).get(formId) as { n: number }).n;

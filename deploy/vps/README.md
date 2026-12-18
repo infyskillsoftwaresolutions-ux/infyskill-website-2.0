@@ -23,10 +23,19 @@ The previous code stays in `/opt/infyskill-website/src.old` for a quick rollback
 ## Settings
 
 `/opt/infyskill-website/.env` on the server (not in Git). Optional keys: `SMTP_HOST`, `SMTP_PORT`,
-`SMTP_USER`, `SMTP_PASS`, `EMAIL_FROM`, `ENQUIRY_TO` (enquiry emails), `JUDGE0_URL`,
+`SMTP_USER`, `SMTP_PASS` (or `SMTP_PASS_B64`), `EMAIL_FROM`, `ENQUIRY_TO` (enquiry emails), `JUDGE0_URL`,
 `JUDGE0_API_KEY` (code runner), `CERTIFICATE_SHEET_ID`, `CERTIFICATE_SHEET_GID`,
 `CERTIFICATE_SHEET_FALLBACK=off` (stop checking the Google Sheet once all certificates are in /admin).
 After changing it, run the deploy again.
+
+### Connect or change the mailbox
+
+Certificates and website enquiries are sent from a GoDaddy mailbox. This asks for its password, checks it,
+sends a test email, saves the settings and restarts only the website:
+
+```bash
+python3 /opt/infyskill-website/src/deploy/vps/setup-email.py info@infyskill.in
+```
 
 ## Admin area (www.infyskill.in/admin)
 

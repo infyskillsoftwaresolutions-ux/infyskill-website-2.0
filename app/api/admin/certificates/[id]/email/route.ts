@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import { withAdmin } from '@/lib/server/admin-api';
-import { logActivity } from '@/lib/server/db';
-import { getById, markEmailed } from '@/lib/server/certificates-store';
+import { getById } from '@/lib/server/certificates-store';
+import { claimEmail, emailFailed, emailSent } from '@/lib/server/mail-queue';
 import { sendCertificateEmail } from '@/lib/server/certificate-mail';
 import { mailerConfigured } from '@/lib/mailer';
 
@@ -15,14 +15,15 @@ export async function POST(req: Request, ctx: { params: Promise<{ id: string }> 
     if (!row) return NextResponse.json({ message: 'Certificate not found.' }, { status: 404 });
     if (row.status === 'revoked') return NextResponse.json({ message: 'This certificate is revoked.' }, { status: 409 });
     if (!row.email) return NextResponse.json({ message: 'Add the student’s email first, then save.' }, { status: 400 });
+    if (!claimEmail(row.id)) return NextResponse.json({ message: 'This certificate is being emailed right now.' }, { status: 409 });
     try {
       await sendCertificateEmail(row);
     } catch (error) {
       console.error('Certificate email failed', error);
+      emailFailed(row.id);
       return NextResponse.json({ message: 'The email could not be sent. Please try again later.' }, { status: 502 });
     }
-    markEmailed(row.id);
-    logActivity(admin.email, 'emailed', `${row.certId} to ${row.email}`);
+    emailSent(row.id, row.certId, row.email, admin.email);
     return NextResponse.json({ certificate: getById(row.id) });
   });
 }
