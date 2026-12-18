@@ -15,6 +15,7 @@ export default function SignIn() {
   const [step, setStep] = useState<Step>('password');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [visible, setVisible] = useState(false);
   const [code, setCode] = useState('');
   const [setup, setSetup] = useState<Setup | null>(null);
   const [busy, setBusy] = useState(false);
@@ -33,6 +34,7 @@ export default function SignIn() {
       const { ok, json } = await post('/api/admin/login', { email, password });
       if (!ok) return setError(json.message || 'Could not sign in.');
       setPassword('');
+      setVisible(false);
       if (json.next === 'ok') return window.location.assign('/admin');
       if (json.next === 'setup') {
         const res = await fetch('/api/admin/code');
@@ -83,7 +85,16 @@ export default function SignIn() {
             <label className="lb" htmlFor="em">Email</label>
             <input id="em" className="in" type="email" autoComplete="username" value={email} onChange={e => setEmail(e.target.value)} required autoFocus />
             <label className="lb" htmlFor="pw">Password</label>
-            <input id="pw" className="in" type="password" autoComplete="current-password" value={password} onChange={e => setPassword(e.target.value)} required />
+            <div className="pw-box">
+              <input id="pw" className="in" type={visible ? 'text' : 'password'} autoComplete="current-password" autoCapitalize="none" autoCorrect="off" spellCheck={false} value={password} onChange={e => setPassword(e.target.value)} required />
+              <button type="button" aria-label={visible ? 'Hide password' : 'Show password'} title={visible ? 'Hide password' : 'Show password'} onClick={() => setVisible(v => !v)}>
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z" />
+                  <circle cx="12" cy="12" r="3" />
+                  {visible && <path d="M4 4l16 16" />}
+                </svg>
+              </button>
+            </div>
             {error && <div className="alert bad" role="alert">{error}</div>}
             <button className="btn p" disabled={busy}>{busy ? 'Checking…' : 'Continue'}</button>
           </form>

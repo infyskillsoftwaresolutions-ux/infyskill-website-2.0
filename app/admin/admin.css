@@ -205,6 +205,11 @@ textarea.in { min-height: 180px; font: 500 13px ui-monospace, Consolas, monospac
 .qr svg { width: 190px; height: 190px; border: 1px solid var(--l); border-radius: 14px; padding: 6px; }
 .key { font: 700 13px ui-monospace, Consolas, monospace; background: var(--s); border-radius: 10px; padding: 8px 10px; text-align: center; letter-spacing: 0.04em; word-break: break-all; }
 .code-in { text-align: center; font: 800 26px ui-monospace, Consolas, monospace; letter-spacing: 0.35em; }
+.pw-box { position: relative; }
+.pw-box .in { padding-right: 48px; }
+.pw-box .in::-ms-reveal { display: none; } /* Edge shows its own eye icon */
+.pw-box button { position: absolute; right: 4px; top: 50%; transform: translateY(-50%); width: 40px; height: 38px; display: grid; place-items: center; border: 0; background: none; color: var(--m); border-radius: 10px; cursor: pointer; }
+.pw-box button:hover { color: var(--t); }
 .login-foot { margin-top: 16px; font-size: 12.5px; color: var(--m); text-align: center; }
 .pdfbox { margin-top: 16px; border: 1px solid var(--l); border-radius: 12px; padding: 10px 12px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; background: var(--s); }
 
