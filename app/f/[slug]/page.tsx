@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
+import LogoImage from '@/components/LogoImage';
 import StudentForm from '@/components/forms/StudentForm';
 import { closedReason, getFormBySlug } from '@/lib/server/forms-store';
 import { site, whatsappLink } from '@/lib/site';
@@ -28,7 +29,8 @@ export default async function FormPage(props: Props) {
     <main className="sf-page">
       {closed ? (
         <div className="sf">
-          <header className="sf-ban"><small>InfySkill</small><h1>{title}</h1></header>
+          <div className="sf-logo"><LogoImage height={44} /></div>
+          <header className="sf-ban"><h1>{title}</h1></header>
           <div className="sf-done" style={{ paddingTop: 36 }}>
             <h1>{closed === 'full' ? 'This form is full' : 'This form is closed'}</h1>
             <p>It is not accepting details any more.</p>

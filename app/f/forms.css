@@ -11,8 +11,9 @@ body:has(.sf-page) .whatsapp-floating { display: none; }
 
 .sf { --t: #0f172a; --m: #5b6478; --l: #dfe4ee; --b: #4f6bff; --bi: #3d57e8; --r: #b91c1c; background: #fff; color: var(--t); overflow: hidden; font-size: 15px; line-height: 1.5; }
 .sf-ban { background: linear-gradient(135deg, #3d57e8, #7c3aed); color: #fff; padding: 22px 22px 24px; }
-.sf-ban small { font-weight: 800; font-size: 13px; opacity: 0.92; }
-.sf .sf-ban h1 { font-size: 24px; font-weight: 800; line-height: 1.2; letter-spacing: -0.01em; margin: 8px 0 4px; color: #fff; overflow-wrap: anywhere; }
+.sf-logo { padding: 14px 22px; background: #fff; }
+.sf-logo img { display: block; }
+.sf .sf-ban h1 { font-size: 24px; font-weight: 800; line-height: 1.2; letter-spacing: -0.01em; margin: 0 0 4px; color: #fff; overflow-wrap: anywhere; }
 .sf-ban p { font-weight: 600; font-size: 14.5px; margin: 0; color: #fff; }
 .sf-bd { padding: 18px 22px 24px; }
 .sf-desc { margin: 0 0 4px; color: var(--m); font-weight: 500; white-space: pre-line; }
@@ -38,7 +39,7 @@ body:has(.sf-page) .whatsapp-floating { display: none; }
 .sf-go:disabled { opacity: 0.6; cursor: default; }
 .sf :focus-visible { outline: 3px solid rgba(79, 107, 255, 0.45); outline-offset: 2px; }
 .sf-trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
-.sf-done { padding: 56px 24px 40px; text-align: center; }
+.sf-done { padding: 36px 24px 40px; text-align: center; }
 .sf-done .t { width: 68px; height: 68px; border-radius: 50%; background: #e8f7ee; color: #15803d; font-size: 32px; font-weight: 800; display: grid; place-items: center; margin: 0 auto 16px; }
 .sf .sf-done h1 { font-size: 24px; font-weight: 800; margin: 0 0 8px; color: var(--t); }
 .sf-done p { color: var(--m); font-weight: 500; margin: 0; }

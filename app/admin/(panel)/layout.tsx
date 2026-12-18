@@ -1,5 +1,6 @@
 import { redirect } from 'next/navigation';
 import { currentAdmin } from '@/lib/server/auth';
+import LogoImage from '@/components/LogoImage';
 import AdminNav from '@/components/admin/AdminNav';
 import SignOutButton from '@/components/admin/SignOutButton';
 
@@ -12,7 +13,7 @@ export default async function PanelLayout({ children }: { children: React.ReactN
   return (
     <div className="adm-app">
       <header className="adm-top">
-        <a href="/admin" className="adm-logo"><i aria-hidden="true">▲</i>InfySkill <small>Admin</small></a>
+        <a href="/admin" className="adm-logo"><LogoImage height={40} /><small>Admin</small></a>
         <div className="adm-user">
           <span className="who">Signed in as {admin.email}</span>
           <span className="av" aria-hidden="true">{initials}</span>

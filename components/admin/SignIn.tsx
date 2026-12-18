@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import LogoImage from '@/components/LogoImage';
 
 type Step = 'password' | 'code' | 'setup';
 type Setup = { qr: string; key: string; email: string };
@@ -76,7 +77,7 @@ export default function SignIn() {
   return (
     <main className="login">
       <div className="login-card">
-        <div className="adm-logo"><i aria-hidden="true">▲</i>InfySkill <small>Admin</small></div>
+        <div className="adm-logo"><LogoImage height={50} /><small>Admin</small></div>
 
         {step === 'password' && (
           <form onSubmit={submitPassword}>

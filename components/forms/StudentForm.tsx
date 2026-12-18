@@ -1,6 +1,7 @@
 'use client';
 
 import { useRef, useState } from 'react';
+import LogoImage from '@/components/LogoImage';
 import { checkAnswer, subtitle, type FormDef, type Question } from '@/lib/forms';
 import { whatsappLink } from '@/lib/site';
 
@@ -130,6 +131,7 @@ export default function StudentForm({ form, preview = false }: { form: PublicFor
     const rows = [['Name', role('name')], ['Email', role('email')], [label, certificate ? form.programme : '']].filter(r => r[1]);
     return (
       <div className="sf">
+        <div className="sf-logo"><LogoImage height={44} /></div>
         <div className="sf-done" role="status">
           <div className="t" aria-hidden="true">✓</div>
           <h1>Details received</h1>
@@ -144,8 +146,8 @@ export default function StudentForm({ form, preview = false }: { form: PublicFor
 
   return (
     <div className="sf" ref={box}>
+      <div className="sf-logo"><LogoImage height={44} /></div>
       <header className="sf-ban">
-        <small>InfySkill</small>
         <h1>{form.title || 'Form title'}</h1>
         {sub && <p>{sub}</p>}
       </header>

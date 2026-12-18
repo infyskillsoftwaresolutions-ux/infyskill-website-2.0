@@ -21,7 +21,8 @@ body:has(.adm) .whatsapp-floating { display: none; }
 .adm-app { display: grid; grid-template-columns: 228px 1fr; grid-template-rows: auto 1fr; min-height: 100vh; background: #fff; }
 .adm-top { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 24px; border-bottom: 1px solid var(--l); background: #fff; position: sticky; top: 0; z-index: 20; }
 .adm-logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 16px; }
-.adm-logo i { width: 30px; height: 30px; border-radius: 9px; background: linear-gradient(135deg, #4f6bff, #7a8cff); display: grid; place-items: center; color: #fff; font-style: normal; font-size: 14px; }
+.adm-logo img { display: block; max-width: none; }
+@media (max-width: 480px) { .adm-top .adm-logo img { width: auto; height: 32px; } }
 .adm-logo small { font-weight: 700; color: var(--m); font-size: 13px; border-left: 1px solid var(--l); padding-left: 10px; }
 .adm-user { display: flex; gap: 12px; align-items: center; font-size: 13px; font-weight: 600; color: var(--m); }
 .adm-user .av { width: 32px; height: 32px; border-radius: 50%; background: #ffe3d2; color: #c2561d; display: grid; place-items: center; font-size: 12px; font-weight: 800; text-transform: uppercase; }
