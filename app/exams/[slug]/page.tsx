@@ -67,7 +67,7 @@ export default async function ExamPage({ params }: { params: Promise<{ slug: str
               </div>
             </section>
           </div>
-          <ExamRegister slug={e.slug} feePaise={e.feePaise} open={open} />
+          <ExamRegister slug={e.slug} feePaise={e.feePaise} passPercent={e.passPercent} open={open} />
         </div>
       </div>
     </Page>

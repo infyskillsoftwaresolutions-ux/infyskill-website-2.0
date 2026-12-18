@@ -83,3 +83,11 @@
 .ex-note { margin-top: 14px; border-radius: 12px; background: #e8f7ee; padding: 10px 12px; font-size: 13px; color: #14532d; font-weight: 600; line-height: 1.5; }
 .ex-note.bad { background: #fdecec; color: #991b1b; }
 .ex-note.wait { background: #fff7e6; color: #7c4a03; }
+.ex-small a { color: var(--is-blue-ink); text-decoration: underline; }
+.ex-done .tick { width: 50px; height: 50px; border-radius: 50%; background: #dcf7e6; color: #13753a; font-size: 26px; font-weight: 800; display: grid; place-items: center; }
+.ex-done h2 { font-size: 21px; font-weight: 800; margin: 12px 0 2px; }
+.ex-done p { font-size: 13px; color: #5b6478; font-weight: 600; margin: 0; overflow-wrap: anywhere; }
+.ex-done dl { margin: 14px 0 0; }
+.ex-done dl div { display: flex; justify-content: space-between; gap: 12px; border-top: 1px solid var(--is-line); padding: 9px 0; font-size: 14px; }
+.ex-done dd { margin: 0; font-weight: 800; overflow-wrap: anywhere; text-align: right; }
+.ex-done .ex-go { display: block; text-align: center; text-decoration: none; margin: 8px 0 12px; }

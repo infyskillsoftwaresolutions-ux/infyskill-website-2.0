@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function TermsPage() {
   return (
-    <LegalPage title="Terms of use" updated="28 November 2026">
+    <LegalPage title="Terms of use" updated="19 December 2026">
       <p>By using this website you agree to these terms. The website is run by {site.legalName}, {site.city}.</p>
 
       <h2>Information on this website</h2>
@@ -18,6 +18,9 @@ export default function TermsPage() {
 
       <h2>Courses, internships and programmes</h2>
       <p>Enrolment in a course, internship or college programme is confirmed separately by our team, along with its fee, schedule and any conditions. Those confirmed details apply to that course or programme.</p>
+
+      <h2>Online certificate exams</h2>
+      <p>Some exams have a fee, shown on the exam page before you pay. Payments are handled by Razorpay. The fee is for the number of attempts shown, for the person who registered, and does not guarantee a pass or a certificate. Use the same email in the exam that you registered with. Sharing the exam link or cheating can cancel your result. See our <Link href="/refund-policy">refund and cancellation policy</Link>.</p>
 
       <h2>Free student tools</h2>
       <ul>

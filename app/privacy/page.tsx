@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
   return (
-    <LegalPage title="Privacy policy" updated="28 November 2026">
+    <LegalPage title="Privacy policy" updated="19 December 2026">
       <p>This policy explains what information {site.legalName} (&quot;InfySkill&quot;, &quot;we&quot;) collects through this website and how we use it.</p>
 
       <h2>Information you give us</h2>
@@ -30,6 +30,9 @@ export default function PrivacyPage() {
 
       <h2>Certificate verification</h2>
       <p>When you verify a certificate, we look up the certificate ID you enter in our records and show the matching details.</p>
+
+      <h2>Exams and payments</h2>
+      <p>When you register for an exam, we keep your name, email, phone number, result and, for paid exams, the amount and payment ID. Payments are handled by Razorpay, which receives your name, email, phone number and the card, UPI or bank details you enter. We never see or store your card, UPI or bank details.</p>
 
       <h2>Cookies and links</h2>
       <p>This website does not use advertising cookies. It links to other websites, such as InfyTrak, InfyQuiz, WhatsApp, LinkedIn and YouTube, which have their own privacy policies.</p>

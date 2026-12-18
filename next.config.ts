@@ -29,7 +29,11 @@ const nextConfig: NextConfig = {
   output: 'standalone',
   images: { formats: ['image/avif', 'image/webp'] },
   async headers() {
-    return [{ source: '/:path*', headers: securityHeaders }];
+    return [
+      { source: '/:path*', headers: securityHeaders },
+      // Razorpay's payment window opens on exam pages.
+      { source: '/exams/:path*', headers: [{ key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=(), payment=(self "https://api.razorpay.com" "https://checkout.razorpay.com")' }] },
+    ];
   },
   async redirects() {
     return [

@@ -37,6 +37,18 @@ sends a test email, saves the settings and restarts only the website:
 python3 /opt/infyskill-website/src/deploy/vps/setup-email.py info@infyskill.in
 ```
 
+### Connect Razorpay (paid exams)
+
+Asks for the key ID and key secret, checks them with Razorpay, saves them and restarts only the website.
+Start with test keys (`rzp_test_`): then only signed-in staff can try paying. Run it again with live keys to open
+payments to students, or with `off` at the end to switch payments off.
+
+```bash
+python3 /opt/infyskill-website/src/deploy/vps/setup-payments.py
+```
+
+No webhook is needed: the website asks Razorpay about unfinished payments every minute and refunds every 10 minutes.
+
 ## Admin area (www.infyskill.in/admin)
 
 Certificates are kept in a small database file on the server, outside the container, so

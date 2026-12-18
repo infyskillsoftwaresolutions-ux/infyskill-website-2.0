@@ -43,6 +43,7 @@ const columns: { title: string; links: [string, string][] }[] = [
 const legal: [string, string][] = [
   ['Privacy policy', '/privacy'],
   ['Terms of use', '/terms'],
+  ['Refund policy', '/refund-policy'],
 ];
 
 const icons = {

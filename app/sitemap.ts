@@ -27,6 +27,7 @@ const pages: [string, number][] = [
   ['/contact', 0.7],
   ['/privacy', 0.3],
   ['/terms', 0.3],
+  ['/refund-policy', 0.3],
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {

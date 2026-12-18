@@ -53,7 +53,7 @@ function toDraft(e: ExamData | null): Draft {
   };
 }
 
-export default function ExamEditor({ exam, categories }: { exam: ExamData | null; categories: string[] }) {
+export default function ExamEditor({ exam, categories, payMode }: { exam: ExamData | null; categories: string[]; payMode: 'off' | 'test' | 'live' }) {
   const [d, setD] = useState<Draft>(toDraft(exam));
   const [paid, setPaid] = useState((exam?.feePaise ?? 0) > 0);
   const [topic, setTopic] = useState('');
@@ -181,7 +181,7 @@ export default function ExamEditor({ exam, categories }: { exam: ExamData | null
                   <div><label className="lb" htmlFor="ex-days">Link valid after payment</label>
                     <select id="ex-days" className="in" value={d.linkDays} onChange={set('linkDays')}>{[3, 7, 14, 30].map(n => <option key={n} value={n}>{n} days</option>)}</select></div>
                 </div>
-                <div className="pay-note">💳 Online payment (Razorpay) is the next step and isn’t switched on yet. Until then a paid exam shows its price, but students can’t register.</div>
+                <div className="pay-note">💳 {payMode === 'live' ? 'Students pay online with Razorpay and get the exam link at once.' : payMode === 'test' ? 'Razorpay is in test mode: only signed-in staff can try paying. Students see the price, but can’t register yet.' : 'Razorpay isn’t connected yet. Until then a paid exam shows its price, but students can’t register.'}</div>
               </>
             )}
           </section>
