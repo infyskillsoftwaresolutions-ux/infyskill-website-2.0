@@ -1,19 +1,9 @@
 import { NextResponse } from 'next/server';
 import { sameOrigin } from '@/lib/server/admin-api';
+import { clientKey, rateLimit } from '@/lib/rate-limit';
 import { EMAIL, getExamBySlug, isOpen, registerFree } from '@/lib/server/exams-store';
 
 export const runtime = 'nodejs';
-
-// A few registrations per address per 10 minutes is plenty for a real student.
-const hits = new Map<string, number[]>();
-function tooMany(ip: string): boolean {
-  const now = Date.now();
-  const list = (hits.get(ip) ?? []).filter(t => now - t < 10 * 60_000);
-  list.push(now);
-  hits.set(ip, list);
-  if (hits.size > 5000) hits.clear();
-  return list.length > 8;
-}
 
 const clean = (v: unknown, max: number) => (typeof v === 'string' ? v.replace(/\s+/g, ' ').trim().slice(0, max) : '');
 
@@ -21,7 +11,8 @@ const clean = (v: unknown, max: number) => (typeof v === 'string' ? v.replace(/\
 export async function POST(req: Request) {
   if (!sameOrigin(req)) return NextResponse.json({ message: 'Blocked request.' }, { status: 403 });
   const ip = (req.headers.get('x-forwarded-for') ?? '').split(',')[0].trim() || 'local';
-  if (tooMany(ip)) return NextResponse.json({ message: 'Too many tries. Please wait a few minutes.' }, { status: 429 });
+  // A whole classroom shares one internet address, so this only stops automated floods.
+  if (!rateLimit(clientKey(req, 'exam-register'), 400, 10 * 60_000)) return NextResponse.json({ message: 'Too many tries. Please wait a few minutes.' }, { status: 429 });
   const body = (await req.json().catch(() => null)) as Record<string, unknown> | null;
   const exam = getExamBySlug(clean(body?.slug, 80));
   if (!exam || !isOpen(exam)) return NextResponse.json({ message: 'This exam is not open right now.' }, { status: 404 });

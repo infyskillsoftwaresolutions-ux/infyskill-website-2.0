@@ -1,0 +1,39 @@
+import { NextResponse } from 'next/server';
+import { readJson, withAdmin } from '@/lib/server/admin-api';
+import { deleteResponse, editResponse, getForm, issueCertificates, listResponses, setResponses, unsentFormCount } from '@/lib/server/forms-store';
+
+export const runtime = 'nodejs';
+
+const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`;
+
+/** Everything staff can do with responses: certificates, reject, restore, edit, delete. Answers with the fresh list. */
+export async function POST(req: Request, ctx: { params: Promise<{ id: string }> }) {
+  return withAdmin(req, async admin => {
+    const form = getForm(Number((await ctx.params).id));
+    if (!form) return NextResponse.json({ message: 'Form not found.' }, { status: 404 });
+    const body = (await readJson(req)) ?? {};
+    const ids = (Array.isArray(body.ids) ? body.ids : []).filter((x): x is number => Number.isInteger(x)).slice(0, 5000);
+    const fail = (message: string, errors?: Record<string, string>) => NextResponse.json({ message, errors }, { status: 400 });
+    if (!ids.length) return fail('Select at least one student.');
+    let message = '';
+    if (body.action === 'certificates') {
+      const r = issueCertificates(form, ids, admin.email);
+      if (r.error) return fail(r.error);
+      message = `${plural(r.issued, 'certificate')} created.${r.skipped ? ` ${r.skipped} skipped (rejected, already done or no name).` : ''}`;
+    } else if (body.action === 'reject' || body.action === 'restore') {
+      const n = setResponses(form, ids, body.action === 'reject' ? 'rejected' : 'new', admin.email);
+      message = `${plural(n, 'response')} ${body.action === 'reject' ? 'rejected' : 'restored'}.`;
+    } else if (body.action === 'edit') {
+      const answers = body.answers && typeof body.answers === 'object' ? (body.answers as Record<string, unknown>) : {};
+      const r = editResponse(form, ids[0], answers, admin.email);
+      if (r.message) return fail(r.message, r.errors);
+      message = 'Saved.';
+    } else if (body.action === 'delete') {
+      if (!deleteResponse(form, ids[0], admin.email)) return fail('This response can’t be deleted because it has a certificate.');
+      message = 'Response deleted.';
+    } else {
+      return fail('Bad request.');
+    }
+    return NextResponse.json({ message, responses: listResponses(form), unsent: unsentFormCount(form.id) });
+  });
+}

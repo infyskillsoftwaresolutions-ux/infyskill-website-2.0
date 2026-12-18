@@ -21,3 +21,13 @@ export function parseTable(text: string): string[][] {
   if (cell || row.length) { row.push(cell); rows.push(row); }
   return rows.filter(r => r.some(c => c.trim()));
 }
+
+/**
+ * One cell of an Excel-friendly CSV. Cells starting with = + - @ are prefixed with ' so a
+ * spreadsheet never runs them as formulas.
+ */
+export function csvCell(v: unknown): string {
+  let s = String(v ?? '');
+  if (/^[=+\-@\t\r]/.test(s)) s = `'${s}`;
+  return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+}

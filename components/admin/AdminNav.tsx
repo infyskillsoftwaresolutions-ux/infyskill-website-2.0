@@ -12,6 +12,7 @@ const GROUPS: { title?: string; links: { href: string; label: string; icon: stri
       { href: '/admin/bulk', label: 'Bulk upload', icon: '⬆️' },
     ],
   },
+  { title: 'Collect details', links: [{ href: '/admin/forms', label: 'Forms', icon: '📋' }] },
   { title: 'Exams', links: [{ href: '/admin/exams', label: 'Exams', icon: '📝' }] },
   {
     title: 'Admin',
@@ -35,7 +36,7 @@ export default function AdminNav() {
                 <span aria-hidden="true">{l.icon}</span>{l.label}<span className="soon" style={{ marginLeft: 'auto', fontSize: 10.5, fontWeight: 800 }}>SOON</span>
               </span>
             ) : (
-              <Link key={l.href} href={l.href} aria-current={path === l.href ? 'page' : undefined}>
+              <Link key={l.href} href={l.href} aria-current={path === l.href || (l.href !== '/admin' && path.startsWith(`${l.href}/`)) ? 'page' : undefined}>
                 <span aria-hidden="true">{l.icon}</span>{l.label}
               </Link>
             ),

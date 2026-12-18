@@ -1,0 +1,51 @@
+/* Student detail forms (/f/link-name). Scoped under .sf; the admin preview uses it too. */
+body:has(.sf-page) { background: linear-gradient(180deg, #eef1ff, #fff 420px) #fff; }
+body:has(.sf-page) .whatsapp-floating { display: none; }
+.sf-page { min-height: 100vh; padding: 28px 16px 48px; }
+.sf-page .sf { max-width: 520px; margin: 0 auto; border-radius: 22px; box-shadow: 0 24px 60px -30px rgba(15, 23, 42, 0.4); }
+.sf-foot { text-align: center; margin-top: 18px; font-size: 12.5px; color: #5b6478; font-weight: 600; }
+@media (max-width: 560px) {
+  .sf-page { padding: 0 0 32px; }
+  .sf-page .sf { border-radius: 0; box-shadow: none; }
+}
+
+.sf { --t: #0f172a; --m: #5b6478; --l: #dfe4ee; --b: #4f6bff; --bi: #3d57e8; --r: #b91c1c; background: #fff; color: var(--t); overflow: hidden; font-size: 15px; line-height: 1.5; }
+.sf-ban { background: linear-gradient(135deg, #3d57e8, #7c3aed); color: #fff; padding: 22px 22px 24px; }
+.sf-ban small { font-weight: 800; font-size: 13px; opacity: 0.92; }
+.sf .sf-ban h1 { font-size: 24px; font-weight: 800; line-height: 1.2; letter-spacing: -0.01em; margin: 8px 0 4px; color: #fff; overflow-wrap: anywhere; }
+.sf-ban p { font-weight: 600; font-size: 14.5px; margin: 0; color: #fff; }
+.sf-bd { padding: 18px 22px 24px; }
+.sf-desc { margin: 0 0 4px; color: var(--m); font-weight: 500; white-space: pre-line; }
+.sf-q { border: 0; padding: 0; margin: 16px 0 0; min-width: 0; }
+.sf .sf-q .lb { display: block; font-size: 14px; font-weight: 700; color: var(--t); margin: 0 0 6px; padding: 0; }
+.sf .lb s { text-decoration: none; color: var(--r); }
+.sf-help { font-size: 13px; color: var(--m); font-weight: 500; margin: -3px 0 6px; }
+/* 16px text: smaller makes iPhones zoom in when a box is tapped. */
+.sf .in { width: 100%; box-sizing: border-box; border: 1.5px solid var(--l); border-radius: 12px; padding: 11px 14px; font-family: inherit; font-size: 16px; font-weight: 600; line-height: 1.4; color: var(--t); background: #fff; outline: 0; min-height: 48px; }
+.sf textarea.in { min-height: 84px; resize: vertical; }
+.sf .in::placeholder { color: #8d96a8; }
+.sf .in:focus { border-color: var(--b); box-shadow: 0 0 0 4px rgba(79, 107, 255, 0.14); }
+.sf .in[aria-invalid='true'] { border-color: #e58b8b; background: #fffafa; }
+.sf-opts { display: grid; gap: 8px; }
+.sf-opts label { display: flex; gap: 10px; align-items: center; border: 1.5px solid var(--l, #dfe4ee); border-radius: 12px; padding: 10px 14px; font-weight: 600; cursor: pointer; }
+.sf-opts label:has(input:checked) { border-color: #4f6bff; background: #eef1ff; }
+.sf-opts input, .sf-ck input { width: 19px; height: 19px; accent-color: #3d57e8; flex: none; margin: 0; }
+.sf-err { color: var(--r); font-size: 13px; font-weight: 600; margin-top: 5px; }
+.sf-nm { background: #fff7dd; border-radius: 10px; padding: 9px 12px; font-size: 13.5px; font-weight: 600; color: #6b4700; margin-top: 8px; overflow-wrap: anywhere; }
+.sf-ck { display: flex; gap: 10px; font-size: 13.5px; color: var(--m); font-weight: 600; margin-top: 18px; cursor: pointer; }
+.sf-msg { background: #fdecec; color: #991b1b; border-radius: 12px; padding: 11px 14px; font-weight: 600; font-size: 14px; margin-top: 16px; }
+.sf-go { display: block; width: 100%; border: 0; background: var(--bi); color: #fff; border-radius: 12px; padding: 14px; font-family: inherit; font-size: 16px; font-weight: 800; line-height: 1.2; margin-top: 18px; cursor: pointer; }
+.sf-go:disabled { opacity: 0.6; cursor: default; }
+.sf :focus-visible { outline: 3px solid rgba(79, 107, 255, 0.45); outline-offset: 2px; }
+.sf-trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.sf-done { padding: 56px 24px 40px; text-align: center; }
+.sf-done .t { width: 68px; height: 68px; border-radius: 50%; background: #e8f7ee; color: #15803d; font-size: 32px; font-weight: 800; display: grid; place-items: center; margin: 0 auto 16px; }
+.sf .sf-done h1 { font-size: 24px; font-weight: 800; margin: 0 0 8px; color: var(--t); }
+.sf-done p { color: var(--m); font-weight: 500; margin: 0; }
+.sf-done .sm { font-size: 13.5px; margin-top: 20px; }
+.sf-done a { color: var(--bi); font-weight: 700; text-decoration: underline; }
+.sf-done dl { background: #f6f8fc; border-radius: 14px; padding: 4px 16px; text-align: left; margin: 22px 0 0; }
+.sf-done dl div { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid #e8ebf2; }
+.sf-done dl div:last-child { border: 0; }
+.sf-done dt { font-weight: 600; color: var(--m); }
+.sf-done dd { margin: 0; font-weight: 800; text-align: right; overflow-wrap: anywhere; }
