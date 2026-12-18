@@ -20,6 +20,9 @@ body:has(.sf-page) .whatsapp-floating { display: none; }
 .sf-q { border: 0; padding: 0; margin: 16px 0 0; min-width: 0; }
 .sf .sf-q .lb { display: block; font-size: 14px; font-weight: 700; color: var(--t); margin: 0 0 6px; padding: 0; }
 .sf .lb s { text-decoration: none; color: var(--r); }
+/* Start and end date side by side; under each other on very small phones. */
+.sf-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0 10px; align-items: start; }
+.sf-two .in { min-width: 0; padding-left: 10px; padding-right: 10px; }
 .sf-help { font-size: 13px; color: var(--m); font-weight: 500; margin: -3px 0 6px; }
 /* 16px text: smaller makes iPhones zoom in when a box is tapped. */
 .sf .in { width: 100%; box-sizing: border-box; border: 1.5px solid var(--l); border-radius: 12px; padding: 11px 14px; font-family: inherit; font-size: 16px; font-weight: 600; line-height: 1.4; color: var(--t); background: #fff; outline: 0; min-height: 48px; }

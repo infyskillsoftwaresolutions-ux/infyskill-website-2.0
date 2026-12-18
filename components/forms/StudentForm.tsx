@@ -2,10 +2,10 @@
 
 import { useRef, useState } from 'react';
 import LogoImage from '@/components/LogoImage';
-import { checkAnswer, subtitle, type FormDef, type Question } from '@/lib/forms';
+import { checkAnswer, dateErrors, day, DETAIL, detailQuestions, PROGRAMME_LABEL, subtitle, type FormDef, type Question } from '@/lib/forms';
 import { whatsappLink } from '@/lib/site';
 
-export type PublicForm = Pick<FormDef, 'slug' | 'title' | 'description' | 'kind' | 'programme' | 'college' | 'startDate' | 'endDate' | 'questions' | 'consent' | 'thanks'>;
+export type PublicForm = Pick<FormDef, 'slug' | 'title' | 'description' | 'kind' | 'programme' | 'programmeMode' | 'programmes' | 'college' | 'startDate' | 'endDate' | 'datesMode' | 'questions' | 'consent' | 'thanks'>;
 export type AnswerValue = string | string[];
 
 const AUTOFILL: Partial<Record<Question['type'], string>> = { email: 'email', phone: 'tel-national' };
@@ -55,6 +55,7 @@ export function QuestionInput({ q, value, onChange, invalid, idPrefix = 'sf' }: 
       type={q.type === 'email' ? 'email' : q.type === 'phone' ? 'tel' : q.type === 'date' ? 'date' : 'text'}
       inputMode={q.type === 'number' ? 'decimal' : undefined}
       maxLength={200}
+      max={q.type === 'date' ? '9999-12-31' : undefined} // keeps the year to 4 digits
       autoComplete={idPrefix === 'sf' ? (q.role === 'name' ? 'name' : AUTOFILL[q.type]) : 'off'}
       autoCapitalize={q.type === 'email' ? 'none' : q.role === 'name' ? 'words' : undefined}
       placeholder={q.required ? undefined : 'Optional'}
@@ -82,11 +83,16 @@ export default function StudentForm({ form, preview = false }: { form: PublicFor
   };
   const certificate = form.kind !== 'blank';
   const sub = subtitle(form);
+  const one = (id: string) => (typeof answers[id] === 'string' ? (answers[id] as string) : '');
+  // The student's own programme and dates come just before the role, or at the end.
+  const details = detailQuestions(form);
+  const at = form.questions.findIndex(q => q.role === 'role');
+  const questions = at < 0 ? [...form.questions, ...details] : [...form.questions.slice(0, at), ...details, ...form.questions.slice(at)];
 
   function show(found: Record<string, string>, text: string) {
     setErrors(found);
     setMessage(text);
-    const first = form.questions.find(q => found[q.id])?.id ?? (found.consent ? 'consent' : '');
+    const first = questions.find(q => found[q.id])?.id ?? (found.consent ? 'consent' : '');
     if (first) {
       const el = box.current?.querySelector<HTMLElement>(`#sf-${CSS.escape(first)}`);
       el?.focus({ preventScroll: true });
@@ -97,8 +103,8 @@ export default function StudentForm({ form, preview = false }: { form: PublicFor
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     if (busy) return;
-    const found: Record<string, string> = {};
-    for (const q of form.questions) {
+    const found: Record<string, string> = dateErrors(one(DETAIL.start), one(DETAIL.end));
+    for (const q of questions) {
       const { error } = checkAnswer(q, answers[q.id]);
       if (error) found[q.id] = error;
     }
@@ -127,8 +133,13 @@ export default function StudentForm({ form, preview = false }: { form: PublicFor
   }
 
   if (done) {
-    const label = form.kind === 'internship' ? 'Internship' : form.kind === 'course' ? 'Course' : 'Workshop';
-    const rows = [['Name', role('name')], ['Email', role('email')], [label, certificate ? form.programme : '']].filter(r => r[1]);
+    const [start, end] = [one(DETAIL.start), one(DETAIL.end)];
+    const rows = [
+      ['Name', role('name')],
+      ['Email', role('email')],
+      [PROGRAMME_LABEL[form.kind], form.programmeMode === 'pick' ? one(DETAIL.programme) : certificate ? form.programme : ''],
+      ['Dates', start && (end && end !== start ? `${day(start)} – ${day(end)}` : day(start))],
+    ].filter(r => r[1]);
     return (
       <div className="sf">
         <div className="sf-logo"><LogoImage height={44} /></div>
@@ -144,6 +155,26 @@ export default function StudentForm({ form, preview = false }: { form: PublicFor
     );
   }
 
+  function question(q: Question) {
+    const choice = q.type === 'radio' || q.type === 'checkbox';
+    const Wrap = choice ? 'fieldset' : 'div';
+    const star = q.required ? <s aria-hidden="true"> *</s> : null;
+    return (
+      <Wrap className="sf-q" key={q.id}>
+        {choice ? <legend className="lb">{q.label}{star}</legend> : <label className="lb" htmlFor={`sf-${q.id}`}>{q.label}{star}</label>}
+        {q.help && <div className="sf-help" id={`sf-${q.id}-help`}>{q.help}</div>}
+        <QuestionInput q={q} value={answers[q.id] ?? ''} invalid={!!errors[q.id]} onChange={v => {
+          setAnswers(a => ({ ...a, [q.id]: v }));
+          if (errors[q.id]) setErrors(x => ({ ...x, [q.id]: '' }));
+        }} />
+        {errors[q.id] && <div className="sf-err" id={`sf-${q.id}-err`}>{errors[q.id]}</div>}
+        {certificate && q.role === 'name' && role('name') && (
+          <div className="sf-nm">On your certificate: <b>{role('name').toUpperCase()}</b><br />Please check the spelling.</div>
+        )}
+      </Wrap>
+    );
+  }
+
   return (
     <div className="sf" ref={box}>
       <div className="sf-logo"><LogoImage height={44} /></div>
@@ -153,23 +184,14 @@ export default function StudentForm({ form, preview = false }: { form: PublicFor
       </header>
       <form className="sf-bd" onSubmit={submit} noValidate>
         {form.description && <p className="sf-desc">{form.description}</p>}
-        {form.questions.map(q => {
-          const choice = q.type === 'radio' || q.type === 'checkbox';
-          const Wrap = choice ? 'fieldset' : 'div';
-          const star = q.required ? <s aria-hidden="true"> *</s> : null;
+        {questions.map(q => {
+          if (q.id === DETAIL.end) return null; // shown beside the start date
+          if (q.id !== DETAIL.start) return question(q);
           return (
-            <Wrap className="sf-q" key={q.id}>
-              {choice ? <legend className="lb">{q.label}{star}</legend> : <label className="lb" htmlFor={`sf-${q.id}`}>{q.label}{star}</label>}
-              {q.help && <div className="sf-help" id={`sf-${q.id}-help`}>{q.help}</div>}
-              <QuestionInput q={q} value={answers[q.id] ?? ''} invalid={!!errors[q.id]} onChange={v => {
-                setAnswers(a => ({ ...a, [q.id]: v }));
-                if (errors[q.id]) setErrors(x => ({ ...x, [q.id]: '' }));
-              }} />
-              {errors[q.id] && <div className="sf-err" id={`sf-${q.id}-err`}>{errors[q.id]}</div>}
-              {certificate && q.role === 'name' && role('name') && (
-                <div className="sf-nm">On your certificate: <b>{role('name').toUpperCase()}</b><br />Please check the spelling.</div>
-              )}
-            </Wrap>
+            <div key={q.id}>
+              <div className="sf-two">{question(q)}{question(questions.find(x => x.id === DETAIL.end)!)}</div>
+              {form.kind !== 'course' && <div className="sf-help" style={{ margin: '6px 0 0' }}>{form.kind === 'workshop' ? 'Leave the last day empty for a one-day workshop' : 'As given in your offer letter'}</div>}
+            </div>
           );
         })}
         <div className="sf-trap" aria-hidden="true">

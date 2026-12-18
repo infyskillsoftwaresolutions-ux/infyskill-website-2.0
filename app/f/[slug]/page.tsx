@@ -24,7 +24,7 @@ export default async function FormPage(props: Props) {
   const form = await load(props);
   if (!form) notFound();
   const closed = closedReason(form);
-  const { slug, title, description, kind, programme, college, startDate, endDate, questions, consent, thanks } = form;
+  const { slug, title, description, kind, programme, programmeMode, programmes, college, startDate, endDate, datesMode, questions, consent, thanks } = form;
   return (
     <main className="sf-page">
       {closed ? (
@@ -38,7 +38,7 @@ export default async function FormPage(props: Props) {
           </div>
         </div>
       ) : (
-        <StudentForm form={{ slug, title, description, kind, programme, college, startDate, endDate, questions, consent, thanks }} />
+        <StudentForm form={{ slug, title, description, kind, programme, programmeMode, programmes, college, startDate, endDate, datesMode, questions, consent, thanks }} />
       )}
       <p className="sf-foot">{site.legalName}</p>
     </main>

@@ -16,9 +16,10 @@ export async function GET(req: Request, ctx: { params: Promise<{ id: string }> }
     // Current questions first, then any that were removed from the form after students answered them.
     const cols = new Map(form.questions.map(q => [q.id, q.label]));
     for (const r of rows) for (const a of r.answers) if (!cols.has(a.id)) cols.set(a.id, a.label);
+    const certificate = form.kind !== 'blank';
     const lines = [
-      ['Submitted', ...cols.values(), 'Status', 'Certificate ID'],
-      ...rows.map(r => [when(r.createdAt), ...[...cols.keys()].map(id => r.answers.find(a => a.id === id)?.value ?? ''), STATUS[r.status], r.certId ?? '']),
+      ['Submitted', ...cols.values(), ...(certificate ? ['Programme', 'Start date', 'End date'] : []), 'Status', 'Certificate ID'],
+      ...rows.map(r => [when(r.createdAt), ...[...cols.keys()].map(id => r.answers.find(a => a.id === id)?.value ?? ''), ...(certificate ? [r.programme, r.startText, r.endText] : []), STATUS[r.status], r.certId ?? '']),
     ];
     logActivity(admin.email, 'exported', `${rows.length} responses of ${form.title}`);
     return new Response('\uFEFF' + lines.map(l => l.map(csvCell).join(',')).join('\r\n'), {

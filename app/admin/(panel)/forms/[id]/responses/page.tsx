@@ -13,6 +13,6 @@ export default async function ResponsesPage({ params }: { params: Promise<{ id: 
   await requireAdminPage();
   const form = getForm(Number((await params).id));
   if (!form) notFound();
-  const { id, title, slug, kind, questions } = form;
-  return <FormResponses form={{ id, title, slug, kind, questions }} initial={listResponses(form)} unsent={unsentFormCount(id)} mailReady={mailerConfigured()} siteUrl={site.url} />;
+  const { id, title, slug, kind, questions, programmeMode, programmes, datesMode } = form;
+  return <FormResponses form={{ id, title, slug, kind, questions, programmeMode, programmes, datesMode }} initial={listResponses(form)} unsent={unsentFormCount(id)} mailReady={mailerConfigured()} siteUrl={site.url} />;
 }

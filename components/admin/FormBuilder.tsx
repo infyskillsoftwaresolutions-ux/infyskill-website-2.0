@@ -5,13 +5,23 @@ import { flushSync } from 'react-dom';
 import Link from 'next/link';
 import StudentForm from '@/components/forms/StudentForm';
 import CopyLink from './CopyLink';
-import { BLANK_THANKS, DEFAULT_THANKS, hasOptions, KIND_LABEL, MAX_QUESTIONS, QUESTION_TYPES, slugify, template, type FormDef, type FormKind, type Question, type QuestionType } from '@/lib/forms';
+import { BLANK_THANKS, DEFAULT_THANKS, hasOptions, KIND_LABEL, MAX_QUESTIONS, QUESTION_TYPES, slugify, template, type DatesMode, type FormDef, type FormKind, type ProgrammeMode, type Question, type QuestionType } from '@/lib/forms';
 
 type Draft = Omit<FormDef, 'maxResponses' | 'status'> & { maxResponses: string; accepting: boolean };
 type Saved = FormDef & { id: number };
 
 const KINDS: FormKind[] = ['workshop', 'internship', 'course', 'blank'];
 const NAME_LABEL = { workshop: 'Workshop name', internship: 'Internship programme', course: 'Course name', blank: '' };
+const PROGRAMME_MODES: [ProgrammeMode, string, string][] = [['same', 'Same for everyone', 'You type one name'], ['pick', 'Student picks from my list', 'For more than one']];
+const DATES_MODES: [DatesMode, string, string][] = [
+  ['same', 'Same for everyone', 'One batch, one set of dates'],
+  ['student', 'Student enters their dates', 'Joined on different days'],
+  ['later', 'I’ll add them later', 'You fill them in Responses'],
+];
+const addName = (list: string[], raw: string) => {
+  const name = raw.replace(/\s+/g, ' ').trim();
+  return name && !list.some(x => x.toLowerCase() === name.toLowerCase()) ? [...list, name] : list;
+};
 const TYPE_NAME = Object.fromEntries(QUESTION_TYPES) as Record<QuestionType, string>;
 
 const newId = () => `q${Math.random().toString(36).slice(2, 10)}`;
@@ -22,7 +32,7 @@ function toDraft(f: Saved | null): Draft {
     return { ...rest, maxResponses: String(maxResponses), accepting: status !== 'closed' };
   }
   return {
-    slug: '', title: '', description: '', kind: 'workshop', programme: '', college: '', startDate: '', endDate: '',
+    slug: '', title: '', description: '', kind: 'workshop', programme: '', programmeMode: 'same', programmes: [], college: '', startDate: '', endDate: '', datesMode: 'same',
     questions: template('workshop'), thanks: DEFAULT_THANKS, onePerEmail: true, consent: true, closesOn: '', maxResponses: '500', accepting: true,
   };
 }
@@ -40,10 +50,12 @@ export default function FormBuilder({ form: initial, responses, siteUrl }: { for
   const [preview, setPreview] = useState(false);
   const [drag, setDrag] = useState('');
   const [dirty, setDirty] = useState(false);
+  const [newName, setNewName] = useState(''); // typed in the programme list but not added yet
 
   const host = siteUrl.replace(/^https?:\/\//, '');
   const slug = slugify(d.slug);
   const live = form && form.status !== 'draft' ? form : null;
+  const programmes = d.programmeMode === 'pick' ? addName(d.programmes, newName) : d.programmes;
   const hasEmail = d.questions.some(q => q.role === 'email');
 
   function patch(p: Partial<Draft>) {
@@ -95,6 +107,15 @@ export default function FormBuilder({ form: initial, responses, siteUrl }: { for
     patch({ kind, questions, thanks: standard ? (kind === 'blank' ? BLANK_THANKS : DEFAULT_THANKS) : d.thanks });
   }
 
+  function chooseProgrammeMode(programmeMode: ProgrammeMode) {
+    // Carry over what was typed, so switching doesn't lose it.
+    patch(programmeMode === 'pick' ? { programmeMode, programmes: addName(d.programmes, d.programme) } : { programmeMode, programme: d.programme || d.programmes[0] || '' });
+  }
+  function addProgramme() {
+    patch({ programmes });
+    setNewName('');
+  }
+
   function setQuestions(questions: Question[]) {
     setTouched(true);
     patch({ questions });
@@ -127,7 +148,7 @@ export default function FormBuilder({ form: initial, responses, siteUrl }: { for
       res = await fetch(form ? `/api/admin/forms/${form.id}` : '/api/admin/forms', {
         method: form ? 'PATCH' : 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...d, status, maxResponses: Number(d.maxResponses) }),
+        body: JSON.stringify({ ...d, programmes, status, maxResponses: Number(d.maxResponses) }),
       });
     } catch {
       setBusy(false);
@@ -146,6 +167,7 @@ export default function FormBuilder({ form: initial, responses, siteUrl }: { for
     setErrors({});
     setForm(json.form);
     setD(toDraft(json.form));
+    setNewName('');
     setTouched(true);
     setOwnSlug(true);
     setMessage({ ok: true, text: status === 'draft' ? 'Saved as draft. Students can’t open it yet.' : status === 'closed' ? 'Saved. The form is not accepting responses.' : live ? 'Saved. Changes are live.' : 'Published! Share the link or the QR code with students.' });
@@ -214,17 +236,39 @@ export default function FormBuilder({ form: initial, responses, siteUrl }: { for
 
           {d.kind !== 'blank' && (
             <section className="card">
-              <h2 className="fm-h">3. Same for every student <span>· students can’t change these</span></h2>
-              <div className="f2">
-                <div>
-                  <label className="lb" htmlFor="fm-prog">{NAME_LABEL[d.kind]}</label>
-                  <input id="fm-prog" className="in" maxLength={160} {...text('programme')} />
-                  {err('programme') ?? <div className="hint">Printed on the certificate.</div>}
+              <h2 className="fm-h">3. Certificate details <span>· printed on the certificate</span></h2>
+              <h3 className="fm-h3" id="fm-pm">{NAME_LABEL[d.kind]}</h3>
+              <div className="seg fm-modes two" role="group" aria-labelledby="fm-pm">
+                {PROGRAMME_MODES.map(([m, label, help]) => <button key={m} type="button" aria-pressed={d.programmeMode === m} onClick={() => d.programmeMode !== m && chooseProgrammeMode(m)}>{label}<small>{help}</small></button>)}
+              </div>
+              {d.programmeMode === 'same' ? (
+                <div className="fm-under">
+                  <input id="fm-prog" className="in" aria-label={NAME_LABEL[d.kind]} maxLength={160} {...text('programme')} />
+                  {err('programme')}
                 </div>
-                <div>
-                  <label className="lb" htmlFor="fm-col">{d.kind === 'workshop' ? 'College' : 'College or batch'} <span style={{ fontWeight: 500 }}>(optional)</span></label>
-                  <input id="fm-col" className="in" maxLength={160} {...text('college')} />
+              ) : (
+                <div className="fm-under">
+                  {d.programmes.length > 0 && (
+                    <ul className="fm-names">
+                      {d.programmes.map(name => <li key={name}>{name}<button type="button" aria-label={`Remove ${name}`} onClick={() => patch({ programmes: d.programmes.filter(x => x !== name) })}>✕</button></li>)}
+                    </ul>
+                  )}
+                  <div className="fm-addname">
+                    <input className="in" aria-label="Add a name to the list" placeholder="Type a name and press Enter" maxLength={160} value={newName} {...(errors.programmes ? { 'aria-invalid': true as const } : {})}
+                      onChange={e => { setDirty(true); setNewName(e.target.value); }} onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); addProgramme(); } }} />
+                    <button type="button" className="btn" disabled={!newName.trim()} onClick={addProgramme}>+ Add</button>
+                  </div>
+                  {err('programmes')}
                 </div>
+              )}
+
+              <h3 className="fm-h3 line" id="fm-dm">{d.kind === 'workshop' ? 'Workshop dates' : 'Start and end dates'}</h3>
+              <div className="seg fm-modes" role="group" aria-labelledby="fm-dm">
+                {DATES_MODES.map(([m, label, help]) => <button key={m} type="button" aria-pressed={d.datesMode === m} onClick={() => d.datesMode !== m && patch({ datesMode: m })}>{label}<small>{help}</small></button>)}
+              </div>
+              {d.datesMode === 'student' && <div className="fm-note">“Start date” and “{d.kind === 'workshop' ? 'Last day' : 'End date'}” will appear as questions on the form. You check them before creating certificates.</div>}
+              {d.datesMode === 'later' && <div className="fm-note">Students won’t see any dates. Add them in Responses before creating certificates.</div>}
+              {d.datesMode === 'same' && <div className="f2">
                 <div>
                   <label className="lb" htmlFor="fm-start">{d.kind === 'workshop' ? 'Workshop date' : 'Start date'}</label>
                   <input id="fm-start" type="date" className="in" {...text('startDate')} />
@@ -235,6 +279,12 @@ export default function FormBuilder({ form: initial, responses, siteUrl }: { for
                   <input id="fm-end" type="date" className="in" {...text('endDate')} />
                   {err('endDate')}
                 </div>
+              </div>}
+
+              <div className="fm-line">
+                <label className="lb" htmlFor="fm-col" style={{ marginTop: 0 }}>{d.kind === 'workshop' ? 'College' : 'College or batch'} <span style={{ fontWeight: 500 }}>(optional, not printed)</span></label>
+                <input id="fm-col" className="in" maxLength={160} {...text('college')} />
+                <div className="hint">Students see this under the form title.</div>
               </div>
             </section>
           )}
@@ -338,7 +388,7 @@ export default function FormBuilder({ form: initial, responses, siteUrl }: { for
         <div className="dim center" onMouseDown={e => e.target === e.currentTarget && setPreview(false)} onKeyDown={e => e.key === 'Escape' && setPreview(false)}>
           <div className="fm-pv" role="dialog" aria-modal="true" aria-label="Preview">
             <div className="fm-pvh"><b>Preview · nothing is saved</b><button type="button" className="btn sm" autoFocus onClick={() => setPreview(false)}>Close</button></div>
-            <StudentForm preview form={{ ...d, slug, questions: d.questions.map(q => ({ ...q, options: q.options.map(o => o.trim()).filter(Boolean) })) }} />
+            <StudentForm preview form={{ ...d, programmes, slug, questions: d.questions.map(q => ({ ...q, options: q.options.map(o => o.trim()).filter(Boolean) })) }} />
           </div>
         </div>
       )}

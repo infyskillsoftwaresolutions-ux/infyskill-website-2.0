@@ -7,15 +7,23 @@ export type QuestionType = 'text' | 'long' | 'email' | 'phone' | 'number' | 'dat
 export type QuestionRole = 'name' | 'email' | 'role' | 'roll';
 export type Question = { id: string; label: string; help: string; type: QuestionType; required: boolean; options: string[]; role?: QuestionRole };
 
+/** Programme: one name for everyone, or the student picks from the admin's list. */
+export type ProgrammeMode = 'same' | 'pick';
+/** Dates: one set for everyone, typed by each student, or added by staff in Responses. */
+export type DatesMode = 'same' | 'student' | 'later';
+
 export type FormDef = {
   slug: string;
   title: string;
   description: string;
   kind: FormKind;
   programme: string;
+  programmeMode: ProgrammeMode;
+  programmes: string[];
   college: string;
   startDate: string; // YYYY-MM-DD or ''
   endDate: string;
+  datesMode: DatesMode;
   questions: Question[];
   thanks: string;
   status: 'draft' | 'open' | 'closed';
@@ -60,6 +68,43 @@ export const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const isDay = (s: string) => /^\d{4}-\d{2}-\d{2}$/.test(s) && !Number.isNaN(Date.parse(s)) && new Date(s).toISOString().startsWith(s);
 export const validDay = isDay;
 
+export const PROGRAMME_LABEL: Record<FormKind, string> = { workshop: 'Workshop', internship: 'Internship programme', course: 'Course', blank: '' };
+export const MAX_PROGRAMMES = 60;
+/** Their ids can't clash with the admin's questions, which only use letters and numbers. */
+export const DETAIL = { programme: '_programme', start: '_start', end: '_end' } as const;
+
+/** The certificate details asked for each student. Staff also see "added later" dates, and may leave details empty for now. */
+export function detailQuestions(f: Pick<FormDef, 'kind' | 'programmeMode' | 'programmes' | 'datesMode'>, staff = false, current = ''): Question[] {
+  if (f.kind === 'blank') return [];
+  const list: Question[] = [];
+  if (f.programmeMode === 'pick' && f.programmes.length) {
+    // A name that was taken off the list later stays valid for the student who picked it.
+    const options = current && !f.programmes.includes(current) ? [current, ...f.programmes] : f.programmes;
+    list.push(q(DETAIL.programme, PROGRAMME_LABEL[f.kind], 'select', !staff, { options }));
+  }
+  if (f.datesMode === 'student' || (staff && f.datesMode === 'later')) {
+    list.push(q(DETAIL.start, 'Start date', 'date', !staff), q(DETAIL.end, f.kind === 'workshop' ? 'Last day' : 'End date', 'date', !staff && f.kind !== 'workshop'));
+  }
+  return list;
+}
+
+/** Problems with one student's dates, by question id. Empty dates are not a problem here. */
+export function dateErrors(start: string, end: string): Record<string, string> {
+  const errors: Record<string, string> = {};
+  const bad = (d: string) => d && (!isDay(d) || d < '2000' || d >= '2100');
+  if (bad(start)) errors[DETAIL.start] = 'Check the year of this date.';
+  if (bad(end)) errors[DETAIL.end] = 'Check the year of this date.';
+  else if (start && end && end < start) errors[DETAIL.end] = 'The end date is before the start date.';
+  return errors;
+}
+
+/** What still has to be filled in before a certificate can be created, or ''. */
+export function missingDetail(kind: FormKind, programme: string, start: string, end: string): string {
+  if (kind === 'blank') return '';
+  if (!programme) return 'Programme missing';
+  return !start || (kind !== 'workshop' && !end) ? 'Dates missing' : '';
+}
+
 /** Checks one answer. Returns the clean value, or a message for the student. */
 export function checkAnswer(question: Question, raw: unknown): { value: string; error?: string } {
   if (question.type === 'checkbox') {
@@ -95,9 +140,9 @@ export function checkAnswer(question: Question, raw: unknown): { value: string; 
   }
 }
 
-const day = (iso: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+export const day = (iso: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
 /** "ABC College · 18 Dec 2026" under the form title. */
-export function subtitle(f: Pick<FormDef, 'college' | 'startDate' | 'endDate'>): string {
-  const dates = f.startDate ? (f.endDate && f.endDate !== f.startDate ? `${day(f.startDate)} – ${day(f.endDate)}` : day(f.startDate)) : '';
+export function subtitle(f: Pick<FormDef, 'college' | 'startDate' | 'endDate' | 'datesMode'>): string {
+  const dates = f.datesMode === 'same' && f.startDate ? (f.endDate && f.endDate !== f.startDate ? `${day(f.startDate)} – ${day(f.endDate)}` : day(f.startDate)) : '';
   return [f.college, dates].filter(Boolean).join(' · ');
 }

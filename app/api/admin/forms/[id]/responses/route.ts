@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { readJson, withAdmin } from '@/lib/server/admin-api';
-import { deleteResponse, editResponse, getForm, issueCertificates, listResponses, setResponses, unsentFormCount } from '@/lib/server/forms-store';
+import { deleteResponse, editResponse, getForm, issueCertificates, listResponses, setDates, setResponses, unsentFormCount } from '@/lib/server/forms-store';
 
 export const runtime = 'nodejs';
 
@@ -19,7 +19,11 @@ export async function POST(req: Request, ctx: { params: Promise<{ id: string }> 
     if (body.action === 'certificates') {
       const r = issueCertificates(form, ids, admin.email);
       if (r.error) return fail(r.error);
-      message = `${plural(r.issued, 'certificate')} created.${r.skipped ? ` ${r.skipped} skipped (rejected, already done or no name).` : ''}`;
+      message = `${plural(r.issued, 'certificate')} created.${r.skipped ? ` ${r.skipped} skipped (rejected, already done or no name).` : ''}${r.missing ? ` ${r.missing} skipped: programme or dates missing.` : ''}`;
+    } else if (body.action === 'dates') {
+      const r = setDates(form, ids, String(body.startDate ?? ''), String(body.endDate ?? ''), admin.email);
+      if (r.error) return fail(r.error);
+      message = `Dates saved for ${plural(r.updated, 'student')}.`;
     } else if (body.action === 'reject' || body.action === 'restore') {
       const n = setResponses(form, ids, body.action === 'reject' ? 'rejected' : 'new', admin.email);
       message = `${plural(n, 'response')} ${body.action === 'reject' ? 'rejected' : 'restored'}.`;
