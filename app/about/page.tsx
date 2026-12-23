@@ -139,7 +139,7 @@ export default function AboutPage() {
               <div className="ph"><Image src="/images/narasimha-varma.jpeg" alt="Mr. Narasimha Varma" fill sizes="(max-width: 1080px) 100vw, 200px" style={{ objectFit: 'cover', objectPosition: 'center 8%' }} /></div>
               <div>
                 <h3>Mr. Narasimha Varma</h3>
-                <p className="role">Chief Marketing Officer (CMO)</p>
+                <p className="role">Director &amp; CMO</p>
                 <blockquote>Leads InfySkill&apos;s marketing and outreach, helping more students and colleges discover practical, career-focused learning.</blockquote>
               </div>
             </div>
